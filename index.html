@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#0B1628">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="Domia Stays — Calculadora de Comisión">
+<meta property="og:description" content="Calcula la comisión 20% bruto · IVA · Importe al propietario.">
+<meta property="og:type" content="website">
+<title>Domia Stays — Calculadora de Comisión</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Marcellus&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --navy:    #0B1628;
+  --navy2:   #111f38;
+  --gold:    #C9A55C;
+  --gold2:   #e8c97a;
+  --bone:    #F4EFE3;
+  --green:   #2D9F6E;
+  --red:     #E07B54;
+  --blue:    #5B8AF4;
+  --purple:  #9B72CF;
+  --muted:   #6B7A8D;
+  --line:    rgba(255,255,255,0.08);
+  --card-bg: rgba(255,255,255,0.04);
+  --text:    #E8E4DC;
+  --text2:   #9AABB8;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--navy);
+  color: var(--text);
+  min-height: 100vh;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+/* ═══ SCROLLBAR ═══ */
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: var(--navy); }
+::-webkit-scrollbar-thumb { background: var(--gold); opacity: 0.3; border-radius: 3px; }
+
+/* ═══ HEADER ═══ */
+.app-header {
+  background: linear-gradient(180deg, #0d1e38 0%, var(--navy) 100%);
+  border-bottom: 1px solid var(--line);
+  padding: 20px 20px 16px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+}
+.app-header::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+}
+.app-header .eyebrow {
+  font-family: 'Marcellus', serif;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 6px;
+}
+.app-header h1 {
+  font-family: 'Marcellus', serif;
+  font-size: 24px;
+  font-weight: 400;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.app-header .sub {
+  font-size: 12px;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+}
+
+/* ═══ CONTROLS ═══ */
+.controls-wrap {
+  background: rgba(255,255,255,0.02);
+  border-bottom: 1px solid var(--line);
+  padding: 16px 20px;
+}
+.controls-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ctrl-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 20px;
+  align-items: center;
+}
+
+.ctrl-block {
+  flex: 1;
+  min-width: 200px;
+}
+.ctrl-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-bottom: 10px;
+}
+.ctrl-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-weight: 600;
+}
+.ctrl-value {
+  font-family: 'DM Mono', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--gold);
+}
+
+/* Slider */
+input[type=range] {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  border-radius: 3px;
+  background: rgba(255,255,255,0.1);
+  outline: none;
+  cursor: pointer;
+}
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+  cursor: pointer;
+  box-shadow: 0 0 0 4px rgba(201,165,92,0.2), 0 2px 8px rgba(0,0,0,0.4);
+  transition: box-shadow 0.2s;
+}
+input[type=range]::-webkit-slider-thumb:active {
+  box-shadow: 0 0 0 6px rgba(201,165,92,0.3), 0 2px 8px rgba(0,0,0,0.4);
+}
+input[type=range]::-moz-range-thumb {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  background: var(--gold);
+  border: none;
+  cursor: pointer;
+}
+
+/* Platform buttons */
+.plat-row {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.plat-btn-group {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.plat-label {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--muted);
+  font-weight: 600;
+  align-self: center;
+  white-space: nowrap;
+}
+.plat-btn {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 10px 16px;
+  border-radius: 10px;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  background: transparent;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  white-space: nowrap;
+}
+.plat-btn.active {
+  color: #fff;
+  border-color: var(--gold);
+  background: rgba(201,165,92,0.12);
+}
+
+/* ═══ TABS ═══ */
+.tabs-wrap {
+  border-bottom: 1px solid var(--line);
+  background: rgba(0,0,0,0.2);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.tabs-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+}
+.tab-btn {
+  flex: 1;
+  padding: 14px 8px;
+  border: none;
+  border-bottom: 3px solid transparent;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 0.18s;
+  text-align: center;
+}
+.tab-btn:hover { color: var(--text2); background: rgba(255,255,255,0.03); }
+.tab-btn.active {
+  color: #fff;
+  border-bottom-color: var(--gold);
+  background: rgba(201,165,92,0.06);
+}
+.tab-btn .tab-icon { font-size: 18px; margin-bottom: 3px; display: block; }
+.tab-btn .tab-label { font-size: 12px; font-weight: 700; display: block; letter-spacing: 0.02em; }
+.tab-btn .tab-sub { font-size: 10px; margin-top: 1px; color: var(--muted); display: block; }
+.tab-btn.active .tab-sub { color: var(--gold); }
+
+/* ═══ CONTENT ═══ */
+.content-wrap {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 20px 16px 60px;
+}
+.tab-panel { display: none; }
+.tab-panel.active { display: flex; flex-direction: column; gap: 16px; }
+
+/* ═══ CARDS ═══ */
+.card {
+  background: var(--card-bg);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 20px;
+}
+.card.gold-accent { border-color: rgba(201,165,92,0.3); background: rgba(201,165,92,0.05); }
+.card.green-accent { border-color: rgba(45,159,110,0.3); background: rgba(45,159,110,0.05); }
+.card.red-accent { border-color: rgba(224,123,84,0.3); background: rgba(224,123,84,0.05); }
+
+.card-title {
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  color: var(--muted);
+  font-weight: 600;
+  margin-bottom: 16px;
+}
+
+/* ═══ ROWS ═══ */
+.data-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 9px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  gap: 12px;
+}
+.data-row:last-child { border-bottom: none; }
+.data-row .dl { font-size: 13px; color: var(--text2); flex: 1; }
+.data-row .dr { font-size: 14px; font-weight: 600; color: #fff; white-space: nowrap; }
+.data-row.total .dl { font-weight: 700; color: var(--text); font-size: 14px; }
+.data-row.total .dr { font-size: 16px; font-weight: 800; }
+
+/* ═══ OWNER BOX ═══ */
+.owner-box {
+  border-radius: 12px;
+  padding: 14px 16px;
+  margin-top: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+.owner-lbl { font-size: 13px; font-weight: 700; }
+.owner-val { font-family: 'DM Mono', monospace; font-size: 26px; font-weight: 700; }
+
+/* ═══ SCENARIOS ═══ */
+.scenarios { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.scenario {
+  border-radius: 14px;
+  padding: 16px;
+  border: 1.5px solid transparent;
+}
+.scenario.active { border-color: var(--gold); background: rgba(201,165,92,0.07); }
+.scenario.inactive { border-color: rgba(255,255,255,0.07); background: rgba(255,255,255,0.02); opacity: 0.75; }
+.scenario-head { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 14px; }
+.scenario-icon { font-size: 22px; flex-shrink: 0; }
+.scenario-title { font-size: 14px; font-weight: 700; color: #fff; line-height: 1.2; }
+.scenario-sub { font-size: 11px; color: var(--muted); margin-top: 2px; }
+.scenario.inactive .scenario-title { color: var(--muted); }
+
+/* ═══ BARS ═══ */
+.bar-block { margin-bottom: 14px; }
+.bar-meta { display: flex; justify-content: space-between; margin-bottom: 6px; }
+.bar-meta .bm-l { font-size: 13px; color: var(--text2); }
+.bar-meta .bm-r { font-size: 15px; font-weight: 700; }
+.bar-track {
+  height: 32px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.05);
+  overflow: hidden;
+  position: relative;
+}
+.bar-fill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s cubic-bezier(0.4,0,0.2,1);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+}
+.bar-pct { font-size: 11px; color: rgba(255,255,255,0.6); font-weight: 600; }
+
+/* ═══ DIFF STATS ═══ */
+.diff-stats {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 10px;
+  margin-top: 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(201,165,92,0.2);
+  background: rgba(201,165,92,0.05);
+  padding: 16px;
+}
+.diff-stat { text-align: center; }
+.diff-stat .ds-l { font-size: 10px; color: var(--muted); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.08em; }
+.diff-stat .ds-v { font-family: 'DM Mono', monospace; font-size: 20px; font-weight: 700; color: var(--gold); }
+.diff-stat .ds-s { font-size: 10px; color: var(--muted); margin-top: 2px; }
+
+/* ═══ WHY GRID ═══ */
+.why-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.why-item { display: flex; gap: 12px; align-items: flex-start; }
+.why-icon { font-size: 22px; flex-shrink: 0; margin-top: 1px; }
+.why-title { font-size: 13px; font-weight: 700; color: #fff; margin-bottom: 3px; }
+.why-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+
+/* ═══ STEPS ═══ */
+.step {
+  display: flex;
+  gap: 16px;
+  position: relative;
+}
+.step::after {
+  content: '';
+  position: absolute;
+  left: 16px;
+  top: 36px;
+  bottom: 0;
+  width: 1.5px;
+  background: rgba(255,255,255,0.07);
+}
+.step:last-child::after { display: none; }
+.step-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 1;
+  color: #fff;
+}
+.step-body { flex: 1; padding-bottom: 20px; }
+.step:last-child .step-body { padding-bottom: 0; }
+.step-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 6px;
+}
+.step-from { font-size: 14px; font-weight: 600; color: #fff; }
+.step-arrow { font-size: 12px; color: var(--muted); }
+.step-to { font-size: 14px; font-weight: 600; }
+.step-amount { margin-left: auto; font-family: 'DM Mono', monospace; font-size: 16px; font-weight: 700; white-space: nowrap; }
+.step-note {
+  font-size: 12px;
+  color: var(--muted);
+  background: rgba(255,255,255,0.03);
+  border-radius: 8px;
+  padding: 8px 12px;
+  line-height: 1.6;
+  border: 1px solid rgba(255,255,255,0.05);
+}
+
+/* ═══ STAT GRID ═══ */
+.stat-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px; }
+.stat-card {
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,0.07);
+  background: rgba(255,255,255,0.03);
+  padding: 16px 12px;
+  text-align: center;
+}
+.stat-icon { font-size: 24px; margin-bottom: 8px; }
+.stat-label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 6px; line-height: 1.4; }
+.stat-value { font-family: 'DM Mono', monospace; font-size: 18px; font-weight: 700; }
+.stat-pct { font-size: 11px; color: var(--muted); margin-top: 4px; }
+
+/* ═══ PLATFORM TABLE ═══ */
+.plat-card {
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 14px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.plat-card:last-child { margin-bottom: 0; }
+.plat-card-header {
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+}
+.plat-card-name { font-size: 15px; font-weight: 700; }
+.plat-card-how { font-size: 11px; color: var(--muted); }
+.plat-cells {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+}
+.plat-cell {
+  padding: 12px 10px;
+  text-align: center;
+  border-right: 1px solid rgba(255,255,255,0.05);
+}
+.plat-cell:last-child { border-right: none; }
+.plat-cell-l { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); margin-bottom: 6px; }
+.plat-cell-v { font-family: 'DM Mono', monospace; font-size: 15px; font-weight: 700; }
+
+/* ═══ CLAUSES ═══ */
+.clause {
+  display: flex;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(255,255,255,0.06);
+  background: rgba(255,255,255,0.02);
+  margin-bottom: 10px;
+}
+.clause:last-child { margin-bottom: 0; }
+.clause-badge {
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  white-space: nowrap;
+  align-self: flex-start;
+  flex-shrink: 0;
+}
+.clause-title { font-size: 14px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+.clause-desc { font-size: 12px; color: var(--muted); line-height: 1.6; }
+
+/* ═══ CONTRACT TEXT ═══ */
+.contract-wrap {
+  border: 1px solid rgba(255,255,255,0.08);
+  border-radius: 14px;
+  background: rgba(0,0,0,0.3);
+  overflow: hidden;
+}
+.contract-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.02);
+}
+.contract-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.12em; color: var(--muted); font-weight: 600; }
+.btn-copy {
+  font-size: 12px;
+  font-weight: 700;
+  padding: 8px 16px;
+  border-radius: 8px;
+  border: 1.5px solid var(--gold);
+  background: rgba(201,165,92,0.1);
+  color: var(--gold);
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  transition: all 0.18s;
+}
+.btn-copy:hover { background: rgba(201,165,92,0.2); }
+.contract-pre {
+  padding: 16px;
+  max-height: 360px;
+  overflow-y: auto;
+}
+.contract-pre pre {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  color: var(--text2);
+  white-space: pre-wrap;
+  line-height: 1.8;
+}
+
+/* ═══ NOTE BAR ═══ */
+.note-bar {
+  font-size: 12px;
+  color: var(--muted);
+  border-top: 1px solid rgba(255,255,255,0.06);
+  padding-top: 12px;
+  margin-top: 14px;
+  line-height: 1.6;
+}
+
+/* ═══ SECTION DIVIDER ═══ */
+.section-divider {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 4px 0;
+}
+.section-divider span {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--muted);
+  font-weight: 600;
+  white-space: nowrap;
+}
+.section-divider::before, .section-divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255,255,255,0.07);
+}
+
+/* ═══ MOBILE ═══ */
+@media (max-width: 640px) {
+  .app-header h1 { font-size: 19px; }
+  .ctrl-block { min-width: 100%; }
+  .scenarios { grid-template-columns: 1fr; }
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+  .why-grid { grid-template-columns: 1fr; }
+  .diff-stats { grid-template-columns: 1fr 1fr; }
+  .plat-cells { grid-template-columns: 1fr 1fr; }
+  .plat-cell { border-bottom: 1px solid rgba(255,255,255,0.05); }
+  .tab-btn .tab-sub { display: none; }
+  .owner-val { font-size: 20px; }
+  .content-wrap { padding: 16px 12px 48px; }
+  .card { padding: 16px; }
+}
+
+@media (max-width: 400px) {
+  .stat-grid { grid-template-columns: 1fr 1fr; }
+}
+
+/* ═══ ANIMATIONS ═══ */
+.fade-in { animation: fadeIn 0.3s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ═══ QUICK-PICK CHIPS ═══ */
+.qp-row {
+  display: flex;
+  gap: 6px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+.qp-chip {
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.12);
+  background: transparent;
+  color: var(--muted);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s;
+  -webkit-tap-highlight-color: transparent;
+}
+.qp-chip.active {
+  background: rgba(201,165,92,0.15);
+  border-color: var(--gold);
+  color: var(--gold);
+}
+.qp-chip:active { transform: scale(0.96); }
+
+/* ═══ SHARE FAB ═══ */
+.share-fab {
+  position: fixed;
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  z-index: 100;
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 28px;
+  padding: 14px 20px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  box-shadow: 0 10px 28px rgba(37,211,102,0.35), 0 3px 8px rgba(0,0,0,0.35);
+  cursor: pointer;
+  transition: transform .15s, box-shadow .15s;
+  -webkit-tap-highlight-color: transparent;
+}
+.share-fab:active { transform: scale(0.96); }
+.share-fab svg { width: 18px; height: 18px; flex-shrink: 0; }
+.share-fab.copied {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+/* ═══ COPY LINK BTN (header) ═══ */
+.link-btn {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  cursor: pointer;
+  font-family: 'DM Sans', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  -webkit-tap-highlight-color: transparent;
+}
+.link-btn:active { transform: scale(0.96); }
+.link-btn.copied { background: var(--gold); color: var(--navy); border-color: var(--gold); }
+
+/* ═══ MOBILE polish ═══ */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .app-header { padding: 18px 16px 14px; }
+  .app-header h1 { font-size: 20px; }
+  .controls-wrap { padding: 14px 16px; }
+  .ctrl-row { gap: 18px 0; }
+  .ctrl-block, .ctrl-block[style] { min-width: 100% !important; max-width: 100% !important; }
+  .plat-row { flex-direction: column; align-items: stretch; gap: 8px; }
+  .plat-label { align-self: flex-start; margin-bottom: 2px; }
+  .plat-row .plat-btn-group {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 6px;
+  }
+  .plat-btn {
+    justify-content: center;
+    padding: 12px 6px;
+    font-size: 13px;
+    width: 100%;
+  }
+  input[type=range] { height: 8px; }
+  input[type=range]::-webkit-slider-thumb { width: 28px; height: 28px; }
+  input[type=range]::-moz-range-thumb { width: 28px; height: 28px; }
+  .tab-btn { padding: 12px 4px; }
+  .tab-btn .tab-icon { font-size: 16px; }
+  .tab-btn .tab-label { font-size: 11px; }
+  .share-fab {
+    right: 12px;
+    bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+    padding: 13px 18px;
+    font-size: 13px;
+  }
+  .link-btn { top: 12px; right: 12px; padding: 7px 9px; font-size: 11px; }
+  .link-btn .link-btn-label { display: none; }
+  .content-wrap { padding-bottom: 100px; } /* room for FAB */
+  .contract-pre { max-height: 280px; }
+  .contract-pre pre { font-size: 10.5px; }
+}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="app-header">
+  <button class="link-btn" id="link-btn" type="button" aria-label="Copiar enlace">
+    🔗 <span id="link-btn-text" class="link-btn-label">Copiar enlace</span>
+  </button>
+  <div class="eyebrow">Domia Stays Benidorm S.L.</div>
+  <h1>Calculadora de Comisión 20%</h1>
+  <div class="sub">Bruto vs Neto · Flujo financiero · Contrato propietario</div>
+</header>
+
+<!-- CONTROLS -->
+<div class="controls-wrap">
+  <div class="controls-inner">
+    <div class="ctrl-row">
+      <div class="ctrl-block">
+        <div class="ctrl-header">
+          <span class="ctrl-label">Tarifa por noche</span>
+          <span class="ctrl-value" id="lbl-rate">€180</span>
+        </div>
+        <input type="range" id="sl-rate" min="80" max="500" step="10" value="180">
+      </div>
+      <div class="ctrl-block" style="max-width:240px;">
+        <div class="ctrl-header">
+          <span class="ctrl-label">Número de noches</span>
+          <span class="ctrl-value" id="lbl-nights">7</span>
+        </div>
+        <input type="range" id="sl-nights" min="1" max="30" step="1" value="7">
+        <div class="qp-row" id="qp-nights"></div>
+      </div>
+    </div>
+    <div class="plat-row" id="plat-btns">
+      <span class="plat-label">Plataforma:</span>
+    </div>
+  </div>
+</div>
+
+<!-- TABS -->
+<div class="tabs-wrap">
+  <div class="tabs-inner" id="tabs"></div>
+</div>
+
+<!-- PANELS -->
+<div class="content-wrap">
+  <div class="tab-panel active fade-in" id="panel-0"></div>
+  <div class="tab-panel" id="panel-1"></div>
+  <div class="tab-panel" id="panel-2"></div>
+</div>
+
+<script>
+// ── State (persisted) ──────────────────────────────────────────────────
+const LS_KEY = 'domia_calc_state_v1';
+const S = { rate: 180, nights: 7, platId: 'airbnb', tab: 0 };
+try {
+  const saved = JSON.parse(localStorage.getItem(LS_KEY) || '{}');
+  if (typeof saved.rate   === 'number') S.rate   = saved.rate;
+  if (typeof saved.nights === 'number') S.nights = saved.nights;
+  if (typeof saved.platId === 'string') S.platId = saved.platId;
+  if (typeof saved.tab    === 'number') S.tab    = saved.tab;
+} catch (e) {}
+function saveState() {
+  try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch (e) {}
+}
+const DR = 0.20, IVA = 0.21;
+const C = {
+  gold:   '#C9A55C',
+  green:  '#2D9F6E',
+  red:    '#E07B54',
+  blue:   '#5B8AF4',
+  purple: '#9B72CF',
+  muted:  '#6B7A8D'
+};
+const PLATS = [
+  { id:'airbnb',  name:'Airbnb',        emoji:'🏠', fee:0.03, color:'#FF6B6B', how:'Airbnb descuenta 3% antes de transferir' },
+  { id:'booking', name:'Booking.com',   emoji:'🔵', fee:0.15, color:'#5B8AF4', how:'Booking factura 15% mensual al host' },
+  { id:'direct',  name:'Canal Directo', emoji:'✅', fee:0,    color:'#2D9F6E', how:'0% comisión — máximo beneficio' },
+];
+
+const el  = id => document.getElementById(id);
+const fmt = n  => `€${Math.abs(n).toLocaleString('es-ES', {minimumFractionDigits:2, maximumFractionDigits:2})}`;
+const pct = n  => `${(n*100).toFixed(1)}%`;
+const plat = () => PLATS.find(p => p.id === S.platId);
+
+// ── Helpers ────────────────────────────────────────────────────────────
+function dataRow(label, value, labelColor, valueColor, total) {
+  return `<div class="data-row${total?' total':''}">
+    <span class="dl"${labelColor?` style="color:${labelColor}"` : ''}>${label}</span>
+    <span class="dr"${valueColor?` style="color:${valueColor}"` : ''}>${value}</span>
+  </div>`;
+}
+
+function barBlock(label, value, max, color) {
+  const w = max > 0 ? Math.max(3, (value/max)*100) : 0;
+  return `<div class="bar-block">
+    <div class="bar-meta">
+      <span class="bm-l">${label}</span>
+      <span class="bm-r" style="color:${color}">${fmt(value)}</span>
+    </div>
+    <div class="bar-track">
+      <div class="bar-fill" style="width:${w}%;background:${color}CC">
+        <span class="bar-pct">${pct(value/max)}</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function statCard(icon, label, value, pctVal, color) {
+  return `<div class="stat-card">
+    <div class="stat-icon">${icon}</div>
+    <div class="stat-label">${label}</div>
+    <div class="stat-value" style="color:${color}">${value}</div>
+    ${pctVal ? `<div class="stat-pct">${pct(pctVal)} del bruto</div>` : ''}
+  </div>`;
+}
+
+function stepBlock(num, from, to, amount, color, note, isNeg, isLast) {
+  return `<div class="step">
+    <div class="step-dot" style="background:${color}">${num}</div>
+    <div class="step-body" style="${isLast?'padding-bottom:0':''}">
+      <div class="step-head">
+        <span class="step-from">${from}</span>
+        <span class="step-arrow">→</span>
+        <span class="step-to" style="color:${color}">${to}</span>
+        <span class="step-amount" style="color:${isNeg?C.red:color}">${isNeg?'−':'+'}${fmt(amount)}</span>
+      </div>
+      ${note ? `<div class="step-note">${note}</div>` : ''}
+    </div>
+  </div>`;
+}
+
+// ── PLATFORM BUTTONS ──────────────────────────────────────────────────
+function renderPlatBtns() {
+  const wrap = el('plat-btns');
+  wrap.innerHTML = `<span class="plat-label">Plataforma:</span>` +
+    `<div class="plat-btn-group">` +
+    PLATS.map(p => `
+      <button class="plat-btn${S.platId===p.id?' active':''}" data-id="${p.id}"
+        style="${S.platId===p.id ? `border-color:${p.color};background:${p.color}20;` : ''}">
+        ${p.emoji} ${p.name}
+      </button>`).join('') +
+    `</div>`;
+  wrap.querySelectorAll('.plat-btn').forEach(b =>
+    b.addEventListener('click', () => { S.platId = b.dataset.id; renderAll(); }));
+}
+
+// ── QUICK-PICK NIGHTS ─────────────────────────────────────────────────
+function renderQuickPick() {
+  const opts = [3, 7, 14, 30];
+  const wrap = el('qp-nights');
+  if (!wrap) return;
+  wrap.innerHTML = opts.map(n =>
+    `<button class="qp-chip${S.nights===n?' active':''}" data-n="${n}" type="button">${n} noches</button>`
+  ).join('');
+  wrap.querySelectorAll('.qp-chip').forEach(b =>
+    b.addEventListener('click', () => {
+      S.nights = +b.dataset.n;
+      el('sl-nights').value = S.nights;
+      renderAll();
+    }));
+}
+
+// ── TABS ──────────────────────────────────────────────────────────────
+function renderTabs() {
+  const tabs = [
+    { icon:'📊', label:'Bruto vs Neto',     sub:'¿Qué base es correcta?' },
+    { icon:'💰', label:'Flujo Financiero',  sub:'Cómo circula el dinero' },
+    { icon:'📄', label:'Contrato',          sub:'Cláusulas clave' },
+  ];
+  el('tabs').innerHTML = tabs.map((t,i) => `
+    <button class="tab-btn${S.tab===i?' active':''}" data-i="${i}">
+      <span class="tab-icon">${t.icon}</span>
+      <span class="tab-label">${t.label}</span>
+      <span class="tab-sub">${t.sub}</span>
+    </button>`).join('');
+  el('tabs').querySelectorAll('.tab-btn').forEach(b =>
+    b.addEventListener('click', () => { S.tab = +b.dataset.i; renderAll(); }));
+}
+
+// ── TAB 0: BRUTO VS NETO ──────────────────────────────────────────────
+function renderTab0() {
+  const p = plat();
+  const gross = S.rate * S.nights;
+  const otaAmt = gross * p.fee;
+  const netOta = gross - otaAmt;
+  const commG = gross * DR,   commN = netOta * DR;
+  const ivaG  = commG * IVA,  ivaN  = commN * IVA;
+  const owG   = netOta - commG - ivaG;
+  const owN   = netOta - commN - ivaN;
+  const diff  = commG - commN;
+
+  function scenario(isGross) {
+    const comm = isGross ? commG : commN;
+    const iv   = isGross ? ivaG  : ivaN;
+    const own  = isGross ? owG   : owN;
+    return `
+      <div class="scenario ${isGross?'active':'inactive'}">
+        <div class="scenario-head">
+          <span class="scenario-icon">${isGross?'✅':'❌'}</span>
+          <div>
+            <div class="scenario-title">20% sobre ${isGross?'BRUTO':'NETO OTA'}</div>
+            <div class="scenario-sub">${isGross?`tarifa listada (${fmt(S.rate)}/noche)`:`tras deducción OTA (${fmt(netOta)})`}</div>
+          </div>
+        </div>
+        ${dataRow('Tarifa × noches', fmt(gross))}
+        ${dataRow(`OTA retiene (${pct(p.fee)})`, p.fee>0?`−${fmt(otaAmt)}`:'—', null, p.fee>0?C.red:C.muted)}
+        ${dataRow('Domia recibe de OTA', fmt(netOta))}
+        ${dataRow(isGross?'Comisión Domia (20% bruto)':'Comisión Domia (20% neto)', fmt(comm), null, isGross?C.gold:C.muted)}
+        ${dataRow('IVA 21% sobre comisión', fmt(iv), null, '#FB923C')}
+        <div class="owner-box" style="background:${isGross?C.green+'18':'rgba(255,255,255,0.04)'}">
+          <span class="owner-lbl" style="color:${isGross?'#fff':C.muted}">Propietario recibe</span>
+          <span class="owner-val" style="color:${isGross?C.green:C.muted}">${fmt(own)}</span>
+        </div>
+      </div>`;
+  }
+
+  el('panel-0').innerHTML = `
+    <div class="card">
+      <div class="card-title">La pregunta clave — ¿sobre qué base se calcula el 20%?</div>
+      <div class="scenarios">
+        ${scenario(true)}
+        ${scenario(false)}
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Diferencia visual — ${fmt(S.rate)}/noche × ${S.nights} noches en ${p.name}</div>
+      ${barBlock('Comisión Domia sobre BRUTO (contrato actual)', commG, gross, C.gold)}
+      ${barBlock('Comisión Domia sobre NETO OTA (alternativa)', commN, gross, C.muted)}
+      <div class="diff-stats">
+        <div class="diff-stat">
+          <div class="ds-l">Domia gana más</div>
+          <div class="ds-v">${fmt(diff)}</div>
+          <div class="ds-s">en ${S.nights} noches</div>
+        </div>
+        <div class="diff-stat">
+          <div class="ds-l">Por noche</div>
+          <div class="ds-v">${fmt(diff/S.nights)}</div>
+          <div class="ds-s">diferencia nocturna</div>
+        </div>
+        <div class="diff-stat">
+          <div class="ds-l">Anual 25 prop.</div>
+          <div class="ds-v">${fmt(diff/S.nights*365*0.7*25)}</div>
+          <div class="ds-s">al 70% ocupación</div>
+        </div>
+      </div>
+      ${p.fee>0?`<div class="note-bar">💡 En <strong style="color:${p.color}">${p.name}</strong> con comisión OTA del ${pct(p.fee)}, la diferencia en esta estancia es <strong style="color:#fff">${fmt(diff)}</strong>.</div>`:''}
+    </div>
+
+    <div class="card green-accent">
+      <div class="card-title" style="color:${C.green}">Por qué la comisión sobre BRUTO es la correcta para Domia</div>
+      <div class="why-grid">
+        ${[
+          ['🎯','Uniforme y transparente','El mismo porcentaje independientemente de la plataforma — el propietario lo entiende de inmediato.'],
+          ['🔗','Incentivo correcto','Domia está motivado a buscar canales más baratos — canal directo = 0% OTA.'],
+          ['📋','Facturación sencilla','Una sola fórmula, sin recálculos por plataforma o mes.'],
+          ['⚖️','Estándar del sector','Las agencias de gestión en España facturan sobre tarifa bruta.'],
+          ['🛡️','Protección jurídica','Si la OTA cambia su comisión, tu contrato con el propietario no varía.'],
+          ['💰','Cash flow predecible','Sabes exactamente cuánto ingresarás antes del check-in.'],
+        ].map(([icon,title,desc]) => `
+          <div class="why-item">
+            <span class="why-icon">${icon}</span>
+            <div>
+              <div class="why-title">${title}</div>
+              <div class="why-desc">${desc}</div>
+            </div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+}
+
+// ── TAB 1: FLUJO FINANCIERO ───────────────────────────────────────────
+function renderTab1() {
+  const p = plat();
+  const gross     = S.rate * S.nights;
+  const otaAmt    = gross * p.fee;
+  const domiaRecv = gross - otaAmt;
+  const domiaComm = gross * DR;
+  const domiaIva  = domiaComm * IVA;
+  const domiaTotal = domiaComm + domiaIva;
+  const ownerPay  = domiaRecv - domiaTotal;
+
+  const platCards = PLATS.map(pl => {
+    const g = S.rate * S.nights;
+    const ota = g * pl.fee;
+    const recv = g - ota;
+    const comm = g * DR;
+    const iva  = comm * IVA;
+    const owner = recv - comm - iva;
+    return `<div class="plat-card">
+      <div class="plat-card-header">
+        <span class="plat-card-name" style="color:${pl.color}">${pl.emoji} ${pl.name}</span>
+        <span class="plat-card-how">${pl.how}</span>
+      </div>
+      <div class="plat-cells">
+        ${[['OTA retiene',ota,C.red],['Comisión Domia',comm,C.gold],['IVA Domia',iva,'#FB923C'],['→ Propietario',owner,C.green]].map(([l,v,c]) => `
+          <div class="plat-cell" style="background:${c}0F">
+            <div class="plat-cell-l">${l}</div>
+            <div class="plat-cell-v" style="color:${c}">${fmt(v)}</div>
+          </div>`).join('')}
+      </div>
+    </div>`;
+  }).join('');
+
+  el('panel-1').innerHTML = `
+    <div class="stat-grid">
+      ${statCard('📊','Bruto generado', fmt(gross), 1, C.muted)}
+      ${statCard('✂️',`OTA retiene (${pct(p.fee)})`, fmt(otaAmt), otaAmt/gross, C.red)}
+      ${statCard('🏛️','Domia retiene total', fmt(domiaTotal), domiaTotal/gross, C.gold)}
+      ${statCard('💰','Propietario recibe', fmt(ownerPay), ownerPay/gross, C.green)}
+    </div>
+
+    <div class="card red-accent">
+      <div class="card-title" style="color:${C.red}">⚠️ ¿Quién soporta la comisión OTA?</div>
+      <p style="font-size:13px;color:#fff;margin-bottom:8px;line-height:1.7">
+        Domia tiene la cuenta en la OTA → la plataforma descuenta automáticamente su comisión (<strong>${pct(p.fee)}</strong>) antes de transferir los fondos.
+        <span style="color:${C.muted}"> Esto significa que <strong style="color:#fff">el propietario soporta indirectamente</strong> la comisión OTA a través de la reducción de su importe neto.</span>
+      </p>
+      <p style="font-size:12px;color:${C.muted}">Domia NO paga nada de su propio bolsillo a la OTA — la comisión OTA se deduce del ingreso bruto. Domia calcula su 20% sobre el importe bruto ANTES de la deducción OTA.</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Flujo del dinero paso a paso — ${p.emoji} ${p.name}</div>
+      ${stepBlock(1,'🧳 Huésped',`${p.emoji} ${p.name}`, p.id==='airbnb'?gross*1.14:gross, p.color, `El huésped paga en ${p.name}. En Airbnb, el cargo al huésped (~14%) se añade por encima y no afecta al propietario.`, false, false)}
+      ${stepBlock(2,`${p.emoji} ${p.name}`,'🏛️ Cuenta Domia', domiaRecv, C.blue, p.fee>0?`${p.name} descuenta ${pct(p.fee)} = ${fmt(otaAmt)} y transfiere el resto a Domia. El propietario asume esta deducción.`:'Reserva directa — 0% comisión OTA. Domia recibe el importe íntegro.', false, false)}
+      ${stepBlock(3,'🏛️ Domia retiene','📊 Cálculo interno', domiaTotal, C.gold, `Domia retiene: ${fmt(domiaComm)} comisión (20% × ${fmt(gross)} bruto) + ${fmt(domiaIva)} IVA 21% = <strong>${fmt(domiaTotal)}</strong> total facturado.`, true, false)}
+      ${stepBlock(4,'🏛️ Domia','💰 Cuenta Propietario', ownerPay, C.green, 'Domia transfiere el saldo al propietario en máximo 5 días hábiles tras confirmar el cobro de la OTA.', false, false)}
+      ${stepBlock(5,'🏛️ Domia','🇪🇸 Hacienda (IVA)', domiaIva, C.purple, 'El IVA recaudado se declara e ingresa trimestralmente mediante Modelo 303.', false, true)}
+    </div>
+
+    <div class="card">
+      <div class="card-title">Comparativa por plataforma — ${S.nights} noches a ${fmt(S.rate)}/noche</div>
+      ${platCards}
+    </div>`;
+}
+
+// ── TAB 2: CONTRATO ───────────────────────────────────────────────────
+function renderTab2() {
+  const nights = 7, gross = S.rate * nights;
+  const comm = gross * DR, iva = comm * IVA, total = comm + iva;
+
+  const contractText = `CONTRATO DE PRESTACIÓN DE SERVICIOS DE GESTIÓN TURÍSTICA
+══════════════════════════════════════════════════════════════
+
+PRESTADOR: DOMIA STAYS BENIDORM S.L.
+CIF: B-XXXXXXXX  |  C/ [Dirección], Benidorm, 03500, Alicante
+Representante: [Nombre Administrador]  |  info@domiastays.com
+
+PROPIETARIO: [Nombre completo / Razón social]
+DNI/NIE/CIF: [XXXXXXXXX]  |  Domicilio: [Dirección completa]
+Email: [email@propietario.com]  |  Tel: [+34 ...]
+
+──────────────────────────────────────────────────────────────
+ART. 2 — CUENTAS EN PLATAFORMAS OTA
+──────────────────────────────────────────────────────────────
+2.1 Domia crea y gestiona las cuentas OTA bajo su razón social.
+    Todos los pagos se dirigen directamente a la cuenta de Domia.
+
+2.3 Las comisiones OTA (3% Airbnb, 15% Booking.com) son soportadas
+    por el Propietario — se deducen automáticamente antes de que la
+    plataforma transfiera los fondos a Domia.
+    Domia NO asume ningún coste OTA con cargo a fondos propios.
+
+──────────────────────────────────────────────────────────────
+ART. 3 — COMISIÓN DOMIA STAYS  ★ CLÁUSULA CLAVE ★
+──────────────────────────────────────────────────────────────
+3.1 Comisión del 20% calculada sobre la TARIFA BRUTA LISTADA,
+    antes de cualquier deducción.
+
+    Fórmula: Comisión = Tarifa/noche × N.º noches × 20%
+
+    Ejemplo (${fmt(S.rate)}/noche × ${nights} noches):
+    • Bruto generado:              ${fmt(gross)}
+    • Comisión Domia (20%):        ${fmt(comm)}
+    • IVA 21%:                     ${fmt(iva)}
+    • TOTAL FACTURA DOMIA:         ${fmt(total)}
+
+3.2 La comisión es INDEPENDIENTE de la plataforma utilizada.
+    Las variaciones de comisión OTA NO afectan a la comisión Domia.
+
+3.3 Sobre la comisión neta se aplica IVA al 21%.
+
+3.4 ★ Domia retiene su comisión + IVA DIRECTAMENTE del cobro OTA,
+    antes de transferir el saldo restante al Propietario.
+    El Propietario autoriza expresamente esta retención al firmar.
+
+──────────────────────────────────────────────────────────────
+ART. 4 — FLUJO FINANCIERO
+──────────────────────────────────────────────────────────────
+  OTA → [descuenta comisión OTA] → Cuenta Domia
+  Domia → [retiene 20% bruto + IVA 21%] → emite factura
+  Domia → transfiere saldo neto → Cuenta propietario
+
+4.2 Plazo de transferencia: máx. 5 días hábiles tras confirmar cobro.
+4.3 Informe mensual detallado en los primeros 5 días del mes.
+
+══════════════════════════════════════════════════════════════
+En Benidorm, a ___ de _____________ de 20___
+
+DOMIA STAYS BENIDORM S.L.        EL PROPIETARIO
+Firma: _____________________     Firma: ___________________
+Fecha: _____________________     DNI/NIE: _________________
+══════════════════════════════════════════════════════════════`;
+
+  el('panel-2').innerHTML = `
+    <div class="card gold-accent">
+      <div class="card-title" style="color:${C.gold}">⚠️ Aviso importante</div>
+      <p style="font-size:13px;color:${C.muted};line-height:1.7">
+        Este texto es un resumen orientativo de las cláusulas económicas clave.
+        <strong style="color:#fff"> Consulta con un abogado especializado en derecho inmobiliario español</strong>
+        o un asesor fiscal antes de utilizarlo como contrato definitivo.
+      </p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">Las 4 cláusulas esenciales</div>
+      ${[
+        ['Art. 2.3','¿Quién paga la OTA?','Las comisiones OTA las soporta el propietario — se deducen automáticamente del bruto. Domia NO paga OTA con su dinero.', C.red],
+        ['Art. 3.1','Base de la comisión','20% calculado sobre la tarifa BRUTA listada, no sobre el neto OTA. La fórmula es simple e invariable independientemente de la plataforma.', C.gold],
+        ['Art. 3.4','Derecho de retención','Domia retiene su comisión DIRECTAMENTE del cobro OTA antes de transferir el resto al propietario. Máxima protección del cash flow.', C.green],
+        ['Art. 4.2','Plazo de transferencia','5 días hábiles para la transferencia tras confirmar el cobro OTA — razonable y profesional para ambas partes.', C.blue],
+      ].map(([art,title,desc,color]) => `
+        <div class="clause">
+          <div class="clause-badge" style="background:${color}20;color:${color}">${art}</div>
+          <div>
+            <div class="clause-title">${title}</div>
+            <div class="clause-desc">${desc}</div>
+          </div>
+        </div>`).join('')}
+    </div>
+
+    <div class="contract-wrap">
+      <div class="contract-toolbar">
+        <span class="contract-label">Extracto del contrato</span>
+        <button class="btn-copy" id="copy-btn">📋 Copiar extracto</button>
+      </div>
+      <div class="contract-pre"><pre id="contract-text"></pre></div>
+    </div>`;
+
+  el('contract-text').textContent = contractText;
+  el('copy-btn').addEventListener('click', function() {
+    navigator.clipboard.writeText(contractText).then(() => {
+      this.textContent = '✅ ¡Copiado!';
+      this.style.borderColor = C.green;
+      this.style.color = C.green;
+      setTimeout(() => {
+        this.textContent = '📋 Copiar extracto';
+        this.style.borderColor = C.gold;
+        this.style.color = C.gold;
+      }, 2000);
+    });
+  });
+}
+
+// ── RENDER ─────────────────────────────────────────────────────────────
+function renderAll() {
+  el('sl-rate').value   = S.rate;
+  el('sl-nights').value = S.nights;
+  el('lbl-rate').textContent   = `€${S.rate}`;
+  el('lbl-nights').textContent = S.nights;
+  renderPlatBtns();
+  renderQuickPick();
+  renderTabs();
+  document.querySelectorAll('.tab-panel').forEach((p,i) =>
+    p.classList.toggle('active', i === S.tab));
+  if (S.tab === 0) { el('panel-0').classList.add('fade-in'); renderTab0(); }
+  if (S.tab === 1) { el('panel-1').classList.add('fade-in'); renderTab1(); }
+  if (S.tab === 2) { el('panel-2').classList.add('fade-in'); renderTab2(); }
+  saveState();
+}
+
+el('sl-rate').addEventListener('input',   e => { S.rate   = +e.target.value; renderAll(); });
+el('sl-nights').addEventListener('input', e => { S.nights = +e.target.value; renderAll(); });
+
+// ── COPY LINK ─────────────────────────────────────────────────────────
+el('link-btn').addEventListener('click', async function() {
+  const url = window.location.href.split('#')[0];
+  const txt = el('link-btn-text');
+  try {
+    await navigator.clipboard.writeText(url);
+    this.classList.add('copied');
+    txt.textContent = '¡Copiado!';
+  } catch (e) {
+    if (navigator.share) {
+      try { await navigator.share({ title: 'Calculadora Domia Stays', url }); } catch (_) {}
+    } else {
+      prompt('Copia el enlace:', url);
+    }
+  }
+  setTimeout(() => {
+    this.classList.remove('copied');
+    txt.textContent = 'Copiar enlace';
+  }, 1800);
+});
+
+renderAll();
+</script>
+
+</body>
+</html>
