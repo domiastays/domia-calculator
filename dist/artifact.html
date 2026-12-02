@@ -1,0 +1,1090 @@
+<title>Domia Owner Calculator</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Domia Stays Group S.L. owner calculator: what a Benidorm tourist rental earns after 10% VAT, platform fees, Domia's 20%, running costs, IBI and Spanish income tax.">
+<meta property="og:title" content="Domia Owner Calculator">
+<meta property="og:description" content="Your Benidorm rental income after every Spanish tax: VAT, IRPF or IRNR, IBI, platform fees and Domia's 20%. EN · ES · RO.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0F2740">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<style>
+/* Layout: the website's owner-calculator page, extended. Navy calculator band (controls + live result),
+   then off-white and white bands with the accountant's detail. One light look, like domiastays.es. */
+:root{color-scheme:light;
+  --navy:#0F2740;--navy-deep:#0A1C2F;--navy-lift:#183A5C;
+  --gold:#B08547;--gold-dark:#AD8040;--gold-light:#E1D1B9;--cream:#FDEED3;
+  --paper:#F7F5F0;--white:#FFFFFF;--ink:#1A2430;--ink-soft:#55616F;--rule:rgba(15,39,64,.14);--gold-ink:#7A5726;
+  --on-navy:#F4EFE6;--on-navy-soft:rgba(244,239,230,.76);--rule-navy:rgba(225,209,185,.22);--glass:rgba(255,255,255,.035);
+  --good:#2E6A4F;--bad:#9A3A30;--bad-on-navy:#F0A79C;
+  --s-tax:#D9776C;--s-vat:#5DB5A2;--s-ota:rgba(244,239,230,.3);--s-domia:rgba(253,238,211,.62);--s-costs:#8F7A5C;--s-local:#7FA6D1;
+  --gold-grad:linear-gradient(135deg,#AD8040,#E1D1B9);
+  --serif:"Cormorant Garamond","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --sans:"DM Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --gutter:clamp(16px,5vw,64px);--hdr:64px}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--hdr) + 16px)}
+body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip;font-variant-numeric:lining-nums}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--navy)}
+h1,h2,h3,p,ul,ol,figure,fieldset{margin:0}
+ul,ol{padding:0;list-style:none}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+button,input,select{font:inherit;color:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:4px}
+.wrap{width:100%;max-width:1368px;margin-inline:auto;padding-left:max(var(--gutter),env(safe-area-inset-left,0px));padding-right:max(var(--gutter),env(safe-area-inset-right,0px))}
+.num{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.ic{width:1.2em;height:1.2em;flex:none}
+.h1,.h2,.h3{font-family:var(--serif);font-weight:500;text-wrap:balance;color:var(--navy)}
+.h1{font-size:clamp(2.4rem,1.7rem + 3.4vw,4rem);line-height:1.04;letter-spacing:-.012em}
+.h2{font-size:clamp(1.9rem,1.5rem + 1.8vw,2.75rem);line-height:1.08;letter-spacing:-.008em}
+.h3{font-weight:600;font-size:clamp(1.35rem,1.25rem + .5vw,1.6rem);line-height:1.15}
+.lead{font-size:clamp(1.0625rem,1rem + .3vw,1.1875rem);line-height:1.6;max-width:40em;text-wrap:pretty}
+.small{font-size:.875rem}
+.soft{color:var(--ink-soft)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:.7em 1.5em;border:1px solid transparent;border-radius:999px;font-weight:500;font-size:.95rem;line-height:1.2;text-decoration:none;text-align:center;transition:background-color .2s,border-color .2s,color .2s}
+.btn--gold{background:var(--gold);color:var(--navy);font-weight:600}
+.btn--gold:hover{background:var(--gold-light)}
+.btn--navy{background:var(--navy);color:var(--gold-light)}
+.btn--navy:hover{background:var(--navy-lift)}
+.btn--ghost{background:transparent;color:inherit;border-color:color-mix(in srgb,currentColor 36%,transparent)}
+.btn--ghost:hover{border-color:currentColor}
+.btn--sm{min-height:40px;padding:.5em 1.1em;font-size:.875rem}
+
+/* header, as on the website */
+.hdr{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--navy);color:var(--on-navy);border-bottom:1px solid rgba(225,209,185,.12)}
+.hdr__in{display:flex;align-items:center;gap:16px;min-height:var(--hdr)}
+.brand{display:inline-flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:600;font-size:1.5rem;line-height:1;color:var(--cream);white-space:nowrap;text-decoration:none}
+.brand img{width:40px}
+.hdr__tools{display:flex;align-items:center;gap:12px;margin-left:auto}
+.lang{display:inline-flex;border:1px solid rgba(225,209,185,.3);border-radius:999px;padding:2px}
+.lang button{min-width:40px;min-height:36px;padding:0 9px;border:0;border-radius:999px;background:transparent;font-size:.78rem;font-weight:500;letter-spacing:.04em;color:rgba(244,239,230,.8)}
+.lang button[aria-pressed=true]{background:var(--gold-light);color:var(--navy)}
+.hdr__wa{display:none}
+@media (min-width:600px){.hdr__wa{display:inline-flex}}
+@media (max-width:359px){.brand{font-size:1.2rem}.brand img{width:32px}}
+
+/* navy calculator band */
+.navy{background:var(--navy);color:var(--on-navy)}
+.navy .h1,.navy .h2,.navy .h3{color:var(--cream)}
+.calc{padding-block:clamp(28px,4vw,56px) clamp(48px,7vw,96px)}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:20px;font-size:.875rem;color:var(--on-navy-soft)}
+.crumbs span:first-child{text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:.3em}
+.eyebrow{display:flex;align-items:center;gap:14px;margin-bottom:16px;font-size:.74rem;font-weight:500;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light)}
+.eyebrow::before{content:"";width:36px;height:1px;background:var(--gold)}
+.calc .lead{margin-top:18px;color:var(--on-navy-soft)}
+.calc__grid{display:grid;gap:16px;margin-top:36px;grid-template-columns:minmax(0,1fr);grid-template-areas:"res" "ctl"}
+@media (min-width:1040px){
+  .calc__grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);grid-template-areas:"ctl res";align-items:start}
+  .res{position:sticky;top:calc(var(--hdr) + env(safe-area-inset-top,0px) + 16px)}
+}
+.ctl{grid-area:ctl;display:grid;gap:16px}
+.res{grid-area:res;display:grid;gap:16px}
+.panel{padding:clamp(18px,2.4vw,28px);border:1px solid var(--rule-navy);border-radius:18px;background:var(--glass);display:grid;gap:22px}
+.q{display:grid;gap:10px}
+.q__l{font-size:.9rem;color:var(--on-navy-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:44px;padding:.5em 1.05em;border:1px solid var(--rule-navy);border-radius:999px;background:transparent;font-size:.92rem;font-weight:500;color:var(--on-navy)}
+.chips button[aria-pressed=true]{border-color:var(--gold);background:var(--gold);color:var(--navy);font-weight:600}
+.seg{display:grid;gap:8px}
+.seg label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;padding:12px 14px;border:1px solid var(--rule-navy);border-radius:14px;cursor:pointer;background:transparent;transition:border-color .2s,background-color .2s}
+.seg label:has(input:checked){border-color:var(--gold);background:rgba(176,133,71,.14)}
+.seg input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--gold)}
+.seg b{display:block;font-weight:600;font-size:.97rem;color:var(--cream)}
+.seg small{display:block;font-size:.86rem;line-height:1.45;color:var(--on-navy-soft)}
+.range{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:baseline}
+.range label{font-size:.9rem;color:var(--on-navy-soft)}
+.range output{font-family:var(--serif);font-size:1.9rem;font-weight:500;line-height:1.1;color:var(--cream)}
+.range input{grid-column:1/-1;width:100%;height:40px;margin:0;accent-color:var(--gold)}
+.range .hint{grid-column:1/-1}
+.hint{font-size:.84rem;line-height:1.45;color:var(--on-navy-soft)}
+details.more{border-top:1px solid var(--rule-navy);padding-top:4px}
+details.more summary{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;cursor:pointer;list-style:none;font-weight:500;color:var(--cream)}
+details.more summary::-webkit-details-marker{display:none}
+details.more summary::after{content:"+";font-family:var(--serif);font-size:1.6rem;line-height:1;color:var(--gold-light)}
+details.more[open] summary::after{content:"−"}
+details.more > .in{display:grid;gap:14px;padding:4px 0 14px}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:12px}
+.f{display:grid;gap:5px;align-content:start;font-size:.84rem;color:var(--on-navy-soft)}
+.box{display:flex;align-items:center;min-height:46px;padding:0 12px;border:1px solid var(--rule-navy);border-radius:10px;background:rgba(255,255,255,.06)}
+.box:focus-within{border-color:var(--gold)}
+.box input,.box select{flex:1;min-width:0;min-height:44px;border:0;background:transparent;font-size:1rem;color:var(--on-navy);outline:none}
+.box select{appearance:none;-webkit-appearance:none;cursor:pointer;padding-right:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E1D1B9' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E") no-repeat right center/1.1em}
+.box select option{color:var(--ink);background:var(--white)}
+.box .u{flex:none;font-size:.9rem;color:var(--on-navy-soft)}
+.check{display:grid;grid-template-columns:20px minmax(0,1fr);gap:10px;align-items:start;font-size:.95rem;color:var(--on-navy);cursor:pointer}
+.check input{width:18px;height:18px;margin:3px 0 0;accent-color:var(--gold)}
+.check small{display:block;font-size:.84rem;color:var(--on-navy-soft)}
+.mix{display:grid;grid-template-columns:minmax(0,1fr) 84px 84px;gap:8px;align-items:center;font-size:.92rem}
+.mix .h{font-size:.78rem;color:var(--on-navy-soft);text-align:right}
+.mix .h:first-child{text-align:left}
+.mix input{width:100%;min-height:44px;padding:0 10px;border:1px solid var(--rule-navy);border-radius:10px;background:rgba(255,255,255,.06);font-size:1rem;text-align:right;color:var(--on-navy)}
+.mix input:focus{border-color:var(--gold);outline:none}
+.warn{color:var(--bad-on-navy)}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+
+/* live result */
+.out{padding:clamp(20px,2.6vw,30px);border:1px solid var(--rule-navy);border-radius:18px;background:var(--navy-deep);display:grid;gap:8px}
+.out__k{color:var(--cream);font-weight:500}
+.out__v{font-family:var(--serif);font-weight:500;font-size:clamp(3.2rem,2.4rem + 3.4vw,5rem);line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-variant-numeric:lining-nums tabular-nums}
+.out__v.neg{background:none;color:var(--bad-on-navy)}
+.out__s{font-size:.88rem;color:var(--on-navy-soft)}
+.kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.kpi{padding-top:10px;border-top:1px solid var(--rule-navy)}
+.kpi b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:500;line-height:1.1;color:var(--cream);font-variant-numeric:lining-nums tabular-nums}
+.kpi span{font-size:.8rem;line-height:1.3;color:var(--on-navy-soft)}
+@media (max-width:420px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi:last-child{display:none}}
+.calc__h{font-size:.95rem;font-weight:600;color:var(--cream)}
+.splitbar{display:flex;height:14px;overflow:hidden;border-radius:999px;background:rgba(244,239,230,.1);gap:2px}
+.splitbar i{display:block;height:100%;transition:flex-grow .3s ease}
+.legend{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:6px 20px;font-size:.86rem;color:var(--on-navy-soft)}
+.legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center}
+.legend s{width:10px;height:10px;border-radius:50%;text-decoration:none}
+.legend em{font-style:normal;color:var(--on-navy);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.flowt{width:100%;border-collapse:collapse;font-size:.92rem}
+.flowt th{padding:0 0 8px;font-size:.76rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--on-navy-soft);text-align:right}
+.flowt th:first-child{text-align:left}
+.flowt td{padding:9px 0;border-top:1px solid var(--rule-navy);color:var(--on-navy-soft);vertical-align:baseline}
+.flowt td + td{padding-left:12px;text-align:right;font-family:var(--serif);font-size:1.25rem;color:var(--on-navy);white-space:nowrap;font-variant-numeric:lining-nums tabular-nums}
+.flowt tr.minus td + td{color:rgba(244,239,230,.62)}
+.flowt tr.sub td{font-size:.84rem;border-top-style:dashed}
+.flowt tr.sub td + td{font-size:1.05rem}
+.flowt tr.tot td{color:var(--cream);font-weight:500}
+.flowt tr.keep td{border-top-color:var(--gold);color:var(--cream);font-weight:500}
+.flowt tr.keep td + td{font-size:1.9rem;line-height:1;background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.calc__btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+
+/* light bands */
+.sec{padding-block:clamp(48px,7vw,96px)}
+.sec--white{background:var(--white);border-block:1px solid var(--rule)}
+.sechead{display:grid;gap:12px;margin-bottom:clamp(22px,3vw,36px);max-width:60em}
+.sechead p{color:var(--ink-soft);max-width:44em}
+.two{display:grid;gap:clamp(28px,4vw,56px);grid-template-columns:minmax(0,1fr)}
+@media (min-width:900px){.two{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.three{display:grid;gap:clamp(24px,3vw,40px);align-items:start;grid-template-columns:minmax(0,1fr)}
+@media (min-width:1100px){.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{padding:clamp(18px,2.4vw,26px);border:1px solid var(--rule);border-radius:16px;background:var(--white);display:grid;gap:12px;align-content:start}
+.sec--white .card{background:var(--paper)}
+.scroll{overflow-x:auto}
+.t{width:100%;border-collapse:collapse;font-size:.95rem}
+.t th,.t td{padding:10px 8px;border-bottom:1px solid var(--rule);text-align:right;vertical-align:top}
+.t th:first-child,.t td:first-child{padding-left:0;text-align:left}
+.t th:last-child,.t td:last-child{padding-right:0}
+.t thead th{font-size:.76rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft)}
+.t td.n{font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.t tr.sub td{font-size:.88rem;color:var(--ink-soft)}
+.t tr.tot td{font-weight:600;border-top:1.5px solid var(--navy)}
+.t tr.keep td{font-weight:600;background:rgba(176,133,71,.12)}
+.t tr.keep td:first-child{padding-left:8px}
+.t tr.keep td:last-child{padding-right:8px}
+.t .neg{color:var(--bad)}
+.t .pos{color:var(--good)}
+.note{font-size:.88rem;color:var(--ink-soft);max-width:60em}
+.cmp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.cmp__col{padding:16px;border:1px solid var(--rule);border-radius:14px;display:grid;gap:4px;align-content:start}
+.cmp__col.now{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.cmp__col span{font-size:.84rem;color:var(--ink-soft)}
+.cmp__col b{font-family:var(--serif);font-size:2.2rem;font-weight:500;line-height:1.05;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+.models{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.mcard{padding:18px;border:1px solid var(--rule);border-radius:14px;display:grid;gap:8px;align-content:start;background:var(--white)}
+.mcard.on{border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.mcard .mt{font-weight:600}
+.mcard .mv{font-family:var(--serif);font-size:2.2rem;font-weight:500;line-height:1;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+.mcard ul{display:grid;gap:5px;padding-left:18px;list-style:disc;font-size:.9rem;color:var(--ink-soft)}
+.tag{justify-self:start;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:600;background:rgba(176,133,71,.18);color:var(--gold-ink)}
+.st{display:inline-block;padding:3px 10px;border-radius:999px;font-size:.76rem;font-weight:600;white-space:nowrap}
+.st.y{background:rgba(46,106,79,.12);color:var(--good)}
+.st.n{background:rgba(85,97,111,.1);color:var(--ink-soft)}
+.st.i{background:rgba(176,133,71,.16);color:var(--gold-ink)}
+tr.off td{opacity:.55}
+.taxes td,.taxes th{text-align:left!important}
+.chrows{display:grid;gap:6px}
+.chrow{display:grid;grid-template-columns:minmax(0,170px) minmax(0,1fr) auto;gap:14px;align-items:center;padding:8px 0}
+.chrow .nm{font-weight:500}
+.chrow .nm small{display:block;font-weight:400;font-size:.82rem;color:var(--ink-soft)}
+.track{height:10px;overflow:hidden;border-radius:999px;background:rgba(15,39,64,.08)}
+.track i{display:block;height:100%;border-radius:inherit;background:var(--gold-grad);transition:width .25s ease}
+.chrow b{min-width:4.5em;font-family:var(--serif);font-size:1.45rem;font-weight:500;text-align:right;color:var(--navy);font-variant-numeric:lining-nums tabular-nums}
+@media (max-width:560px){.chrow{grid-template-columns:minmax(0,1fr) auto}.chrow .track{grid-column:1/-1;order:3}}
+details.ag{border:1px solid var(--rule);border-radius:14px;padding:4px 16px;background:var(--paper)}
+details.ag summary{min-height:48px;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;font-weight:500;list-style:none}
+details.ag summary::-webkit-details-marker{display:none}
+details.ag summary::after{content:"+";font-family:var(--serif);font-size:1.5rem;color:var(--gold-ink)}
+details.ag[open] summary::after{content:"−"}
+details.ag .t{margin-bottom:12px}
+.trail{width:100%;border-collapse:collapse;font-size:.9rem}
+.trail td{padding:9px 8px;border-bottom:1px solid var(--rule);vertical-align:top}
+.trail td:first-child{padding-left:0;font-weight:500;width:28%}
+.trail td.fx{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.82rem;color:var(--ink-soft)}
+.trail td.n{padding-right:0;text-align:right;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;font-weight:500}
+@media (max-width:640px){.trail tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:8px 0;border-bottom:1px solid var(--rule)}.trail td{border:0;padding:2px 0}.trail td:first-child{width:auto}.trail td.fx{grid-column:1/-1;order:3}}
+.assume{display:grid;gap:10px;padding-left:20px;list-style:decimal;max-width:62em}
+.src{display:grid;gap:6px;padding-left:20px;list-style:decimal;font-size:.9rem}
+.src a{text-decoration-color:var(--gold);text-underline-offset:.25em;overflow-wrap:anywhere}
+
+/* footer, as on the website */
+.ftr{padding-block:clamp(44px,6vw,72px) 28px;background:var(--navy-deep);color:rgba(244,239,230,.78);font-size:.95rem}
+.ftr__top{display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:860px){.ftr__top{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.ftr__brand img{width:176px}
+.ftr__brand p{margin-top:16px;max-width:26em}
+.ftr h2{margin-bottom:12px;font-size:.82rem;font-weight:600;letter-spacing:.04em;color:var(--gold-light)}
+.ftr li{padding:3px 0}
+.trust{display:flex;flex-wrap:wrap;gap:8px}
+.trust span{padding:4px 11px;border:1px solid rgba(225,209,185,.35);border-radius:999px;font-size:.8rem;color:var(--cream)}
+.ftr__bar{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;margin-top:36px;padding-top:18px;border-top:1px solid rgba(225,209,185,.16);font-size:.85rem}
+.ftr__tag{font-family:var(--serif);font-style:italic;font-size:1.1rem;color:var(--gold-light)}
+
+/* phone bar, as on the website */
+.bar{position:fixed;inset:auto 0 0;z-index:40;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(var(--gutter),env(safe-area-inset-right,0px)) calc(10px + env(safe-area-inset-bottom,0px)) max(var(--gutter),env(safe-area-inset-left,0px));background:var(--navy);color:var(--on-navy);box-shadow:0 -10px 28px -14px rgba(8,20,34,.6);transition:transform .25s ease}
+.bar.off{transform:translateY(110%)}
+.bar__k{font-size:.8rem;line-height:1.2;color:var(--on-navy-soft)}
+.bar__k b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:500;color:var(--cream);font-variant-numeric:lining-nums tabular-nums}
+body{padding-bottom:76px}
+@media (min-width:1040px){.bar{display:none}body{padding-bottom:0}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<header class="hdr">
+  <div class="wrap hdr__in">
+    <span class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB2aWV3Qm94PSIwIDAgMjMzLjM0IDIxNC45NSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIiB4bWxuczp4bGluaz0iaHR0cDovL3d3dy53My5vcmcvMTk5OS94bGluayI+PGxpbmVhckdyYWRpZW50IGlkPSJhIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSIgeDE9IjEwMS44IiB4Mj0iMTAxLjgiIHkxPSIxODAuNDciIHkyPSI0Mi4yMyI+PHN0b3Agb2Zmc2V0PSIwIiBzdG9wLWNvbG9yPSIjYjM4YTRlIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjZmFkY2E1Ii8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9ImIiIHgxPSIxMTIuMzIiIHgyPSIxMTIuMzIiIHhsaW5rOmhyZWY9IiNhIiB5MT0iMTgwLjQ3IiB5Mj0iNDIuMjMiLz48bGluZWFyR3JhZGllbnQgaWQ9ImMiIHgxPSIxMDEuOCIgeDI9IjEwMS44IiB4bGluazpocmVmPSIjYSIgeTE9IjE4MC40NyIgeTI9IjQyLjIzIi8+PGxpbmVhckdyYWRpZW50IGlkPSJkIiB4MT0iMTE2LjY3IiB4Mj0iMTE2LjY3IiB4bGluazpocmVmPSIjYSIgeTE9IjE4MC40NyIgeTI9IjQyLjIzIi8+PHBhdGggZD0ibTk4LjE0IDEzNS4xaDcuMzN2Ny4zM2gtNy4zM3oiIGZpbGw9InVybCgjYSkiLz48cGF0aCBkPSJtMTA4LjY2IDEzNS4xaDcuMzN2Ny4zM2gtNy4zM3oiIGZpbGw9InVybCgjYikiLz48cGF0aCBkPSJtMTA4LjY2IDE0NS42Mmg3LjMzdjcuMzNoLTcuMzN6IiBmaWxsPSJ1cmwoI2IpIi8+PHBhdGggZD0ibTk4LjE0IDE0NS42Mmg3LjMzdjcuMzNoLTcuMzN6IiBmaWxsPSJ1cmwoI2MpIi8+PHBhdGggZD0ibTE4MC4yMSA4MC41N2MtMTQuNi00MC45Ny01OC41NC00My43Ni03Ny4xNi00My43NmgtNTQuMDh2Mi42NGg4LjIxYzMuMjUgMCA1Ljg4IDIuNjMgNS44OCA1Ljg4djgxLjQ1bDExLjY5LTkuNTd2LTc3LjkyaDI3LjUzYzExLjYyIDAgMjkuMjEuMjcgNDguNjkgMTcuMDIgMjEuMTUgMTguMTggMjguMzYgNjIuMjggMTAuNzYgOTIuNDYtNS42MiA5LjY0LTEyLjQ2IDE1Ljk5LTE5LjE3IDIwLjE5di0zOS44NGw1LjkzIDUuMjIgMi4zNC0yLjY2LTQyLjEzLTM3LjEtNTQuMjMgNDQuNDEgMi4yNCAyLjc0IDYuMzUtNS4ydjMyLjdjMCAzLjkzLTMuMTYgNy4xMy03LjA5IDcuMThsLTQuMS4wNWMtLjI5IDAtLjUyLjI0LS41Mi41MiAwIC4yOS4yMy41My41Mi41M2gzNC40OGMuMjkgMCAuNTMtLjIzLjUzLS41MnMtLjIzLS41Mi0uNTItLjUybC00LjUyLS4wNWMtMy45My0uMDQtNy4wOS0zLjI0LTcuMDktNy4xN3YtNDIuMjdsMzMuODYtMjcuNzMgMzAuNDEgMjYuNzh2NDQuOTljLTExLjIzIDUuODctMjEuMzggNi4wNi0yMy44NiA2LjAyLS4zMiAwLS41Ny4yNS0uNTcuNTdzLjI2LjU4LjU4LjU3YzU1LjUzLS42OCA3OS41OS01Ni43NSA2NS4wNC05Ny41N3oiIGZpbGw9InVybCgjZCkiLz48L3N2Zz4=" alt="" width="40" height="37">Domia Stays</span>
+    <div class="hdr__tools">
+      <div class="lang" role="group" id="langs" aria-label="Language">
+        <button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button><button type="button" data-l="ro" aria-pressed="false">RO</button>
+      </div>
+      <a class="btn btn--ghost btn--sm hdr__wa" id="waTop" href="https://wa.me/34666647245" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.7 4.8-1.26A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 5.72 13.83 8.1 8.1 0 0 1-9.9 1.23l-.34-.2-2.85.75.76-2.78-.22-.36A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 3.63c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.2.87 2.35.99 2.51.12.16 1.7 2.6 4.16 3.64 2.05.86 2.47.69 2.92.65.45-.04 1.45-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.45-.72-1.67-.8-.22-.08-.38-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.64-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47Z"/></svg>WhatsApp</a>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+<section class="calc navy">
+  <div class="wrap">
+    <nav class="crumbs" aria-label="Breadcrumb"><span id="crumb1"></span><span aria-hidden="true">/</span><span id="crumb2"></span></nav>
+    <p class="eyebrow" id="eyebrow"></p>
+    <h1 class="h1" id="h1"></h1>
+    <p class="lead" id="lede"></p>
+
+    <div class="calc__grid">
+      <section class="res" aria-live="polite" aria-labelledby="keepK">
+        <div class="out">
+          <span class="out__k" id="keepK"></span>
+          <span class="out__v" id="keepV">€0</span>
+          <span class="out__s" id="keepSub"></span>
+          <div class="kpis" id="kpis"></div>
+        </div>
+        <div class="panel">
+          <h2 class="calc__h" id="splitH"></h2>
+          <div class="splitbar" id="split" role="img"></div>
+          <ul class="legend" id="legend"></ul>
+          <h2 class="calc__h" id="stepsH"></h2>
+          <div class="scroll"><table class="flowt" id="steps"></table></div>
+          <p class="hint" id="stepsNote"></p>
+        </div>
+      </section>
+
+      <form class="ctl" id="form" autocomplete="off">
+        <div class="panel">
+          <div class="q"><span class="q__l" id="propL"></span><div class="chips" id="props"></div><p class="hint" id="propHint"></p></div>
+          <div class="q"><span class="q__l" id="profL"></span><div class="seg" id="profiles"></div></div>
+          <div class="q"><span class="q__l" id="modelL"></span><div class="seg" id="models"></div></div>
+        </div>
+        <div class="panel">
+          <div class="range"><label for="adr" id="adrL"></label><output for="adr" id="adrO"></output><input type="range" id="adr" min="50" max="600" step="5"><p class="hint" id="adrH"></p></div>
+          <div class="range"><label for="occ" id="occL"></label><output for="occ" id="occO"></output><input type="range" id="occ" min="20" max="95" step="1"><p class="hint" id="occH"></p></div>
+          <div class="range"><label for="stay" id="stayL"></label><output for="stay" id="stayO"></output><input type="range" id="stay" min="2" max="10" step="1"><p class="hint" id="stayH"></p></div>
+
+          <details class="more" id="dChan"><summary id="chanS"></summary><div class="in">
+            <div class="mix" id="mix"></div>
+            <p class="hint" id="chanSum"></p>
+            <p class="hint" id="chanH"></p>
+          </div></details>
+          <details class="more" id="dCost"><summary id="costS"></summary><div class="in">
+            <div class="fields" id="costF"></div>
+            <label class="check"><input type="checkbox" id="cleanCharged"><span id="cleanChL"></span></label>
+            <p class="hint" id="costH"></p>
+          </div></details>
+          <details class="more" id="dProp"><summary id="propS"></summary><div class="in">
+            <div class="fields" id="propF"></div>
+            <p class="hint" id="propFH"></p>
+          </div></details>
+          <details class="more" id="dScen"><summary id="scenS"></summary><div class="in">
+            <p class="hint" id="scenH"></p>
+            <div class="fields" id="scenF"></div>
+            <label class="check"><input type="checkbox" id="otaOnGross"><span><span id="otaL"></span><small id="otaH"></small></span></label>
+            <label class="check"><input type="checkbox" id="nonEuNet"><span><span id="tsL"></span><small id="tsH"></small></span></label>
+          </div></details>
+          <div class="acts"><button type="button" class="btn btn--ghost btn--sm" id="copy"></button><button type="button" class="btn btn--ghost btn--sm" id="reset"></button></div>
+        </div>
+      </form>
+    </div>
+
+    <p class="calc__btns"><a class="btn btn--gold" id="cta" href="https://wa.me/34666647245" target="_blank" rel="noopener"></a><span class="small" style="align-self:center;color:var(--on-navy-soft)" id="ctaAlt"></span></p>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap two">
+    <div>
+      <div class="sechead"><h2 class="h2" id="cmpH"></h2><p id="cmpP"></p></div>
+      <div class="cmp" id="cmpC"></div>
+      <div class="scroll" style="margin-top:16px"><table class="t" id="cmpT"></table></div>
+    </div>
+    <div>
+      <div class="sechead"><h2 class="h2" id="modH"></h2><p id="modP"></p></div>
+      <div class="models" id="modC"></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec sec--white" id="accountant">
+  <div class="wrap">
+    <div class="sechead"><p class="eyebrow" style="color:var(--gold-ink)" id="accE"></p><h2 class="h2" id="accH"></h2><p id="accP"></p>
+      <div class="acts"><button type="button" class="btn btn--navy btn--sm" id="copyAcc"></button></div></div>
+    <div class="three">
+      <div class="card"><h3 class="h3" id="taxH"></h3><p class="note" id="taxP"></p><div class="scroll"><table class="t" id="taxT"></table></div><p class="note" id="taxNote"></p></div>
+      <div class="card"><h3 class="h3" id="vatH"></h3><p class="note" id="vatP"></p><div class="scroll"><table class="t" id="vatT"></table></div><p class="note" id="vatNote"></p></div>
+      <div class="card"><h3 class="h3" id="whH"></h3><div class="scroll"><table class="t" id="whT"></table></div><p class="note" id="whNote"></p>
+        <details class="ag"><summary id="agS"></summary><table class="t" id="agT"></table></details></div>
+    </div>
+    <div style="margin-top:clamp(32px,4vw,48px)">
+      <div class="sechead"><h3 class="h3" id="trH"></h3><p id="trP"></p></div>
+      <div class="scroll"><table class="trail" id="trT"></table></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="sechead"><h2 class="h2" id="chH"></h2><p id="chP"></p></div>
+    <div class="chrows" id="chRows"></div>
+  </div>
+</section>
+
+<section class="sec sec--white">
+  <div class="wrap">
+    <div class="sechead"><h2 class="h2" id="allH"></h2><p id="allP"></p></div>
+    <div class="scroll"><table class="t taxes" id="allT"></table></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap two">
+    <div><div class="sechead"><h2 class="h2" id="asH"></h2></div><ol class="assume" id="asL"></ol></div>
+    <div><div class="sechead"><h2 class="h2" id="srcH"></h2></div><ol class="src" id="srcL"></ol><p class="note" id="disc" style="margin-top:20px"></p></div>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr__top">
+      <div class="ftr__brand"><img src="data:image/svg+xml;base64,PD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz4KPHN2ZyBpZD0iTGF5ZXJfMSIgZGF0YS1uYW1lPSJMYXllciAxIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHhtbG5zOnhsaW5rPSJodHRwOi8vd3d3LnczLm9yZy8xOTk5L3hsaW5rIiB2aWV3Qm94PSIwIDAgMzEyLjc1IDIxNC45NSI+CiAgPGRlZnM+CiAgICA8c3R5bGU+CiAgICAgIC5jbHMtMSB7CiAgICAgICAgZmlsbDogdXJsKCNsaW5lYXItZ3JhZGllbnQtMik7CiAgICAgIH0KCiAgICAgIC5jbHMtMiB7CiAgICAgICAgZmlsbDogdXJsKCNsaW5lYXItZ3JhZGllbnQtMTApOwogICAgICB9CgogICAgICAuY2xzLTMgewogICAgICAgIGZpbGw6IHVybCgjbGluZWFyLWdyYWRpZW50LTEyKTsKICAgICAgfQoKICAgICAgLmNscy00IHsKICAgICAgICBmaWxsOiB1cmwoI2xpbmVhci1ncmFkaWVudC00KTsKICAgICAgfQoKICAgICAgLmNscy01IHsKICAgICAgICBmaWxsOiB1cmwoI2xpbmVhci1ncmFkaWVudC0zKTsKICAgICAgfQoKICAgICAgLmNscy02IHsKICAgICAgICBmaWxsOiB1cmwoI2xpbmVhci1ncmFkaWVudC01KTsKICAgICAgfQoKICAgICAgLmNscy03IHsKICAgICAgICBmaWxsOiB1cmwoI2xpbmVhci1ncmFkaWVudC04KTsKICAgICAgfQoKICAgICAgLmNscy04IHsKICAgICAgICBmaWxsOiAjZWZlM2QzOwogICAgICB9CgogICAgICAuY2xzLTkgewogICAgICAgIGZpbGw6IHVybCgjbGluZWFyLWdyYWRpZW50LTcpOwogICAgICB9CgogICAgICAuY2xzLTEwIHsKICAgICAgICBmaWxsOiB1cmwoI2xpbmVhci1ncmFkaWVudC05KTsKICAgICAgfQoKICAgICAgLmNscy0xMSB7CiAgICAgICAgZmlsbDogdXJsKCNsaW5lYXItZ3JhZGllbnQtMTEpOwogICAgICB9CgogICAgICAuY2xzLTEyIHsKICAgICAgICBmaWxsOiB1cmwoI2xpbmVhci1ncmFkaWVudC02KTsKICAgICAgfQoKICAgICAgLmNscy0xMyB7CiAgICAgICAgZmlsbDogI2IzOGE0ZTsKICAgICAgfQoKICAgICAgLmNscy0xNCB7CiAgICAgICAgZmlsbDogdXJsKCNsaW5lYXItZ3JhZGllbnQpOwogICAgICB9CiAgICA8L3N0eWxlPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXItZ3JhZGllbnQiIHgxPSIxNDMuMzYiIHkxPSI5NC4yMSIgeDI9IjE0My4zNiIgeTI9IjM0LjkyIiBncmFkaWVudFVuaXRzPSJ1c2VyU3BhY2VPblVzZSI+CiAgICAgIDxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iI2IzOGE0ZSIvPgogICAgICA8c3RvcCBvZmZzZXQ9IjEiIHN0b3AtY29sb3I9IiNmYWRjYTUiLz4KICAgIDwvbGluZWFyR3JhZGllbnQ+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC0yIiB4MT0iMTQ3Ljg3IiB5MT0iOTQuMjEiIHgyPSIxNDcuODciIHkyPSIzNC45MiIgeGxpbms6aHJlZj0iI2xpbmVhci1ncmFkaWVudCIvPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXItZ3JhZGllbnQtMyIgeDE9IjE0Ny44NyIgeTE9Ijk0LjIxIiB4Mj0iMTQ3Ljg3IiB5Mj0iMzQuOTIiIHhsaW5rOmhyZWY9IiNsaW5lYXItZ3JhZGllbnQiLz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyLWdyYWRpZW50LTQiIHgxPSIxNDMuMzYiIHgyPSIxNDMuMzYiIHkyPSIzNC45MiIgeGxpbms6aHJlZj0iI2xpbmVhci1ncmFkaWVudCIvPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXItZ3JhZGllbnQtNSIgeDE9IjE0OS43NCIgeTE9Ijk0LjIxIiB4Mj0iMTQ5Ljc0IiB5Mj0iMzQuOTIiIHhsaW5rOmhyZWY9IiNsaW5lYXItZ3JhZGllbnQiLz4KICAgIDxsaW5lYXJHcmFkaWVudCBpZD0ibGluZWFyLWdyYWRpZW50LTYiIHgxPSI1Ni42NSIgeTE9IjEyMy45MiIgeDI9IjU2LjY1IiB5Mj0iMTAzLjYxIiB4bGluazpocmVmPSIjbGluZWFyLWdyYWRpZW50Ii8+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC03IiB4MT0iODQuNDYiIHkxPSIxMjMuOTEiIHgyPSI4NC40NiIgeTI9IjEwMy42IiB4bGluazpocmVmPSIjbGluZWFyLWdyYWRpZW50Ii8+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC04IiB4MT0iMTE1Ljk0IiB5MT0iMTIzLjkyIiB4Mj0iMTE1Ljk0IiB5Mj0iMTAzLjYxIiB4bGluazpocmVmPSIjbGluZWFyLWdyYWRpZW50Ii8+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC05IiB4MT0iMTQwLjY0IiB5MT0iMTIzLjkyIiB4Mj0iMTQwLjY0IiB5Mj0iMTAzLjYxIiB4bGluazpocmVmPSIjbGluZWFyLWdyYWRpZW50Ii8+CiAgICA8bGluZWFyR3JhZGllbnQgaWQ9ImxpbmVhci1ncmFkaWVudC0xMCIgeDE9IjE2Mi4yMyIgeTE9IjEyMy45MiIgeDI9IjE2Mi4yMyIgeTI9IjEwMy42MSIgeGxpbms6aHJlZj0iI2xpbmVhci1ncmFkaWVudCIvPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXItZ3JhZGllbnQtMTEiIHgxPSIyMTUuMzkiIHkxPSIxMjQuNjkiIHgyPSIyMTUuMzkiIHkyPSI1Ny40OSIgeGxpbms6aHJlZj0iI2xpbmVhci1ncmFkaWVudCIvPgogICAgPGxpbmVhckdyYWRpZW50IGlkPSJsaW5lYXItZ3JhZGllbnQtMTIiIHgxPSIyNDQuODkiIHkxPSIxMzYuOTgiIHgyPSIyNDQuODkiIHkyPSI4NC4xIiB4bGluazpocmVmPSIjbGluZWFyLWdyYWRpZW50Ii8+CiAgPC9kZWZzPgogIAogIDxnPgogICAgPGc+CiAgICAgIDxyZWN0IGNsYXNzPSJjbHMtMTQiIHg9IjE0MS43OSIgeT0iNzQuNzUiIHdpZHRoPSIzLjE0IiBoZWlnaHQ9IjMuMTQiLz4KICAgICAgPHJlY3QgY2xhc3M9ImNscy0xIiB4PSIxNDYuMyIgeT0iNzQuNzUiIHdpZHRoPSIzLjE0IiBoZWlnaHQ9IjMuMTQiLz4KICAgICAgPHJlY3QgY2xhc3M9ImNscy01IiB4PSIxNDYuMyIgeT0iNzkuMjYiIHdpZHRoPSIzLjE0IiBoZWlnaHQ9IjMuMTQiLz4KICAgICAgPHJlY3QgY2xhc3M9ImNscy00IiB4PSIxNDEuNzkiIHk9Ijc5LjI2IiB3aWR0aD0iMy4xNCIgaGVpZ2h0PSIzLjE0Ii8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNiIgZD0iTTE3Ni45OSw1MS4zNmMtNi4yNi0xNy41Ny0yNS4xMS0xOC43Ny0zMy4xLTE4Ljc3aC0yMy4xOXYxLjEzaDMuNTJjMS4zOSwwLDIuNTIsMS4xMywyLjUyLDIuNTJ2MzQuOTRsNS4wMi00LjExdi0zMy40MmgxMS44MWM0Ljk4LDAsMTIuNTMuMTIsMjAuODksNy4zLDkuMDcsNy44LDEyLjE2LDI2LjcyLDQuNjIsMzkuNjYtMi40MSw0LjEzLTUuMzUsNi44Ni04LjIyLDguNjZ2LTE3LjA5bDIuNTQsMi4yNCwxLTEuMTQtMTguMDctMTUuOTEtMjMuMjYsMTkuMDUuOTYsMS4xOCwyLjcyLTIuMjN2MTQuMDJjMCwxLjY5LTEuMzYsMy4wNi0zLjA0LDMuMDhsLTEuNzYuMDJjLS4xMiwwLS4yMi4xLS4yMi4yM2gwYzAsLjEyLjEuMjMuMjMuMjNoMTQuNzljLjEyLDAsLjIzLS4xLjIzLS4yMnMtLjEtLjIyLS4yMi0uMjNsLTEuOTQtLjAyYy0xLjY5LS4wMi0zLjA0LTEuMzktMy4wNC0zLjA4di0xOC4xM2wxNC41Mi0xMS44OSwxMy4wNCwxMS40OXYxOS4zYy00LjgyLDIuNTItOS4xNywyLjYtMTAuMjMsMi41OC0uMTQsMC0uMjUuMTEtLjI1LjI0cy4xMS4yNS4yNS4yNWMyMy44Mi0uMjksMzQuMTQtMjQuMzQsMjcuOS00MS44NVoiLz4KICAgIDwvZz4KICAgIDxnPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTEyIiBkPSJNNTUsMTAyLjc4aC04LjQ5di40NGguMDFjLjkzLDAsMS42OS43NiwxLjY5LDEuNjl2MTYuNjFjMCwuOTQtLjc2LDEuNjktMS43LDEuNjl2LjQ4aDcuNzZjMy45MiwwLDguNTMtMS4zMSwxMC44Ny01LjI3LDIuMzgtNC4wNCwyLjI0LTkuNzgtLjcyLTEyLjdzLTYuODYtMi45NC05LjQxLTIuOTRaTTU1LjIsMTIyLjY3Yy0yLjk1LDAtNC4wMS4wMS00LjAxLjAxdi0xOS4wNWg0LjA5YzIuNjMsMCw4LDEuMDQsOC40MSw4LjAzLjQsNi44My0zLjkxLDExLjAxLTguNDksMTEuMDFaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtOSIgZD0iTTg0LjQ2LDEwMi4zNWMtNS45NywwLTEwLjgxLDQuODMtMTAuODEsMTAuNzhzNC44NCwxMC43OCwxMC44MSwxMC43OCwxMC44MS00LjgzLDEwLjgxLTEwLjc4LTQuODQtMTAuNzgtMTAuODEtMTAuNzhaTTg0LjQ2LDEyMy4wM2MtNC4yNCwwLTcuNjctNC40My03LjY3LTkuOXMzLjQ0LTkuOSw3LjY3LTkuOSw3LjY3LDQuNDMsNy42Nyw5LjktMy40NCw5LjktNy42Nyw5LjlaIi8+CiAgICAgIDxwYXRoIGNsYXNzPSJjbHMtNyIgZD0iTTExNS45NCwxMTkuMDlsLTcuMTEtMTYuMzVoLTQuNTJ2LjQ3aC4xOWMuODIsMCwxLjQ4LjY2LDEuNDgsMS40OHYxNi44MWMwLC45MS0uNzIsMS42Ny0xLjY0LDEuN2gtLjAzdi40OWg0LjQ0di0uNDljLS45NCwwLTEuNy0uNzYtMS43LTEuN3YtMTUuN2w3LjU0LDE3LjhoLjU3bDcuNi0xOC4wMXYxNS44NmMwLC45NS0uNzcsMS43Mi0xLjcyLDEuNzJ2LjUyaDYuNDZ2LS40OWgtLjA3Yy0uOTUsMC0xLjcyLS43Ny0xLjcyLTEuNzJ2LTE2LjU5YzAtLjg4LjY4LTEuNjEsMS41Ni0xLjY4bC4yOS0uMDJ2LS40NWgtNC42OWwtNi45NCwxNi4zNVoiLz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xMCIgZD0iTTEzNy4zLDEwMy4xN2guMDFjMSwwLDEuODIuODEsMS44MiwxLjgydjE2LjQzYzAsMS0uODEsMS44Mi0xLjgyLDEuODJoLS4wMXYuNDRoNi42N3YtLjQ0Yy0xLDAtMS44Mi0uODEtMS44Mi0xLjgydi0xNi40M2MwLTEsLjgxLTEuODIsMS44Mi0xLjgydi0uNDRoLTYuNjd2LjQ0WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTIiIGQ9Ik0xNzAuMzIsMTIxLjc1bC03Ljk2LTE5LjM4LTIuMzQsMS4zMS40MiwxLjI1LTYuMzUsMTYuNzljLS4zMy44Ni0xLjE1LDEuNDQtMi4wNywxLjQ3di41aDQuNDZ2LS41aC0uMjhjLS44NiwwLTEuNDUtLjg3LTEuMTQtMS42N2wxLjkzLTQuODdoOC4wOWwyLjEsNS4yNWMuMjIuNTUtLjE5LDEuMTYtLjc4LDEuMTZoLS41OHYuNTZoNi42M3YtLjQ0Yy0uOTMsMC0xLjc3LS41Ni0yLjEyLTEuNDJaTTE1Ny4zNCwxMTUuNzVsMy42OC05LjMsMy43MSw5LjNoLTcuMzlaIi8+CiAgICA8L2c+CiAgICA8Zz4KICAgICAgPHBhdGggY2xhc3M9ImNscy0xMSIgZD0iTTIyNi43Nyw5Ny42MmMuMDUtLjExLjExLS4xNy4xNy0uMTguMjUtLjA1LDMuNC0uMzIsNS4wOC0uNDMsMi45NS0uMTksNC45Ni0uMjYsNy4zNS0uMjYsMy4zOSwwLDQuOTcuMTEsNi4xNC40NC41OS4xNy43MS4xOC45Mi4wOC4zLS4xMy4zOC0uNDYuMTgtLjc0LS4xLS4xNS0uNTQtLjM2LS45NC0uNDYtLjg3LS4yMi0yLjg0LS4zOS01LjQ4LS40Ny0xLjUyLS4wNS0yLjk5LS4wMy01LjA2LjA2LTIuMjkuMS02LjAyLjMyLTcuMzMuNDJsLS4yNi4wMi4xNi0uMzJjLjI2LS41Mi44NC0xLjU4LDEuNjEtMi45NCwxLjA4LTEuOSwxLjUyLTIuNzEsMS43My0zLjEzLjE3LS4zNC4xOC0uNC4xOC0uNjUsMC0uNDYtLjIyLS43MS0uNjQtLjc0LS40Mi0uMDMtLjcxLjE0LTEuMDMuNjMtLjUuNzUtMS45NiwzLjMyLTMuMjcsNS43Ny0uNDMuOC0uODEsMS40OS0uODQsMS41My0uMDYuMDctLjIzLjA5LTEuMjguMjItMy4zOS4zOS02Ljc1Ljk4LTkuNDEsMS42Ni0zLjAxLjc2LTQuNzEsMS40My01LjEyLDIuMDItLjIxLjMtLjEzLjc0LjIsMS4wOC4yLjIuNC4yOS43MS4zMS4zLjAyLjQ5LS4wNC42Ny0uMTkuMTUtLjEzLjE5LS4yNy4xNC0uNDUtLjAzLS4wOS0uMDMtLjE1LDAtLjE4LjA5LS4xMSwxLjQ1LS41OSwyLjc0LS45NiwxLjA3LS4zMSwzLjE5LS44Myw0LjI3LTEuMDUuODctLjE4LDIuNTctLjQ3LDMuNzUtLjY2LjQyLS4wNiwyLjU2LS4zNSwyLjY0LS4zNS4wMSwwLS4yOS42Mi0uNjcsMS4zOC0xLjA1LDIuMDgtMi4wNiw0LjIxLTMuMzUsNy4wNC0uNDIuOTMtLjc3LDEuNy0uNzgsMS43MSwwLDAtLjI2LjA4LS41Ni4xNy00LjI1LDEuMTktOS4wMSwyLjg0LTEzLjA0LDQuNTNsLS41NS4yMy0uNDQtLjI1Yy0uODMtLjQ2LTIuMDgtLjk3LTMuMjgtMS4zMy0xLjQzLS40My0yLjg4LS43My03LjIyLTEuNDgtNC40Mi0uNzYtNi4yNi0xLjI4LTcuNDktMi4xLS40OC0uMzItLjktLjkxLTEtMS40MS0uMDctLjMzLS4wMi0uOTkuMDktMS40Mi4zNy0xLjMzLDEuNTEtMy4xNSwzLjA3LTQuODguODQtLjk0LDIuMy0yLjMyLDMuNDEtMy4yNCwxLjY1LTEuMzYsNC4yLTMuMTgsNS44Ni00LjE3LDIuNDgtMS40Nyw1LjIyLTIuNzgsNy40NC0zLjUzLDQuMjItMS40Myw3LjQxLTEuODEsOC45Ny0xLjA3LjM2LjE3Ljc1LjU0Ljg5Ljg2LjQxLjg4LjE1LDIuMjQtLjcyLDMuNzktLjcxLDEuMjctMS42OCwyLjYzLTIuNzcsMy44Ny0uOC45MS0uODcsMS4wNi0uNjIsMS4zLjExLjExLjMxLjEyLjUxLjAzLjE5LS4wOSwxLjMzLTEuMjQsMS45Ni0xLjk3LDEuNTMtMS43OSwyLjcxLTMuODIsMy01LjE2LjEtLjQ1LjEtMS4zNiwwLTEuNzktLjE0LS42Mi0uNC0xLjExLS43OS0xLjU0LS41OC0uNjItMS40OS0xLjA0LTIuNjItMS4yLS40My0uMDYtMS4zNC0uMS0xLjg5LS4wOC0yLjQ2LjEtNS43NS45LTkuMDEsMi4yLTEuMzYuNTQtMS45Ni44MS0zLjExLDEuMzktNC45MywyLjQ3LTkuNjgsNi4xLTEyLjkyLDkuODctMS43LDEuOTgtMi42MywzLjU3LTIuOTgsNS4wOS0uMS40My0uMSwxLjM1LDAsMS43My4xLjM4LjMyLjg5LjUzLDEuMi41Ny44NiwxLjk0LDEuNzQsMy41OCwyLjMxLDEuNTEuNTIsMi42My43Nyw2LjAxLDEuMzUsMy45Ni42Nyw1LjA5Ljg5LDYuMzIsMS4yLDEuMDYuMjcsMi4yOC42OSwzLjEzLDEuMDhsLjMyLjE1LTEuMzguNjFjLTQuMDgsMS44LTYuODMsMy4yMy0xMC4wNCw1LjIzLTQuMjIsMi42Mi02Ljg3LDQuOTMtNy44LDYuNzktLjY3LDEuMzQtLjMzLDIuNTcuODUsMy4xNC4zOS4xOS43My4yOSwxLjI4LjQuNDguMDksMS43NC4wOSwyLjQ2LDAsMi45Ni0uMzgsNi4zMS0xLjY4LDkuOTktMy44OSwzLjY3LTIuMiw2LjU2LTQuODUsNy43OS03LjE1LjU0LTEsLjc5LTIuMDcuNjgtMi45LS4xMS0uODctLjQzLTEuNTUtMS4wMy0yLjE5bC0uMTctLjE4LjE5LS4wOGMuNDMtLjE5LDMuNjgtMS40OCw0LjUtMS43OSwxLjc3LS42NywzLjYyLTEuMjksNS41NC0xLjg4LDEuMTctLjM2LDIuNTQtLjc2LDIuNTgtLjc2LjAxLDAsMCwuMDYtLjAzLjEzcy0uMjcuNjEtLjUyLDEuMmMtMi4yMSw1LjA3LTQuNCwxMC43LTUuMTQsMTMuMjEtLjM4LDEuMy0uNTIsMS45OC0uNTUsMi43NS0uMDIuNjIuMDEuOS4xNSwxLjIxLjEyLjI1LjMuNDQuNTYuNTYuMzkuMTgsMSwuMTEsMS4yOC0uMTQuMTEtLjEuMjItLjM2LjIyLS41NCwwLS4xNC0uMDgtLjQzLS4xMi0uNDMtLjEzLS4wMS0uNDUtLjE2LS41MS0uMjQtLjM4LS41MS4zNy0yLjk2LDIuNzctOC45OC40My0xLjA4LDEuMDItMi41NCwxLjMyLTMuMjMuMy0uNy44LTEuODksMS4xMi0yLjY0LDEuMzktMy4zLDQuMzEtOS40Nyw2LjAyLTEyLjc2LjM0LS42Ni42Ni0xLjI3LjctMS4zNVpNMjAwLjM0LDEyMy4yNGMtMi42LDEuOTUtNS4zMSwzLjQyLTcuOTQsNC4yOC0yLjM5Ljc5LTQuODQsMS01LjcxLjQ4LS4zLS4xOC0uNDgtLjQ1LS40OC0uNzMsMC0uNTEuNDgtMS40MiwxLjE3LTIuMjUsMS40LTEuNjcsMy42Ny0zLjQsNy42My01LjgxLDIuNzMtMS42Niw1LjY3LTMuMTgsOS4zMi00LjguMzYtLjE2LjY2LS4yOS42Ny0uMjksMCwwLC4xLjA3LjIxLjE1LjU1LjQzLjg3LDEuMDguODcsMS43OSwwLDEuODYtMi4wMyw0LjQtNS43Myw3LjE4WiIvPgogICAgICA8cGF0aCBjbGFzcz0iY2xzLTMiIGQ9Ik0yNjUuNjIsMTA5LjU2Yy0uNzMsMC0xLjI3LjEzLTIuMzUuNTYtMS41NC42MS0zLjE1LDEuNDctNS4wNSwyLjY2LS42NS40MS0xLjcyLDEuMTMtMi4xNywxLjQ2LS4wOS4wNy0uMTcuMTEtLjE4LjEtLjA0LS4wNS0uNS0yLjAxLS41NC0yLjMzLS4xOC0xLjIxLS4xLTEuOTMuMjktMi41OC4yOC0uNDYsMS4yNy0xLjM4LDEuNzQtMS42MS4xNy0uMDguMi0uMDkuMjctLjA0LjE0LjA5LjE2LjI5LjA4LjczLS4wNi4zNi0uMDYuNDEtLjAxLjUzLjA3LjE3LjE2LjIyLjM5LjIyLjI1LDAsLjQtLjA3LjYzLS4zMi41NS0uNTguNjItMS41Ny4xNS0yLjA2LS4yNi0uMjctLjY0LS4zOS0xLjIyLS4zOS0uMjIsMC0uNDQuMDEtLjQ4LjAyLS42Ni4xNS0xLjE3LjM2LTEuNzIuNzMtLjM3LjI0LS45OC44My0xLjI3LDEuMjItLjI0LjMyLS41Ny45NC0uNjgsMS4yOGwtLjA3LjIxLS43NS40NmMtMS4zNS44MS00LjIzLDIuNjktNS43MywzLjc0LS4yLjE0LS4zNi4yNC0uMzYuMjNzLjE0LS4zMS4zLS42N2MuMTctLjM2LjQ4LTEuMDIuNjktMS40OC4yMS0uNDYuNi0xLjI4Ljg3LTEuODMuMjctLjU1LjUtMS4wOC41My0xLjE3LjA2LS4yOC0uMDItLjU1LS4yMS0uNzUtLjE4LS4xOS0uMzUtLjI1LS42OC0uMjUtLjM5LDAtLjUuMDgtMS45MywxLjQtMS45OSwxLjg0LTIuMzYsMi4xOC0yLjkyLDIuNjctMS43NywxLjU2LTMuMDMsMi40Ny0zLjU2LDIuNTctLjIxLjA0LS4yNS0uMDMtLjE5LS4zNi4xNy0xLjAzLjk2LTIuNDksMi4zMS00LjI0LjY1LS44NS43NC0xLjAxLjc0LTEuMzIsMC0uNDUtLjI3LS43MS0uNzctLjc1LS4zLS4wMi0uNTEuMDUtLjc1LjI2LS4wOC4wNy0uNDUuNTMtLjgxLDEuMDItLjcxLjk1LTEuMTMsMS40MS0xLjg5LDIuMDQtMS41NSwxLjMtMy44NiwyLjc5LTUuMTQsMy4zMS0uOTkuNDEtMS42NS40NC0xLjg5LjEtLjEzLS4xOS0uMi0uNTUtLjE3LS45LjA3LS44Ny4zNy0xLjY0LDEuMTgtMy4wMS41Ny0uOTcuNjktMS4yMi42OS0xLjQ0LDAtLjUxLS4zOC0uOTItLjgyLS44OC0uMjYuMDItLjM3LjEtLjY1LjQ3LS4yNi4zNC0uMjMuMzUtLjM0LS4wNy0uMDctLjI4LS4zMS0uNjItLjUzLS43Ni0uMjYtLjE3LS41MS0uMjMtLjkxLS4yMy0xLjA2LDAtMi4xNy41OS0zLjQ1LDEuODMtMS4yLDEuMTctMi4yLDIuNi0yLjU5LDMuNjktLjI0LjY2LS4yOCwxLjI4LS4xMSwxLjcxLjIyLjU3LjU4LjgsMS4xNi43Ny4zNS0uMDIuNTUtLjA5LDEuMDItLjMyLjc4LS4zOSwxLjUzLTEuMDIsMy4wOC0yLjU3LjY4LS42OCwxLjIyLTEuMiwxLjItMS4xNi0uMDYuMTYtLjIxLjgyLS4yNiwxLjEzLS4wNi40LS4wMiwxLjE3LjA2LDEuNDkuMjEuNzYuNjMsMS4yMSwxLjMzLDEuMzkuMzYuMDksMS4wMi4wNiwxLjQ3LS4wOCwxLjAzLS4zLDIuMDgtLjg0LDMuNDktMS43Ny41OS0uMzksMS43MS0xLjIxLDIuMjItMS42MmwuMTItLjEtLjE1LjM4Yy0uNTksMS40Ni0uNjUsMi4zNy0uMTcsMi45LjE5LjIxLjQ2LjM1Ljc2LjM4LjUzLjA1LDEuMzktLjM0LDIuNDctMS4xMiwxLS43MywxLjY5LTEuMzIsMy41LTMsLjY2LS42MSwxLjItMS4xLDEuMi0xLjA5LjAyLjAyLS4zLjcxLTEuMiwyLjYyLTEuMjQsMi42My0xLjI5LDIuNzMtMS4zNCwyLjc2LS4xMi4wNi0xLjc4LDEuMjMtMi42NywxLjg3LTQuMTMsMi45Ny02LjQsNC44Ni05LjI0LDcuNjktMS4zMiwxLjMyLTEuNzYsMS43OS0yLjU2LDIuNzUtMy4xMiwzLjczLTUuMDQsNy44Ny00Ljc3LDEwLjMuMTIsMS4xLjU2LDEuNzEsMS40NSwxLjk4LjM0LjEsMS4xMi4xLDEuNTgtLjAyLjcyLS4xOCwxLjUtLjU2LDIuNDYtMS4xOSwxLjA3LS43LDEuNzctMS4yOSwyLjkxLTIuNDMsMS4yMi0xLjIyLDIuMDktMi4yNCwzLjI5LTMuODMsMS43MS0yLjI4LDMuMTEtNC40OSw1LTcuODkuOTktMS43OSwyLjktNS41Nyw0LjE3LTguMjRsLjUzLTEuMTIuNi0uNDJjMS4zNS0uOTQsMy40OC0yLjM3LDUuMTctMy40N2wxLjc5LTEuMTcuMDIuNDVjLjAzLjU0LjEyLDEuMDQuMzksMi4yMi4xMS40OS4yNCwxLjA5LjI5LDEuMzMuMDQuMjQuMDkuNDcuMDkuNTEuMDEuMDUtLjE2LjIxLS42MS41Ni0xLjgxLDEuNDMtMy4wNCwyLjctMy45Niw0LjA5LS44NSwxLjI4LTEuMSwyLjE1LS43OSwyLjc3LjM0LjY4LDEuMzMuOTcsMi4zMy42OC44Ny0uMjUsMS43OS0uODYsMi42NC0xLjc0LDEuMjctMS4zMSwyLjEtMi44MiwyLjM1LTQuMjcuMDktLjQ5LjExLTEuMzkuMDYtMS45NWwtLjAzLS4yOS40Mi0uMzFjMS40OC0xLjA5LDMuMy0yLjI5LDQuNDgtMi45NS42Ni0uMzcsMS45My0xLDIuNTEtMS4yNi4yNS0uMTEuNzYtLjMxLDEuMTQtLjQ0LDEuMjItLjQ0LDEuNi0uNjIsMS42Mi0uNzguMDItLjE2LS4wOC0uMTktLjYyLS4xOVpNMjI3LjY3LDExMy4xOWMtLjkxLjc0LTEuOTIsMS4zMi0yLjI5LDEuMzItLjEzLDAtLjE0LS4wNS0uMDYtLjM3LjExLS4zOS4yOC0uNzMuNzEtMS4zNi41LS43NC43NS0xLjA1LDEuNDEtMS43Ljc2LS43NSwxLjQ2LTEuMjQsMi4wMi0xLjQyLjI4LS4wOS43MS0uMS44Ni0uMDIuMTUuMDguMjcuMjQuMjcuMzcsMCwuMjUtMi4wMiwyLjQ0LTIuOTMsMy4xOFpNMjQyLjcxLDExOC4zNGMtLjE1LjMzLTEuODEsMy42NS0yLjMzLDQuNjUtMy4wOCw1LjkxLTYuOTYsMTEuNDQtOS45LDE0LjExLTIsMS44Mi0zLjY4LDIuNjctNC40OCwyLjI2LS4zNi0uMTgtLjUtLjU3LS40Ny0xLjI2LjE0LTIuNTUsMi4yOC02LjQ2LDUuNDktMTAuMDYsMS40Ni0xLjY0LDMuODgtMy45LDYuMDMtNS42MywxLjMyLTEuMDYsNS42MS00LjI4LDUuNzMtNC4yOS4wMSwwLS4wMS4wOS0uMDcuMjFaTTI1My45OSwxMTcuNjFjLS4xOC43NC0uNDMsMS40Mi0uNjgsMS45MS0uNzcsMS40Ny0yLjAxLDIuNjgtMy4wOSwzLjAyLS4yMi4wNy0uMjMuMDctLjI4LDAtLjIzLS4zMS40LTEuNjIsMS4zNi0yLjgyLjM3LS40Ni45NS0xLjA4LDEuNDMtMS41NC41NC0uNTEsMS4zNy0xLjIxLDEuMzgtMS4xNywwLC4wMi0uMDUuMjktLjEzLjZaIi8+CiAgICA8L2c+CiAgICA8cmVjdCBjbGFzcz0iY2xzLTEzIiB4PSI0Ni41IiB5PSIxMzYuODgiIHdpZHRoPSI0NC4wNyIgaGVpZ2h0PSIyLjI4Ii8+CiAgICA8cmVjdCBjbGFzcz0iY2xzLTEzIiB4PSIxOTEuMzIiIHk9IjEzNi44OCIgd2lkdGg9IjI0LjgyIiBoZWlnaHQ9IjIuMjgiLz4KICAgIDxyZWN0IGNsYXNzPSJjbHMtMTMiIHg9IjExNi41NyIgeT0iMTc2LjkxIiB3aWR0aD0iMjguMzciIGhlaWdodD0iMS43NSIvPgogICAgPHJlY3QgY2xhc3M9ImNscy0xMyIgeD0iMTU4LjI5IiB5PSIxNzYuOTEiIHdpZHRoPSIyOC4zNyIgaGVpZ2h0PSIxLjc1Ii8+CiAgICA8cG9seWdvbiBjbGFzcz0iY2xzLTEzIiBwb2ludHM9IjE1MS42MSAxNzMuMjIgMTUwLjI2IDE3Ni40MyAxNDcuMDQgMTc3Ljc5IDE1MC4yNiAxNzkuMTQgMTUxLjYxIDE4Mi4zNiAxNTIuOTcgMTc5LjE0IDE1Ni4xOCAxNzcuNzkgMTUyLjk3IDE3Ni40MyAxNTEuNjEgMTczLjIyIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEzIiBkPSJNMTA3LjQ5LDEzOC4xOWgtMS4wMnYzLjM4Yy0uNzcuNTYtMS42Ni43Ny0yLjYyLjc3LTIuNDYsMC00LjI4LTEuNzgtNC4yOC00LjE1czEuODItNC4xNSw0LjI5LTQuMTVjMS4xNywwLDIuMTguMzQsMy4wMiwxLjE3bC42Ni0uNjdjLS44OS0uOTYtMi4yLTEuNDUtMy43Mi0xLjQ1LTMuMDYsMC01LjMsMi4xNi01LjMsNS4xczIuMjMsNS4xLDUuMjgsNS4xYzEuMzksMCwyLjczLS40MywzLjY4LTEuMjd2LTMuODJaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEzIiBkPSJNMTIyLjk0LDEzOS43NmMxLjQ2LS40NywyLjI5LTEuNTcsMi4yOS0zLjE1LDAtMi4xNS0xLjU1LTMuNDQtNC4wOS0zLjQ0aC0zLjc1djEwLjAyaDEuMDZ2LTMuMThoMi42OWMuMjksMCwuNTQtLjAxLjgtLjA0bDIuMjksMy4yMmgxLjE2bC0yLjQ1LTMuNDRaTTEyMS4xMSwxMzkuMTJoLTIuNjZ2LTUuMDJoMi42NmMyLDAsMy4wNi45MiwzLjA2LDIuNTJzLTEuMDYsMi41MS0zLjA2LDIuNTFaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEzIiBkPSJNMTQ0LjI3LDEzOC4xOWMwLTIuOTMtMi4yNS01LjEtNS4yNS01LjFzLTUuMjcsMi4xOC01LjI3LDUuMSwyLjIzLDUuMSw1LjI3LDUuMSw1LjI1LTIuMTYsNS4yNS01LjFaTTEzNC43OSwxMzguMTljMC0yLjM5LDEuOC00LjE1LDQuMjItNC4xNXM0LjE5LDEuNzYsNC4xOSw0LjE1LTEuNzksNC4xNS00LjE5LDQuMTUtNC4yMi0xLjc2LTQuMjItNC4xNVoiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMTMiIGQ9Ik0xNjEuNjksMTM4Ljkydi01Ljc0aC0xLjAzdjUuN2MwLDIuMzgtMS4xMiwzLjQ2LTMuMDgsMy40NnMtMy4wNi0xLjA5LTMuMDYtMy40NnYtNS43aC0xLjA2djUuNzRjMCwyLjg4LDEuNTYsNC4zNyw0LjEyLDQuMzdzNC4xMS0xLjQ5LDQuMTEtNC4zN1oiLz4KICAgIDxwYXRoIGNsYXNzPSJjbHMtMTMiIGQ9Ik0xNzUuNTMsMTMzLjE4aC0zLjc1djEwLjAyaDEuMDZ2LTMuMTZoMi42OWMyLjU1LDAsNC4wOS0xLjI5LDQuMDktMy40MnMtMS41NS0zLjQ0LTQuMDktMy40NFpNMTc1LjUsMTM5LjFoLTIuNjZ2LTUuMDFoMi42NmMyLDAsMy4wNi45MiwzLjA2LDIuNTJzLTEuMDYsMi40OS0zLjA2LDIuNDlaIi8+CiAgICA8cG9seWdvbiBjbGFzcz0iY2xzLTEzIiBwb2ludHM9IjU0LjQ3IDE2NCA1NS4xIDE2NCA1NS4xIDE2MS40NyA1OC4xOCAxNjEuNDcgNTguMTggMTYwLjkyIDU1LjEgMTYwLjkyIDU1LjEgMTU4LjU4IDU4LjU2IDE1OC41OCA1OC41NiAxNTguMDMgNTQuNDcgMTU4LjAzIDU0LjQ3IDE2NCIvPgogICAgPHBvbHlnb24gY2xhc3M9ImNscy0xMyIgcG9pbnRzPSI2NC4wNyAxNjEuMjQgNjcuMTUgMTYxLjI0IDY3LjE1IDE2MC43IDY0LjA3IDE2MC43IDY0LjA3IDE1OC41OCA2Ny41MyAxNTguNTggNjcuNTMgMTU4LjAzIDYzLjQ0IDE1OC4wMyA2My40NCAxNjQgNjcuNjYgMTY0IDY3LjY2IDE2My40NSA2NC4wNyAxNjMuNDUgNjQuMDcgMTYxLjI0Ii8+CiAgICA8cG9seWdvbiBjbGFzcz0iY2xzLTEzIiBwb2ludHM9IjczLjM0IDE2MS4yNCA3Ni40MyAxNjEuMjQgNzYuNDMgMTYwLjcgNzMuMzQgMTYwLjcgNzMuMzQgMTU4LjU4IDc2LjggMTU4LjU4IDc2LjggMTU4LjAzIDcyLjcxIDE1OC4wMyA3Mi43MSAxNjQgNzYuOTMgMTY0IDc2LjkzIDE2My40NSA3My4zNCAxNjMuNDUgNzMuMzQgMTYxLjI0Ii8+CiAgICA8cG9seWdvbiBjbGFzcz0iY2xzLTEzIiBwb2ludHM9IjgyLjYyIDE1OC4wMyA4MS45OSAxNTguMDMgODEuOTkgMTY0IDg1Ljk2IDE2NCA4NS45NiAxNjMuNDUgODIuNjIgMTYzLjQ1IDgyLjYyIDE1OC4wMyIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xMyIgZD0iTTk4LjE2LDE1OC4wM2wtMi43Myw1Ljk3aC42NmwuNzItMS41OWgzLjMybC43MiwxLjU5aC42N2wtMi43My01Ljk3aC0uNjJaTTk3LjA0LDE2MS44OWwxLjQzLTMuMjEsMS40MywzLjIxaC0yLjg2WiIvPgogICAgPHBvbHlnb24gY2xhc3M9ImNscy0xMyIgcG9pbnRzPSIxMDQuODQgMTU4LjU4IDEwNi45NCAxNTguNTggMTA2Ljk0IDE2NCAxMDcuNTcgMTY0IDEwNy41NyAxNTguNTggMTA5LjY3IDE1OC41OCAxMDkuNjcgMTU4LjAzIDEwNC44NCAxNTguMDMgMTA0Ljg0IDE1OC41OCIvPgogICAgPHBvbHlnb24gY2xhc3M9ImNscy0xMyIgcG9pbnRzPSIxMjUuMDQgMTY0IDEyNS4wNCAxNTguMDMgMTI0LjQyIDE1OC4wMyAxMjQuNDIgMTYwLjY5IDEyMC42OCAxNjAuNjkgMTIwLjY4IDE1OC4wMyAxMjAuMDUgMTU4LjAzIDEyMC4wNSAxNjQgMTIwLjY4IDE2NCAxMjAuNjggMTYxLjI1IDEyNC40MiAxNjEuMjUgMTI0LjQyIDE2NCAxMjUuMDQgMTY0Ii8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEzIiBkPSJNMTMwLjAzLDE2MS4wMmMwLDEuNzQsMS4zMywzLjA0LDMuMTQsMy4wNHMzLjEzLTEuMjksMy4xMy0zLjA0LTEuMzQtMy4wNC0zLjEzLTMuMDQtMy4xNCwxLjMtMy4xNCwzLjA0Wk0xMzUuNjYsMTYxLjAyYzAsMS40Mi0xLjA3LDIuNDctMi41LDIuNDdzLTIuNTItMS4wNS0yLjUyLTIuNDcsMS4wNy0yLjQ3LDIuNTItMi40NywyLjUsMS4wNSwyLjUsMi40N1oiLz4KICAgIDxwb2x5Z29uIGNsYXNzPSJjbHMtMTMiIHBvaW50cz0iMTQ3LjQ4IDE2NCAxNDcuNDggMTU4LjAzIDE0Ni45NiAxNTguMDMgMTQ0LjQgMTYyLjQ2IDE0MS44IDE1OC4wMyAxNDEuMjggMTU4LjAzIDE0MS4yOCAxNjQgMTQxLjg5IDE2NCAxNDEuODkgMTU5LjI1IDE0NC4yMyAxNjMuMjQgMTQ0LjUzIDE2My4yNCAxNDYuODggMTU5LjIyIDE0Ni44OCAxNjQgMTQ3LjQ4IDE2NCIvPgogICAgPHBvbHlnb24gY2xhc3M9ImNscy0xMyIgcG9pbnRzPSIxNTMuNjMgMTYxLjI0IDE1Ni43MiAxNjEuMjQgMTU2LjcyIDE2MC43IDE1My42MyAxNjAuNyAxNTMuNjMgMTU4LjU4IDE1Ny4wOSAxNTguNTggMTU3LjA5IDE1OC4wMyAxNTMgMTU4LjAzIDE1MyAxNjQgMTU3LjIyIDE2NCAxNTcuMjIgMTYzLjQ1IDE1My42MyAxNjMuNDUgMTUzLjYzIDE2MS4yNCIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xMyIgZD0iTTE2Mi4yOCwxNjUuMjRsLjM2LTEuMThjLjA5LS4yNC4xMi0uMzUuMTItLjQ5LDAtLjI2LS4xOS0uNDYtLjQ1LS40NnMtLjQ1LjItLjQ1LjQ2YzAsLjIyLjEzLjM4LjMxLjQzbC0uMjksMS4yNGguNDFaIi8+CiAgICA8cGF0aCBjbGFzcz0iY2xzLTEzIiBkPSJNMTc1LjMyLDE1OC4wM2wtMi43Myw1Ljk3aC42NmwuNzItMS41OWgzLjMzbC43MiwxLjU5aC42N2wtMi43My01Ljk3aC0uNjJaTTE3NC4yLDE2MS44OWwxLjQzLTMuMjEsMS40MywzLjIxaC0yLjg2WiIvPgogICAgPHBvbHlnb24gY2xhc3M9ImNscy0xMyIgcG9pbnRzPSIxODcuNiAxNjIuODcgMTgzLjc2IDE1OC4wMyAxODMuMjQgMTU4LjAzIDE4My4yNCAxNjQgMTgzLjg3IDE2NCAxODMuODcgMTU5LjE2IDE4Ny43IDE2NCAxODguMjIgMTY0IDE4OC4yMiAxNTguMDMgMTg3LjYgMTU4LjAzIDE4Ny42IDE2Mi44NyIvPgogICAgPHBvbHlnb24gY2xhc3M9ImNscy0xMyIgcG9pbnRzPSIxOTUuNSAxNjEuMzggMTkzLjQ1IDE1OC4wMyAxOTIuNzggMTU4LjAzIDE5NS4xNiAxNjEuOTQgMTk1LjE2IDE2NCAxOTUuNzkgMTY0IDE5NS43OSAxNjEuOTQgMTk4LjE3IDE1OC4wMyAxOTcuNTQgMTU4LjAzIDE5NS41IDE2MS4zOCIvPgogICAgPHBvbHlnb24gY2xhc3M9ImNscy0xMyIgcG9pbnRzPSIyMDguNDEgMTYzLjE5IDIwNi42NSAxNTguMDMgMjA2LjA2IDE1OC4wMyAyMDQuMjggMTYzLjE2IDIwMi41NiAxNTguMDMgMjAxLjkxIDE1OC4wMyAyMDMuOTIgMTY0IDIwNC41OCAxNjQgMjA2LjMzIDE1OC45MSAyMDguMDggMTY0IDIwOC43NSAxNjQgMjEwLjc2IDE1OC4wMyAyMTAuMTUgMTU4LjAzIDIwOC40MSAxNjMuMTkiLz4KICAgIDxwb2x5Z29uIGNsYXNzPSJjbHMtMTMiIHBvaW50cz0iMjE5Ljg1IDE2MC42OSAyMTYuMTEgMTYwLjY5IDIxNi4xMSAxNTguMDMgMjE1LjQ4IDE1OC4wMyAyMTUuNDggMTY0IDIxNi4xMSAxNjQgMjE2LjExIDE2MS4yNSAyMTkuODUgMTYxLjI1IDIxOS44NSAxNjQgMjIwLjQ3IDE2NCAyMjAuNDcgMTU4LjAzIDIxOS44NSAxNTguMDMgMjE5Ljg1IDE2MC42OSIvPgogICAgPHBvbHlnb24gY2xhc3M9ImNscy0xMyIgcG9pbnRzPSIyMjYuNjIgMTYxLjI0IDIyOS43MSAxNjEuMjQgMjI5LjcxIDE2MC43IDIyNi42MiAxNjAuNyAyMjYuNjIgMTU4LjU4IDIzMC4wOCAxNTguNTggMjMwLjA4IDE1OC4wMyAyMjUuOTkgMTU4LjAzIDIyNS45OSAxNjQgMjMwLjIxIDE2NCAyMzAuMjEgMTYzLjQ1IDIyNi42MiAxNjMuNDUgMjI2LjYyIDE2MS4yNCIvPgogICAgPHBhdGggY2xhc3M9ImNscy0xMyIgZD0iTTIzOS45NCwxNjAuMDhjMC0xLjI4LS45Mi0yLjA1LTIuNDQtMi4wNWgtMi4yM3Y1Ljk3aC42M3YtMS44OWgxLjZjLjE3LDAsLjMyLDAsLjQ4LS4wM2wxLjM2LDEuOTJoLjY5bC0xLjQ2LTIuMDVjLjg3LS4yOCwxLjM2LS45NCwxLjM2LTEuODhaTTIzNy40OCwxNjEuNTdoLTEuNTl2LTIuOTloMS41OWMxLjE5LDAsMS44Mi41NSwxLjgyLDEuNXMtLjYzLDEuNDktMS44MiwxLjQ5WiIvPgogICAgPHBvbHlnb24gY2xhc3M9ImNscy0xMyIgcG9pbnRzPSIyNDUuNjMgMTYxLjI0IDI0OC43MiAxNjEuMjQgMjQ4LjcyIDE2MC43IDI0NS42MyAxNjAuNyAyNDUuNjMgMTU4LjU4IDI0OS4wOSAxNTguNTggMjQ5LjA5IDE1OC4wMyAyNDUgMTU4LjAzIDI0NSAxNjQgMjQ5LjIyIDE2NCAyNDkuMjIgMTYzLjQ1IDI0NS42MyAxNjMuNDUgMjQ1LjYzIDE2MS4yNCIvPgogIDwvZz4KPC9zdmc+" alt="Domia Stays Group S.L. Feel at home, anywhere" width="176" height="121"><p id="ftrP"></p></div>
+      <div><h2 id="ftrC"></h2><ul><li>+34 666 64 72 45</li><li>info@domiastays.com</li><li>Benidorm, 03502</li></ul></div>
+      <div><h2 id="ftrT"></h2><div class="trust"><span>Registro de Turismo CV</span><span>SES.Hospedajes</span><span>GDPR · LOPDGDD</span></div></div>
+    </div>
+    <div class="ftr__bar"><span>© 2026 Domia Stays Group S.L.</span><span id="foot"></span><span class="ftr__tag">Feel at home, anywhere</span></div>
+  </div>
+</footer>
+<div class="bar off" id="bar"><span class="bar__k"><span id="barK"></span><b id="barV" class="num"></b></span><a class="btn btn--gold btn--sm" id="barCta" href="https://wa.me/34666647245" target="_blank" rel="noopener"></a></div>
+
+<script>
+/* ===== ENGINE (pure; no DOM) ===== */
+var R = {
+  vatStd: 0.21, commission: 0.20, domiaAnnual: 250,
+  ibiRate: 0.0082, irnrEU: 0.19, irnrNonEU: 0.24, wResident: 0.19,
+  amortBuilding: 0.03, amortFurniture: 0.10, minPersonal: 5550,
+  stateScale: [[12450,.095],[20200,.12],[35200,.15],[60000,.185],[300000,.225],[Infinity,.245]],
+  cvScale: [[12000,.087],[22000,.116],[32000,.145],[42000,.169],[52000,.193],[62000,.218],[72000,.243],[100000,.26],[150000,.2725],[200000,.2825],[Infinity,.2925]],
+  imputScale: [[100000,.011],[500000,.015],[1000000,.02],[Infinity,.03]]
+};
+function scaleTax(base, sc) {
+  var t = 0, lo = 0;
+  for (var i = 0; i < sc.length; i++) { if (base > lo) t += (Math.min(base, sc[i][0]) - lo) * sc[i][1]; lo = sc[i][0]; }
+  return t;
+}
+function irpf(base) {
+  if (base <= 0) return 0;
+  var f = function (sc) { return Math.max(0, scaleTax(base, sc) - scaleTax(R.minPersonal, sc)); };
+  return f(R.stateScale) + f(R.cvScale);
+}
+function marginal(base) {
+  var r = 0;
+  [R.stateScale, R.cvScale].forEach(function (s) { for (var i = 0; i < s.length; i++) { if (base < s[i][0]) { r += s[i][1]; return; } } });
+  return r;
+}
+function calcYear(p) {
+  var vr = p.vatRate, A = p.model !== "B";
+  var nights = Math.round(365 * p.occ), rentedShare = nights / 365, idle = 1 - rentedShare;
+  var stays = nights / Math.max(1, p.avgStay);
+  var tot = 0, blended = 0, platPart = 0, k;
+  for (k in p.mix) tot += p.mix[k];
+  for (k in p.mix) { var w = p.mix[k] / (tot || 1); blended += w * p.fees[k]; if (k !== "direct") platPart += w * p.fees[k]; }
+
+  // guest money
+  var accomGross = p.adr * nights;
+  var cleanGross = p.cleanCharged ? p.cleanFee * stays : 0;
+  var guestTotal = accomGross + cleanGross;
+  var vatOut = guestTotal * vr / (1 + vr);
+  var accomEx = accomGross / (1 + vr), cleanEx = cleanGross / (1 + vr);
+  var feeBase = p.otaOnGross ? 1 : 1 / (1 + vr);                // platforms charge on the VAT-inclusive price, or not
+  var otaAccom = accomGross * feeBase * blended, otaClean = cleanGross * feeBase * blended, ota = otaAccom + otaClean;
+  var rcVat = R.vatStd * ota * (blended ? platPart / blended : 0); // reverse charge on Booking/Airbnb/Vrbo: charged and deducted
+  var netRevenue = accomEx - otaAccom;                           // Domia's commission base
+  var domiaFee = R.commission * netRevenue, domiaFeeVat = domiaFee * R.vatStd;
+  var annualFee = R.domiaAnnual, annualFeeVat = annualFee * R.vatStd;
+
+  // owner costs, entered VAT-inclusive (21%) except community, insurance, interest, IBI, waste
+  var ex = function (v) { return v / (1 + R.vatStd); };
+  var vatIn = function (v) { return v - ex(v); };
+  var varG = (p.cleanCost + p.supplies) * stays;
+  var utilG = p.utilities * 12, repG = p.repairs, gestG = p.gestor;
+  var noVat = p.community + p.insurance;
+  var ibi = R.ibiRate * p.cadastral * (1 + p.ibiSur), local = ibi + p.waste;
+
+  var registered = A ? vr > 0 : true;                            // Model B: the lease to Domia carries 21%, so always registered
+  var net = function (v) { return registered ? ex(v) : v; };
+  var ownerRent = A ? 0 : netRevenue - domiaFee + cleanEx - otaClean;
+  var rentVat = A ? 0 : ownerRent * R.vatStd;
+  var inFee = registered && A ? domiaFeeVat : 0, inAnnual = registered ? annualFeeVat : 0;
+  var inStay = registered ? vatIn(varG) : 0, inFix = registered ? vatIn(utilG + repG) : 0, inGest = registered ? vatIn(gestG) : 0;
+  var inputVat = inFee + inAnnual + inStay + inFix + inGest;
+  var outVat = A ? (registered ? vatOut : 0) : rentVat;
+  var vatToHacienda = outVat - inputVat;
+  var nonRec = registered ? 0 : (A ? domiaFeeVat : 0) + annualFeeVat + vatIn(varG + utilG + repG + gestG);
+
+  var cashOut = annualFee + annualFeeVat + varG + utilG + repG + gestG + p.interest + noVat + local + vatToHacienda;
+  var cash = A ? guestTotal - ota - domiaFee - domiaFeeVat - cashOut : ownerRent + rentVat - cashOut;
+
+  // income tax
+  var income = A ? accomEx + cleanEx : ownerRent;
+  var direct = (A ? ota + domiaFee + (registered ? 0 : domiaFeeVat) : 0) + net(varG) + net(gestG);
+  var fixedDed = (net(utilG) + noVat + local + annualFee + (registered ? 0 : annualFeeVat)) * rentedShare;
+  var repInt = (net(repG) + p.interest) * rentedShare;
+  var repIntDed = Math.min(repInt, Math.max(0, income)), carry = repInt - repIntDed;
+  var amort = (R.amortBuilding * p.price * (1 - p.land) + R.amortFurniture * p.furniture) * rentedShare;
+  var deductions = direct + fixedDed + repIntDed + amort;
+  var netRental = income - deductions;
+  var totalCad = p.cadastral + p.otherCad;
+  var imputed = totalCad > 0 ? scaleTax(totalCad, R.imputScale) * (p.cadastral / totalCad) * idle : 0;
+  var tax, taxable, rate, grossBase = p.profile === "nonEu" && !p.nonEuNet;
+  if (p.profile === "res") {
+    taxable = Math.max(0, netRental) + imputed;
+    tax = irpf(p.otherIncome + taxable) - irpf(p.otherIncome);
+    rate = marginal(p.otherIncome + taxable);
+  } else {
+    rate = p.profile === "eu" ? R.irnrEU : R.irnrNonEU;
+    taxable = (grossBase ? income : Math.max(0, netRental)) + imputed;
+    tax = rate * taxable;
+  }
+  var wRate = p.profile === "nonEu" ? R.irnrNonEU : R.wResident;
+  var withheld = A ? 0 : ownerRent * wRate;
+  var ownerNet = cash - tax;
+  var costsDisp = ex(varG + utilG + repG + gestG) + noVat + p.interest;
+  return {
+    nights: nights, stays: stays, idleDays: 365 - nights, blended: blended, guestTotal: guestTotal, vatOut: vatOut, accomEx: accomEx, cleanEx: cleanEx,
+    accomGross: accomGross, cleanGross: cleanGross, feeOnGross: !!p.otaOnGross,
+    ota: ota, rcVat: rcVat, netRevenue: netRevenue, domiaFee: domiaFee, domiaFeeVat: domiaFeeVat, annualFee: annualFee, annualFeeVat: annualFeeVat,
+    ibi: ibi, local: local, registered: registered, inFee: inFee, inAnnual: inAnnual, inStay: inStay, inFix: inFix, inGest: inGest,
+    inputVat: inputVat, outVat: outVat, vatToHacienda: vatToHacienda, nonRec: nonRec, costsDisp: costsDisp,
+    ownerRent: ownerRent, rentVat: rentVat, income: income, direct: direct, fixedDed: fixedDed, repIntDed: repIntDed, carry: carry,
+    deductions: deductions, amort: amort, netRental: netRental, totalCad: totalCad, imputed: imputed, grossBase: grossBase,
+    taxable: taxable, rate: rate, tax: tax, wRate: wRate, withheld: withheld, balance: tax - withheld,
+    domiaVatPos: A ? 0 : vatOut - rentVat, cash: cash, ownerNet: ownerNet
+  };
+}
+if (typeof window !== "undefined") window.DomiaCalc = { calcYear: calcYear, irpf: irpf, R: R, scaleTax: scaleTax };
+/* ===== END ENGINE ===== */
+
+(function () {
+const PRESETS = {
+  studio:   {adr:95, occ:65,stay:5,cleanCost:40, cleanFee:45, supplies:10,utilities:80, community:600, insurance:220,repairs:500, cadastral:55000, price:170000,furniture:8000},
+  bed1:     {adr:115,occ:65,stay:5,cleanCost:45, cleanFee:50, supplies:12,utilities:95, community:720, insurance:240,repairs:600, cadastral:70000, price:210000,furniture:10000},
+  bed2:     {adr:140,occ:65,stay:5,cleanCost:55, cleanFee:60, supplies:15,utilities:120,community:900, insurance:280,repairs:800, cadastral:90000, price:280000,furniture:12000},
+  bed3:     {adr:185,occ:65,stay:6,cleanCost:70, cleanFee:75, supplies:18,utilities:150,community:1200,insurance:320,repairs:1000,cadastral:120000,price:380000,furniture:15000},
+  villa:    {adr:240,occ:60,stay:7,cleanCost:120,cleanFee:130,supplies:25,utilities:220,community:600, insurance:450,repairs:1800,cadastral:170000,price:550000,furniture:20000},
+  villaPool:{adr:320,occ:60,stay:7,cleanCost:150,cleanFee:160,supplies:30,utilities:300,community:600, insurance:500,repairs:2500,cadastral:220000,price:700000,furniture:25000}
+};
+const CH = ["airbnb","booking","direct","vrbo"];
+const BASE = {preset:"bed2",profile:"eu",model:"A",vat:"10",waste:193,land:30,otherIncome:30000,otherCad:0,interest:0,gestor:0,ibiSur:"0",
+  cleanCharged:true,otaOnGross:true,nonEuNet:false,
+  mix:{airbnb:30,booking:55,direct:10,vrbo:5},fees:{airbnb:15.5,booking:16.5,direct:3,vrbo:12}};
+function fresh(preset) { return Object.assign(JSON.parse(JSON.stringify(BASE)), PRESETS[preset || "bed2"], {preset: preset || "bed2"}); }
+
+const SOURCES = [
+  ["BOE: Real Decreto-ley 29/2026 (VAT at 10% on stays of 30 nights or less)","https://www.boe.es/buscar/act.php?id=BOE-A-2026-20823"],
+  ["AEAT: tourist apartments and VAT","https://sede.agenciatributaria.gob.es/Sede/iva/iva-operaciones-inmobiliarias/alquilo-apartamento-turistico-tengo-que-iva.html"],
+  ["Andersen: convalidation of RDL 29/2026 and the IBI surcharge","https://es.andersen.com/wp-content/uploads/2026/11/Alerta-Fiscal-Andersen-Convalidacion-RDL-29-2026-Medidas-tributarias-1.pdf"],
+  ["Net2Rent: what the decree means for rental agencies","https://net2rent.com/decreto-vivienda-agencias-alquiler-vacacional/"],
+  ["SuperContable: imputed income scale from 2027","https://www.supercontable.com/boletin/H/articulos/Imputacion_de_rentas_inmobiliarias_para_2027.html"],
+  ["Garrigues: Valencian Ley 5/2026, IRPF 2026–2027","https://www.garrigues.com/es_ES/noticia/comunidad-valenciana-repasamos-principales-novedades-tributos-autonomicos-2026-2027"],
+  ["BBVA: Valencian IRPF scales 2026 and 2027","https://www.bbva.es/content/dam/public-web/bbvaes/documents/personas/banca-privada/planificacion-patrimonial/nota-ley-medidas-fiscales-valencia-sep26.pdf"],
+  ["AEAT: rental income, net yield and the interest-plus-repairs cap","https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c04-rendimientos-capital-inmobiliario/rendimiento-neto.html"],
+  ["AEAT: depreciation","https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c04-rendimientos-capital-inmobiliario/gastos-deducibles/cantidades-destinadas-amortizacion.html"],
+  ["AEAT: non-residents and tourist apartments","https://sede.agenciatributaria.gob.es/Sede/vivienda-otros-inmuebles/tributacion-arrendador-viviendas-otros-inmuebles/tributacion-alquiler-apartamentos-turisticos/impuesto-sobre-renta-no-residentes.html"],
+  ["Cuatrecasas: Supreme Court appeal on non-EU expense deduction","https://www.cuatrecasas.com/es/spain/fiscalidad/art/irnr-casacion-deduccion-gastos-alquiler"],
+  ["AEAT: new Modelo 210 deadlines (Orden HAC/623/2026)","https://sede.agenciatributaria.gob.es/Sede/eu_es/todas-gestiones/impuestos-tasas/impuesto-sobre-renta-no-residentes/modelo-210-irnr______a-no-residentes-permanente_/nota-modificaciones-plazos-presentacion-modelo-210.html"],
+  ["DGT V1435/2025: lease to a company that sub-lets (21% VAT)","https://www.fiscal-impuestos.com/sites/fiscal-impuestos.com/files/V1435-2025.pdf"],
+  ["DGT V0367-18: payment intermediary, no withholding","https://www.fiscal-impuestos.com/sites/fiscal-impuestos.com/files/NFC068154.pdf"],
+  ["DGT V0106/2022: reverse charge on platform commissions","https://www.fiscal-impuestos.com/node/30204"],
+  ["Benidorm fiscal ordinance 17: waste fee","https://contenidos.benidorm.org/sites/default/files/descargas/2025-01/of%2017%20texto%20refundido%20bop%20311224.pdf"],
+  ["guiafiscal.es: IBI in Benidorm (0.82%)","https://guiafiscal.es/patrimonio/ibi/benidorm/"],
+  ["Airbnb: host-only service fee","https://www.airbnb.com/help/article/384"],
+  ["Expedia: Vrbo compensation changes","https://www.expedia.com/newsroom/?p=66888"],
+  ["AirDNA: Benidorm market data","https://www.airdna.co/vacation-rental-data/app/es/alicante/benidorm/overview"]
+];
+
+/* ---------- Text ---------- */
+const L = {
+en:{loc:"en-GB",
+ crumb1:"For owners", crumb2:"Owner calculator", eyebrow:"10% VAT in force since 1 December 2026",
+ h1:"What your Benidorm home earns, after every tax",
+ lede:"Move the sliders to see what guests pay and where it goes: VAT, booking sites, Domia, running costs, IBI and Spanish income tax. The figure that stays is yours.",
+ cta:"Get a free evaluation", ctaAlt:"WhatsApp +34 666 64 72 45", waMsg:"Hi Domia Stays, I used your owner calculator and I'd like a free evaluation of my property.",
+ propL:"Property", props:{studio:"Studio",bed1:"1 bedroom",bed2:"2 bedrooms",bed3:"3 bedrooms",villa:"Villa",villaPool:"Villa with pool"},
+ propHint:"Starting figures are Domia's Benidorm estimates. Replace them with your own.",
+ profL:"Where you pay tax",
+ profiles:{res:["Spanish tax resident","Income tax (IRPF) at the state + Valencian scale; expenses deductible"],eu:["Non-resident, EU or EEA","Non-resident tax (IRNR) at 19% of profit; expenses deductible"],nonEu:["Non-resident outside the EU, including UK","Non-resident tax (IRNR) at 24% of gross income; no expenses"]},
+ modelL:"How Domia contracts with you",
+ models:{A:["Model A · Domia manages in your name","You are the host: you register for VAT, charge guests 10% and deduct the VAT on our fee and your costs"],B:["Model B · Domia rents from you","Domia is the host and pays you a rent: you charge Domia 21% VAT and Domia withholds income tax"]},
+ adrL:"Price per night", adrH:"What guests pay per night, VAT included. Average across the year.",
+ occL:"Occupancy", occH:"{n} nights booked a year. Benidorm market: about 62–65% (AirDNA).",
+ stayL:"Average stay", stayH:"{s} stays a year. Valencian tourist lets: 10 nights per guest at most.",
+ nightsU:"nights",
+ chanS:"Booking channels and fees", chanHead:["Channel","Share %","Fee %"],
+ chans:{airbnb:"Airbnb",booking:"Booking.com",direct:"Direct site and Google",vrbo:"Vrbo"},
+ chanSum:"Blended fee: {p}.", chanWarn:" Shares add up to {s}%; they are scaled to 100%.",
+ chanH:"2026 fees: Airbnb 15.5% host-only fee for PMS-connected hosts; Booking.com about 15% plus payments; Vrbo 12% from 29 Oct 2026; direct about 3% for cards and Lodgify.",
+ costS:"Running costs", costH:"Enter amounts as you pay them, VAT included. A VAT-registered owner deducts that VAT.",
+ costF:{cleanCost:["Cleaning per stay","€"],cleanFee:["Cleaning fee guests pay","€"],supplies:["Linen and supplies per stay","€"],utilities:["Utilities per month","€"],community:["Community fees per year","€"],insurance:["Insurance per year","€"],repairs:["Repairs per year","€"],gestor:["Gestor fees per year","€"]},
+ cleanChL:"Guests pay a cleaning fee (no Domia commission on it)",
+ propS:"Property and tax details",
+ propF:{cadastral:["Cadastral value","€"],otherCad:["Cadastral value of your other second homes","€"],price:["Purchase price","€"],land:["Land share of price","%"],furniture:["Furniture value","€"],interest:["Mortgage interest per year","€"],waste:["Waste fee per year","€"],otherIncome:["Your other taxable income in Spain","€"]},
+ propFH:"IBI at Benidorm's 0.82% of cadastral value: {ibi} a year. Cadastral value is on your IBI bill. Other second homes change the imputed-income rate from 2027.",
+ scenS:"Scenarios to test", scenH:"These rules are still open. Switch them to see how much each one moves your result.",
+ scenF:{vat:["VAT on stays",""],ibiSur:["IBI surcharge on tourist homes",""]},
+ vatOpt:{"10":"10% (law since 1 Dec 2026)","21":"21% (if raised)","0":"None (rules before 1 Dec 2026)"},
+ ibiOpt:{"0":"None (Benidorm today)","0.5":"+50% (one tourist home)","1":"+100% (two or three)","1.5":"+150% (four or more)"},
+ otaL:"Booking sites take their fee on the price including VAT", otaH:"Not yet confirmed. Untick it to see the case where they charge on the price without VAT.",
+ tsL:"The Supreme Court lets non-EU owners deduct expenses", tsH:"Appeal admitted on 15 July 2026, no ruling yet. Today non-EU owners pay 24% of gross income.",
+ copy:"Copy summary", copied:"Copied", reset:"Reset",
+ keepK:"You keep each year", keepSub:"after VAT, booking fees, Domia, running costs, IBI and income tax",
+ kpi:["a month","net yield on purchase price","nights booked"],
+ splitH:"Where each €100 guests pay goes",
+ seg:{owner:"You keep",tax:"Income tax",vat:"VAT",ota:"Booking fees",domia:"Domia",costs:"Running costs",local:"IBI and waste fee"},
+ stepsH:"Step by step", th:["","Year","Per stay"],
+ st:{guests:"Guests pay",vat:"VAT {r} inside the price",ota:"Booking and card fees ({p})",net:"Net revenue",domiaA:"Domia 20% commission",domiaB:"Domia's 20% margin",domiaVatA:"+21% VAT on it, which you deduct",payA:"Domia pays you",payB:"Rent Domia pays you",rentVat:"+21% VAT you charge Domia, passed to Hacienda",costs:"Running costs, without VAT",local:"IBI and waste fee",annual:"Domia annual fee",nonrec:"VAT you cannot recover",before:"Profit before income tax",tax:"Income tax",keep:"You keep",withheld:"Of which Domia withholds"},
+ stepsNote:"Domia's 20% applies to nightly revenue after VAT and booking fees, never to VAT or the cleaning fee.",
+ cmpH:"Before and after 1 December 2026", cmpP:"Same property, same prices. Because a registered owner deducts the VAT on our fee and on running costs, the new VAT changes your profit less than it seems.",
+ cmp:{old:"Before, no VAT",now:"Now, {r} VAT",keep:"you keep a year",row:"",oldC:"Before",nowC:"Now",diff:"Change",k:"You keep",d:"Domia's commission",v:"VAT to Hacienda",a:"Your paperwork",aOld:"None",aNow:"VAT registration, Modelo 303 each quarter"},
+ modH:"Model A or Model B", modP:"Same property and prices under both contract models. Cash before tax is the same; what changes is who registers, who charges VAT and how income tax is taken.",
+ mod:{A:"Model A",B:"Model B",best:"Better for you",keep:"you keep a year",li:{A:["You register for VAT (Modelo 036) and file Modelo 303 each quarter; Domia prepares the figures","Guests are invoiced in your name with 10% VAT","Domia passes payments on as your agent, with no withholding","You deduct the 21% VAT on our fee and your costs"],B:["Domia is the host and charges guests the 10% VAT","You rent to Domia and charge 21% VAT on the rent (DGT V1435/2025)","Domia withholds {w} of the rent for Hacienda","Taxed income is the rent, not what guests pay"]}},
+ accE:"For your gestor", accH:"The figures behind your result", accP:"What an accountant needs to check this estimate and prepare your returns. Copy them into a spreadsheet with one click.",
+ copyAcc:"Copy figures for Excel",
+ taxH:"Income tax", taxP:"How Hacienda works out the tax for your profile.",
+ tx:{income:"Income for tax (without VAT)",exp:"Deductible costs",repInt:"Repairs and interest (capped at income)",amort:"Depreciation: 3% of building, 10% of furniture",net:"Net rental income",gross:"Gross income, no deductions",imp:"Imputed income, {d} empty days",base:"Amount taxed",rate:"Rate",tax:"Income tax",marg:"top rate {r}",carry:"Repairs and interest above income: {x} carried forward to the next four years."},
+ taxNote:{res:"Annual Renta, April to June. Rental income adds to your other income, so the rate depends on it. Fixed costs, interest and depreciation count only for rented days.",eu:"Modelo 210. From income earned in October 2026, one return a year, 1–20 April of the following year. Fixed costs, interest and depreciation count only for rented days.",nonEu:"Modelo 210, once a year. Today Hacienda taxes 24% of gross income with no expenses. The Supreme Court is reviewing that rule; ask your gestor about protective refund claims for the last four years.",nonEuNet:"Scenario: the Supreme Court allows deductions, so the 24% applies to net income as for EU owners."},
+ vatH:"VAT return, Modelo 303", vatP:"Year total. The 303 is filed every quarter (20 Apr, 20 Jul, 20 Oct, 30 Jan) with Modelo 390 each January.",
+ v:{out:"VAT charged to guests ({r})",outRent:"VAT charged to Domia on rent (21%)",rc:"Platform commissions, reverse charge 21%: charged and deducted",inFee:"Deductible: VAT on Domia's commission",inAnnual:"Deductible: VAT on Domia's annual fee",inStay:"Deductible: VAT on cleaning and supplies",inFix:"Deductible: VAT on utilities and repairs",inGest:"Deductible: VAT on gestor fees",pay:"VAT to pay for the year",ref:"VAT to reclaim for the year",q:"Average quarter",none:"With these settings you charge no VAT and do not need to register."},
+ vatNote:"Non-EU owners need a Spanish tax representative for VAT. The first return under the new rules, for December 2026, is due on 30 January 2027.",
+ whH:"Withholding", wh:{rent:"Rent Domia pays you",w:"Withheld by Domia ({r}, Modelo {m})",due:"Your income tax for the year",bal:"Still to pay on your return",ref:"To reclaim on your return"},
+ whNone:"Model A: Domia passes payments on as your agent and does not withhold income tax (DGT V0367-18). You pay the full tax on your own return.",
+ whNote:"Withholding is an advance on your tax, not an extra cost. Imputed income is not withheld.",
+ agS:"Domia's side (agency figures)", ag:{comm:"Domia commission, 20% of net",commOld:"Same prices, before 1 Dec 2026",change:"Change in commission",vatPos:"Domia VAT in Model B: 10% charged minus 21% paid on rent",credit:"credit to reclaim",payable:"to pay"},
+ trH:"Audit trail", trP:"Every step with your numbers, in order. Amounts are for one year.",
+ tr:{g:"Guests pay, VAT included",vat:"VAT inside the price",b:"Revenue without VAT",fee:"Booking and card fees",n:"Net revenue, Domia's base",dom:"Domia 20%",rent:"Rent to you (Model B)",vatp:"VAT result",cash:"Cash before income tax",inc:"Income for tax",ded:"Deductions",imp:"Imputed income",base:"Amount taxed",tax:"Income tax",keep:"You keep"},
+ chH:"One stay, booking site by booking site", chP:"A {n}-night stay at your price. What Domia pays you for it, without VAT, before running costs and income tax.",
+ chGuest:"guest pays", chFee:"fee",
+ allH:"Every tax and fee on a tourist rental", allP:"What applies to you is marked. Rows marked for information are not in the figures above.",
+ allTh:["Tax or fee","Rate or amount","Who pays, how and when","For you"],
+ tag:{y:"Applies",n:"Not for you",i:"For information"},
+ rows:{
+  vat10:["VAT on stays of 30 nights or less","10% of the price, inside it","Model A: you file Modelo 303 every quarter and Modelo 390 each January. Model B: Domia files it."],
+  vatFee:["VAT on Domia's commission","21% of our fee","On every monthly Domia invoice. Model A: you deduct it in your Modelo 303."],
+  vatRent:["VAT on rent to Domia (Model B)","21% of the rent","You charge it to Domia and pay it over in Modelo 303, after deducting VAT on your costs."],
+  irpf:["Income tax, Spanish residents (IRPF)","18.2% to 53.75% in 2027, state + Valencian scale","Annual Renta, April to June. Model B: Domia withholds 19% as an advance (Modelo 115)."],
+  irnrEu:["Non-resident tax, EU or EEA (IRNR)","19% of profit","Modelo 210, one return a year, 1–20 April. Model B: Domia withholds 19% (Modelo 216)."],
+  irnrNon:["Non-resident tax, outside the EU (IRNR)","24% of gross income","Modelo 210 once a year, 1–20 April. Model B: Domia withholds 24% (Modelo 216)."],
+  imp:["Imputed income for empty days","From 2027: 1.1% of total cadastral value up to €100,000, then 1.5%, 2%, 3%","Residents in the Renta. Non-residents on Modelo 210, between 1 April and 31 December of the following year."],
+  ibi:["IBI, Benidorm property tax","0.82% of cadastral value","Paid to SUMA once a year."],
+  waste:["Waste collection fee, Benidorm","€189 to €218 a year by zone","Paid to SUMA. Tourist homes pay the normal home rate."],
+  comm:["Community fees","Set by the building","A 3/5 vote can raise a tourist flat's share by up to 20%. A new tourist flat needs the community's approval."],
+  rep:["Spanish tax representative","Adviser's fee","Owners living outside the EU need one for VAT."],
+  tourist:["Tourist tax","None","No tourist tax is in force in the Comunitat Valenciana."],
+  ibiS:["IBI surcharge on tourist homes","+50%, +100% or +150%","Allowed from 2027 only in declared stressed-housing zones, by town-hall ordinance. Not active in Benidorm."],
+  wealth:["Wealth tax","Above €2M (Valencian residents) or €700,000 (non-residents)","Yearly, Modelo 714, only above those amounts."],
+  sale:["When you sell","Capital gains 19% (non-residents) or 19–30% (residents), plus municipal plusvalía","A buyer withholds 3% of the price from non-resident sellers (Modelo 211)."],
+  newb:["VAT paid on a new-build purchase","Possible partial refund","Bought new in the last 10 years? Part of that VAT may now be recoverable. Ask your gestor."]
+ },
+ asH:"What the calculator assumes",
+ as:["Prices are what guests pay, with VAT inside. By default booking fees are taken on that full price; a scenario switch tests the price without VAT.","Domia's 20% applies to nightly revenue after VAT and booking fees, never to VAT or the cleaning fee. Our €250 annual fee plus VAT is included.","2027 rules: IRPF state + Valencian scale (Ley 5/2026, regional rates 8.7% to 29.25%) with the €5,550 personal allowance. Imputed income uses the owner's total cadastral value (1.1% to €100,000, 1.5% to €500,000, 2% to €1M, 3% above, RDL 29/2026), shared across properties by value.","Fixed costs, interest and depreciation count only for the days rented; empty days create imputed income instead. Interest plus repairs cannot exceed the property's income, and the excess carries forward four years. Depreciation: 3% of the purchase price without land, 10% of furniture.","Costs are entered with VAT. A registered owner deducts it; utilities are treated as 21% although water is 10%. Cleaning, supplies and gestor fees count in full; Domia's annual fee counts as a fixed cost.","Model B: the rent equals what Domia would pay you under Model A, so cash before tax is the same. You invoice it with 21% VAT and Domia withholds 19% (24% outside the EU).","Not included: your own use of the property and the VAT pro-rata it causes, refunds of new-build VAT, wealth tax, transitional bookings paid before 1 December, and the reverse-charge VAT an unregistered owner technically owed on platform commissions."],
+ srcH:"Sources",
+ disc:"This is an estimate to help you plan. It is not tax or legal advice. Confirm your figures with your gestor before you decide. Domia's VAT model is still being finalised.",
+ ftrP:"Holiday homes in Benidorm and along the Costa Blanca, managed by a local team.", ftrC:"Contact", ftrT:"Compliance",
+ foot:"Calculator updated 2 December 2026",
+ bar:"You keep a year", barCta:"Free evaluation",
+ sum:"Domia Stays owner estimate"
+},
+es:{loc:"es-ES",
+ crumb1:"Propietarios", crumb2:"Calculadora para propietarios", eyebrow:"IVA del 10% en vigor desde el 1 de diciembre de 2026",
+ h1:"Lo que gana tu vivienda en Benidorm, después de todos los impuestos",
+ lede:"Mueve los controles y verás lo que paga el huésped y a dónde va: IVA, plataformas, Domia, gastos, IBI e impuesto sobre la renta. Lo que queda es tuyo.",
+ cta:"Pide una valoración gratuita", ctaAlt:"WhatsApp +34 666 64 72 45", waMsg:"Hola Domia Stays, he usado vuestra calculadora para propietarios y me gustaría una valoración gratuita de mi vivienda.",
+ propL:"Vivienda", props:{studio:"Estudio",bed1:"1 dormitorio",bed2:"2 dormitorios",bed3:"3 dormitorios",villa:"Villa",villaPool:"Villa con piscina"},
+ propHint:"Las cifras iniciales son estimaciones de Domia para Benidorm. Sustitúyelas por las tuyas.",
+ profL:"Dónde tributas",
+ profiles:{res:["Residente fiscal en España","IRPF con la escala estatal + valenciana; gastos deducibles"],eu:["No residente, UE o EEE","IRNR al 19% del rendimiento neto; gastos deducibles"],nonEu:["No residente fuera de la UE, incluido Reino Unido","IRNR al 24% de los ingresos íntegros; sin gastos"]},
+ modelL:"Cómo contrata Domia contigo",
+ models:{A:["Modelo A · Domia gestiona en tu nombre","Tú eres el anfitrión: te das de alta en el IVA, repercutes el 10% al huésped y deduces el IVA de nuestra comisión y tus gastos"],B:["Modelo B · Domia te alquila la vivienda","Domia es el anfitrión y te paga una renta: le repercutes un 21% de IVA y Domia te practica retención"]},
+ adrL:"Precio por noche", adrH:"Lo que paga el huésped por noche, IVA incluido. Media del año.",
+ occL:"Ocupación", occH:"{n} noches reservadas al año. Mercado de Benidorm: en torno al 62–65% (AirDNA).",
+ stayL:"Estancia media", stayH:"{s} estancias al año. Vivienda turística valenciana: máximo 10 noches por huésped.",
+ nightsU:"noches",
+ chanS:"Canales de reserva y comisiones", chanHead:["Canal","Cuota %","Comisión %"],
+ chans:{airbnb:"Airbnb",booking:"Booking.com",direct:"Web directa y Google",vrbo:"Vrbo"},
+ chanSum:"Comisión media: {p}.", chanWarn:" Las cuotas suman {s}%; se ajustan al 100%.",
+ chanH:"Comisiones 2026: Airbnb 15,5% solo al anfitrión si conecta con un PMS; Booking.com en torno al 15% más pagos; Vrbo 12% desde el 29 oct 2026; directo, en torno al 3% de tarjeta y Lodgify.",
+ costS:"Gastos de explotación", costH:"Introduce los importes tal como los pagas, IVA incluido. Un propietario dado de alta en el IVA lo deduce.",
+ costF:{cleanCost:["Limpieza por estancia","€"],cleanFee:["Tarifa de limpieza al huésped","€"],supplies:["Ropa de cama y suministros por estancia","€"],utilities:["Suministros al mes","€"],community:["Comunidad al año","€"],insurance:["Seguro al año","€"],repairs:["Reparaciones al año","€"],gestor:["Honorarios del gestor al año","€"]},
+ cleanChL:"El huésped paga una tarifa de limpieza (sin comisión de Domia)",
+ propS:"Datos de la vivienda y fiscales",
+ propF:{cadastral:["Valor catastral","€"],otherCad:["Valor catastral de tus otras segundas viviendas","€"],price:["Precio de compra","€"],land:["Parte del suelo en el precio","%"],furniture:["Valor del mobiliario","€"],interest:["Intereses de hipoteca al año","€"],waste:["Tasa de basuras al año","€"],otherIncome:["Tu otra base imponible en España","€"]},
+ propFH:"IBI al 0,82% del valor catastral en Benidorm: {ibi} al año. El valor catastral figura en tu recibo del IBI. Otras segundas viviendas cambian el tipo de imputación desde 2027.",
+ scenS:"Escenarios para probar", scenH:"Estas reglas siguen abiertas. Cámbialas y verás cuánto mueve cada una tu resultado.",
+ scenF:{vat:["IVA de las estancias",""],ibiSur:["Recargo del IBI en viviendas turísticas",""]},
+ vatOpt:{"10":"10% (ley desde el 1 dic 2026)","21":"21% (si se sube)","0":"Sin IVA (reglas antes del 1 dic 2026)"},
+ ibiOpt:{"0":"Ninguno (Benidorm hoy)","0.5":"+50% (una vivienda turística)","1":"+100% (dos o tres)","1.5":"+150% (cuatro o más)"},
+ otaL:"Las plataformas cobran su comisión sobre el precio con IVA", otaH:"Aún sin confirmar. Desmárcalo para ver el caso en que cobran sobre el precio sin IVA.",
+ tsL:"El Supremo permite a los no residentes fuera de la UE deducir gastos", tsH:"Recurso admitido el 15 de julio de 2026, aún sin sentencia. Hoy pagan el 24% de los ingresos íntegros.",
+ copy:"Copiar resumen", copied:"Copiado", reset:"Restablecer",
+ keepK:"Te queda cada año", keepSub:"después de IVA, plataformas, Domia, gastos, IBI e impuesto sobre la renta",
+ kpi:["al mes","rentabilidad neta sobre el precio de compra","noches reservadas"],
+ splitH:"A dónde van cada 100 € que paga el huésped",
+ seg:{owner:"Te queda",tax:"Impuesto sobre la renta",vat:"IVA",ota:"Plataformas",domia:"Domia",costs:"Gastos",local:"IBI y basuras"},
+ stepsH:"Paso a paso", th:["","Año","Por estancia"],
+ st:{guests:"Pagan los huéspedes",vat:"IVA del {r} incluido en el precio",ota:"Plataformas y tarjetas ({p})",net:"Ingreso neto",domiaA:"Comisión de Domia 20%",domiaB:"Margen de Domia 20%",domiaVatA:"+21% de IVA sobre ella, que deduces",payA:"Domia te paga",payB:"Renta que te paga Domia",rentVat:"+21% de IVA que repercutes a Domia e ingresas a Hacienda",costs:"Gastos, sin IVA",local:"IBI y tasa de basuras",annual:"Cuota anual de Domia",nonrec:"IVA que no recuperas",before:"Beneficio antes de impuestos",tax:"Impuesto sobre la renta",keep:"Te queda",withheld:"De ello, Domia retiene"},
+ stepsNote:"El 20% de Domia se aplica a los ingresos por noche después del IVA y de las plataformas, nunca sobre el IVA ni sobre la tarifa de limpieza.",
+ cmpH:"Antes y después del 1 de diciembre de 2026", cmpP:"La misma vivienda y los mismos precios. Como un propietario dado de alta deduce el IVA de nuestra comisión y de sus gastos, el nuevo IVA cambia tu beneficio menos de lo que parece.",
+ cmp:{old:"Antes, sin IVA",now:"Ahora, IVA del {r}",keep:"te queda al año",oldC:"Antes",nowC:"Ahora",diff:"Cambio",k:"Te queda",d:"Comisión de Domia",v:"IVA a Hacienda",a:"Tus trámites",aOld:"Ninguno",aNow:"Alta en el IVA y modelo 303 cada trimestre"},
+ modH:"Modelo A o modelo B", modP:"La misma vivienda y los mismos precios con los dos modelos de contrato. La caja antes de impuestos es igual; cambia quién se da de alta, quién repercute el IVA y cómo se cobra el impuesto sobre la renta.",
+ mod:{A:"Modelo A",B:"Modelo B",best:"Mejor para ti",keep:"te queda al año",li:{A:["Te das de alta en el IVA (modelo 036) y presentas el 303 cada trimestre; Domia prepara las cifras","Las facturas a huéspedes van a tu nombre con 10% de IVA","Domia cobra como mandatario, sin retención","Deduces el 21% de IVA de nuestra comisión y tus gastos"],B:["Domia es el anfitrión y repercute el 10% de IVA","Alquilas a Domia y le repercutes un 21% de IVA (DGT V1435/2025)","Domia retiene un {w} de la renta para Hacienda","Tributa la renta, no lo que pagan los huéspedes"]}},
+ accE:"Para tu gestor", accH:"Las cifras detrás de tu resultado", accP:"Lo que necesita un asesor para revisar esta estimación y preparar tus declaraciones. Cópialas en una hoja de cálculo con un clic.",
+ copyAcc:"Copiar cifras para Excel",
+ taxH:"Impuesto sobre la renta", taxP:"Cómo calcula Hacienda el impuesto según tu perfil.",
+ tx:{income:"Ingresos a efectos fiscales (sin IVA)",exp:"Gastos deducibles",repInt:"Reparaciones e intereses (con límite de ingresos)",amort:"Amortización: 3% de la construcción, 10% del mobiliario",net:"Rendimiento neto del alquiler",gross:"Ingresos íntegros, sin deducciones",imp:"Imputación de rentas, {d} días vacíos",base:"Base gravada",rate:"Tipo",tax:"Impuesto sobre la renta",marg:"tipo marginal {r}",carry:"Reparaciones e intereses por encima de los ingresos: {x} a compensar en los cuatro años siguientes."},
+ taxNote:{res:"Renta anual, de abril a junio. El alquiler se suma a tus otros ingresos, así que el tipo depende de ellos. Los gastos fijos, los intereses y la amortización solo cuentan por los días alquilados.",eu:"Modelo 210. Desde las rentas de octubre de 2026, una sola declaración anual del 1 al 20 de abril del año siguiente. Los gastos fijos, los intereses y la amortización solo cuentan por los días alquilados.",nonEu:"Modelo 210, una vez al año. Hoy Hacienda grava el 24% de los ingresos íntegros sin gastos. El Supremo está revisando esa regla; consulta a tu gestor sobre solicitudes de rectificación de los últimos cuatro años.",nonEuNet:"Escenario: el Supremo permite deducir gastos, así que el 24% se aplica al rendimiento neto, como a los propietarios de la UE."},
+ vatH:"Declaración de IVA, modelo 303", vatP:"Total del año. El 303 se presenta cada trimestre (20 abr, 20 jul, 20 oct, 30 ene) y el 390 cada enero.",
+ v:{out:"IVA repercutido a huéspedes ({r})",outRent:"IVA repercutido a Domia sobre la renta (21%)",rc:"Comisiones de plataformas, inversión del sujeto pasivo 21%: se repercute y se deduce",inFee:"Deducible: IVA de la comisión de Domia",inAnnual:"Deducible: IVA de la cuota anual de Domia",inStay:"Deducible: IVA de limpieza y suministros",inFix:"Deducible: IVA de suministros y reparaciones",inGest:"Deducible: IVA del gestor",pay:"IVA a ingresar en el año",ref:"IVA a devolver en el año",q:"Trimestre medio",none:"Con estos datos no repercutes IVA y no necesitas darte de alta."},
+ vatNote:"Los propietarios de fuera de la UE necesitan un representante fiscal en España para el IVA. La primera declaración con las nuevas reglas, la de diciembre de 2026, vence el 30 de enero de 2027.",
+ whH:"Retenciones", wh:{rent:"Renta que te paga Domia",w:"Retenido por Domia ({r}, modelo {m})",due:"Tu impuesto sobre la renta del año",bal:"Pendiente de pagar en tu declaración",ref:"A devolver en tu declaración"},
+ whNone:"Modelo A: Domia cobra como mandatario y no practica retención (DGT V0367-18). Pagas el impuesto completo en tu propia declaración.",
+ whNote:"La retención es un pago a cuenta de tu impuesto, no un coste adicional. La imputación de rentas no lleva retención.",
+ agS:"Lado de Domia (cifras de la agencia)", ag:{comm:"Comisión de Domia, 20% del neto",commOld:"Mismos precios, antes del 1 dic 2026",change:"Cambio en la comisión",vatPos:"IVA de Domia en el modelo B: 10% repercutido menos 21% soportado en la renta",credit:"a devolver",payable:"a ingresar"},
+ trH:"Cálculo paso a paso", trP:"Cada paso con tus cifras, en orden. Importes de un año.",
+ tr:{g:"Pagan los huéspedes, IVA incluido",vat:"IVA incluido en el precio",b:"Ingresos sin IVA",fee:"Plataformas y tarjetas",n:"Ingreso neto, base de Domia",dom:"Domia 20%",rent:"Renta para ti (modelo B)",vatp:"Resultado del IVA",cash:"Caja antes del impuesto sobre la renta",inc:"Ingresos a efectos fiscales",ded:"Deducciones",imp:"Imputación de rentas",base:"Base gravada",tax:"Impuesto sobre la renta",keep:"Te queda"},
+ chH:"Una estancia, plataforma por plataforma", chP:"Una estancia de {n} noches a tu precio. Lo que Domia te paga por ella, sin IVA, antes de gastos e impuesto sobre la renta.",
+ chGuest:"paga el huésped", chFee:"comisión",
+ allH:"Todos los impuestos y tasas de una vivienda turística", allP:"Se marca lo que te aplica. Las filas informativas no están en las cifras de arriba.",
+ allTh:["Impuesto o tasa","Tipo o importe","Quién paga, cómo y cuándo","Para ti"],
+ tag:{y:"Te aplica",n:"No te aplica",i:"Informativo"},
+ rows:{
+  vat10:["IVA de estancias de 30 noches o menos","10% del precio, incluido","Modelo A: presentas el 303 cada trimestre y el 390 cada enero. Modelo B: lo presenta Domia."],
+  vatFee:["IVA de la comisión de Domia","21% de nuestra comisión","En cada factura mensual de Domia. Modelo A: lo deduces en tu 303."],
+  vatRent:["IVA de la renta a Domia (modelo B)","21% de la renta","Se lo repercutes a Domia y lo ingresas en el 303, tras deducir el IVA de tus gastos."],
+  irpf:["IRPF, residentes en España","Del 18,2% al 53,75% en 2027, escala estatal + valenciana","Renta anual, de abril a junio. Modelo B: Domia retiene un 19% a cuenta (modelo 115)."],
+  irnrEu:["IRNR, residentes en la UE o el EEE","19% del rendimiento neto","Modelo 210, una declaración al año, del 1 al 20 de abril. Modelo B: Domia retiene un 19% (modelo 216)."],
+  irnrNon:["IRNR, residentes fuera de la UE","24% de los ingresos íntegros","Modelo 210 una vez al año, del 1 al 20 de abril. Modelo B: Domia retiene un 24% (modelo 216)."],
+  imp:["Imputación de rentas por días vacíos","Desde 2027: 1,1% del valor catastral total hasta 100.000 €, luego 1,5%, 2% y 3%","Residentes, en la Renta. No residentes, modelo 210, entre el 1 de abril y el 31 de diciembre del año siguiente."],
+  ibi:["IBI de Benidorm","0,82% del valor catastral","Se paga a SUMA una vez al año."],
+  waste:["Tasa de basuras de Benidorm","De 189 € a 218 € al año según zona","Se paga a SUMA. Las viviendas turísticas pagan la tarifa normal de vivienda."],
+  comm:["Cuotas de comunidad","Las fija el edificio","Con 3/5 de votos se puede subir hasta un 20% la cuota de un piso turístico. Un nuevo piso turístico necesita aprobación de la comunidad."],
+  rep:["Representante fiscal en España","Honorarios del asesor","Lo necesitan para el IVA los propietarios que viven fuera de la UE."],
+  tourist:["Tasa turística","Ninguna","No hay tasa turística vigente en la Comunitat Valenciana."],
+  ibiS:["Recargo del IBI en viviendas turísticas","+50%, +100% o +150%","Permitido desde 2027 solo en zonas tensionadas declaradas, por ordenanza municipal. No está activo en Benidorm."],
+  wealth:["Impuesto sobre el Patrimonio","Por encima de 2 M€ (residentes valencianos) o 700.000 € (no residentes)","Anual, modelo 714, solo por encima de esos importes."],
+  sale:["Al vender","Ganancia 19% (no residentes) o 19–30% (residentes), más plusvalía municipal","El comprador retiene un 3% del precio a vendedores no residentes (modelo 211)."],
+  newb:["IVA pagado al comprar obra nueva","Posible devolución parcial","¿Compraste obra nueva en los últimos 10 años? Parte de ese IVA podría recuperarse. Consulta a tu gestor."]
+ },
+ asH:"Lo que supone la calculadora",
+ as:["Los precios son lo que paga el huésped, con el IVA incluido. Por defecto las comisiones de plataforma se aplican sobre ese precio total; un escenario prueba el precio sin IVA.","El 20% de Domia se aplica a los ingresos por noche después del IVA y de las plataformas, nunca sobre el IVA ni la tarifa de limpieza. Se incluye nuestra cuota anual de 250 € más IVA.","Reglas de 2027: escala de IRPF estatal + valenciana (Ley 5/2026, tipos autonómicos del 8,7% al 29,25%) con el mínimo personal de 5.550 €. La imputación usa el valor catastral total del propietario (1,1% hasta 100.000 €, 1,5% hasta 500.000 €, 2% hasta 1 M€, 3% por encima, RDL 29/2026), repartida entre viviendas según su valor.","Los gastos fijos, los intereses y la amortización cuentan solo por los días alquilados; los días vacíos generan imputación de rentas. Intereses más reparaciones no pueden superar los ingresos de la vivienda; el exceso se compensa en cuatro años. Amortización: 3% del precio de compra sin suelo, 10% del mobiliario.","Los gastos se introducen con IVA. Un propietario dado de alta lo deduce; los suministros se tratan al 21% aunque el agua va al 10%. Limpieza, suministros por estancia y gestor cuentan enteros; la cuota anual de Domia cuenta como gasto fijo.","Modelo B: la renta es igual a lo que Domia te pagaría en el modelo A, así que la caja antes de impuestos es la misma. La facturas con un 21% de IVA y Domia retiene un 19% (24% fuera de la UE).","No incluye: tu propio uso de la vivienda y la prorrata de IVA que provoca, la devolución del IVA de obra nueva, Patrimonio, las reservas cobradas antes del 1 de diciembre, ni el IVA por inversión del sujeto pasivo que técnicamente debía un propietario no dado de alta sobre las comisiones de plataforma."],
+ srcH:"Fuentes",
+ disc:"Es una estimación para ayudarte a planificar. No es asesoramiento fiscal ni jurídico. Confirma tus cifras con tu gestor antes de decidir. El modelo de IVA de Domia aún se está cerrando.",
+ ftrP:"Viviendas vacacionales en Benidorm y la Costa Blanca, gestionadas por un equipo local.", ftrC:"Contacto", ftrT:"Cumplimiento",
+ foot:"Calculadora actualizada el 2 de diciembre de 2026",
+ bar:"Te queda al año", barCta:"Valoración gratis",
+ sum:"Estimación para propietarios de Domia Stays"
+},
+ro:{loc:"ro-RO",
+ crumb1:"Proprietari", crumb2:"Calculator pentru proprietari", eyebrow:"TVA de 10% în vigoare din 1 decembrie 2026",
+ h1:"Cât câștigă locuința ta din Benidorm, după toate taxele",
+ lede:"Mută cursoarele și vezi cât plătesc oaspeții și unde merg banii: TVA, platforme, Domia, costuri, IBI și impozitul pe venit. Ce rămâne e al tău.",
+ cta:"Cere o evaluare gratuită", ctaAlt:"WhatsApp +34 666 64 72 45", waMsg:"Bună ziua, Domia Stays. Am folosit calculatorul pentru proprietari și aș dori o evaluare gratuită a proprietății mele.",
+ propL:"Proprietatea", props:{studio:"Garsonieră",bed1:"1 dormitor",bed2:"2 dormitoare",bed3:"3 dormitoare",villa:"Vilă",villaPool:"Vilă cu piscină"},
+ propHint:"Cifrele de pornire sunt estimări Domia pentru Benidorm. Înlocuiește-le cu ale tale.",
+ profL:"Unde plătești impozit",
+ profiles:{res:["Rezident fiscal în Spania","Impozit pe venit (IRPF) după grila națională + valenciană; cheltuieli deductibile"],eu:["Nerezident, UE sau SEE","Impozit de nerezident (IRNR) de 19% din profit; cheltuieli deductibile"],nonEu:["Nerezident din afara UE, inclusiv Regatul Unit","Impozit de nerezident (IRNR) de 24% din venitul brut; fără cheltuieli"]},
+ modelL:"Cum contractează Domia cu tine",
+ models:{A:["Modelul A · Domia administrează în numele tău","Tu ești gazda: te înregistrezi în TVA, încasezi 10% de la oaspeți și deduci TVA-ul de pe comisionul nostru și de pe costuri"],B:["Modelul B · Domia închiriază de la tine","Domia e gazda și îți plătește chirie: îi facturezi 21% TVA, iar Domia reține impozitul pe venit"]},
+ adrL:"Preț pe noapte", adrH:"Cât plătește oaspetele pe noapte, cu TVA inclus. Media pe an.",
+ occL:"Grad de ocupare", occH:"{n} nopți rezervate pe an. Piața din Benidorm: circa 62–65% (AirDNA).",
+ stayL:"Sejur mediu", stayH:"{s} sejururi pe an. Locuințe turistice în Valencia: maximum 10 nopți per oaspete.",
+ nightsU:"nopți",
+ chanS:"Canale de rezervare și comisioane", chanHead:["Canal","Pondere %","Comision %"],
+ chans:{airbnb:"Airbnb",booking:"Booking.com",direct:"Site direct și Google",vrbo:"Vrbo"},
+ chanSum:"Comision mediu: {p}.", chanWarn:" Ponderile însumează {s}%; sunt ajustate la 100%.",
+ chanH:"Comisioane 2026: Airbnb 15,5% doar pentru gazdă, la conectarea prin PMS; Booking.com circa 15% plus plăți; Vrbo 12% din 29 oct. 2026; direct circa 3% card și Lodgify.",
+ costS:"Costuri de funcționare", costH:"Introdu sumele așa cum le plătești, cu TVA. Un proprietar înregistrat în TVA deduce acel TVA.",
+ costF:{cleanCost:["Curățenie per sejur","€"],cleanFee:["Taxa de curățenie plătită de oaspete","€"],supplies:["Lenjerie și consumabile per sejur","€"],utilities:["Utilități pe lună","€"],community:["Întreținere bloc pe an","€"],insurance:["Asigurare pe an","€"],repairs:["Reparații pe an","€"],gestor:["Onorariu gestor pe an","€"]},
+ cleanChL:"Oaspeții plătesc o taxă de curățenie (fără comision Domia)",
+ propS:"Date despre proprietate și fiscale",
+ propF:{cadastral:["Valoare cadastrală","€"],otherCad:["Valoarea cadastrală a celorlalte locuințe secundare","€"],price:["Preț de cumpărare","€"],land:["Partea terenului din preț","%"],furniture:["Valoarea mobilierului","€"],interest:["Dobânda la credit pe an","€"],waste:["Taxa de gunoi pe an","€"],otherIncome:["Alte venituri impozabile în Spania","€"]},
+ propFH:"IBI la 0,82% din valoarea cadastrală în Benidorm: {ibi} pe an. Valoarea cadastrală apare pe chitanța IBI. Alte locuințe secundare schimbă cota venitului imputat din 2027.",
+ scenS:"Scenarii de testat", scenH:"Aceste reguli sunt încă deschise. Schimbă-le și vezi cât mișcă fiecare rezultatul.",
+ scenF:{vat:["TVA pe sejururi",""],ibiSur:["Suprataxă IBI pe locuințe turistice",""]},
+ vatOpt:{"10":"10% (lege din 1 dec. 2026)","21":"21% (dacă se majorează)","0":"Fără TVA (regulile de dinainte de 1 dec. 2026)"},
+ ibiOpt:{"0":"Niciuna (Benidorm azi)","0.5":"+50% (o locuință turistică)","1":"+100% (două sau trei)","1.5":"+150% (patru sau mai multe)"},
+ otaL:"Platformele își iau comisionul din prețul cu TVA", otaH:"Încă neconfirmat. Debifează pentru cazul în care comisionul se ia din prețul fără TVA.",
+ tsL:"Curtea Supremă le permite nerezidenților din afara UE să deducă cheltuieli", tsH:"Recurs admis pe 15 iulie 2026, fără hotărâre încă. Azi plătesc 24% din venitul brut.",
+ copy:"Copiază rezumatul", copied:"Copiat", reset:"Resetează",
+ keepK:"Îți rămân în fiecare an", keepSub:"după TVA, platforme, Domia, costuri, IBI și impozitul pe venit",
+ kpi:["pe lună","randament net la prețul de cumpărare","nopți rezervate"],
+ splitH:"Unde merg fiecare 100 € plătiți de oaspeți",
+ seg:{owner:"Îți rămân",tax:"Impozit pe venit",vat:"TVA",ota:"Platforme",domia:"Domia",costs:"Costuri",local:"IBI și gunoi"},
+ stepsH:"Pas cu pas", th:["","An","Per sejur"],
+ st:{guests:"Plătesc oaspeții",vat:"TVA {r} inclus în preț",ota:"Platforme și card ({p})",net:"Venit net",domiaA:"Comisionul Domia 20%",domiaB:"Marja Domia 20%",domiaVatA:"+21% TVA pe el, pe care îl deduci",payA:"Domia îți plătește",payB:"Chiria pe care ți-o plătește Domia",rentVat:"+21% TVA facturat către Domia, virat la Hacienda",costs:"Costuri, fără TVA",local:"IBI și taxa de gunoi",annual:"Taxa anuală Domia",nonrec:"TVA pe care nu îl recuperezi",before:"Profit înainte de impozit",tax:"Impozit pe venit",keep:"Îți rămân",withheld:"Din care Domia reține"},
+ stepsNote:"Comisionul Domia de 20% se aplică pe venitul din nopți după TVA și platforme, niciodată pe TVA sau pe taxa de curățenie.",
+ cmpH:"Înainte și după 1 decembrie 2026", cmpP:"Aceeași proprietate, aceleași prețuri. Pentru că un proprietar înregistrat deduce TVA-ul de pe comisionul nostru și de pe costuri, noul TVA îți schimbă profitul mai puțin decât pare.",
+ cmp:{old:"Înainte, fără TVA",now:"Acum, TVA {r}",keep:"îți rămân pe an",oldC:"Înainte",nowC:"Acum",diff:"Diferență",k:"Îți rămân",d:"Comisionul Domia",v:"TVA către Hacienda",a:"Formalitățile tale",aOld:"Niciuna",aNow:"Înregistrare în TVA și Modelo 303 trimestrial"},
+ modH:"Modelul A sau modelul B", modP:"Aceeași proprietate și aceleași prețuri, în ambele modele de contract. Banii înainte de impozit sunt aceiași; diferă cine se înregistrează, cine facturează TVA și cum se ia impozitul pe venit.",
+ mod:{A:"Modelul A",B:"Modelul B",best:"Mai bun pentru tine",keep:"îți rămân pe an",li:{A:["Te înregistrezi în TVA (Modelo 036) și depui Modelo 303 trimestrial; Domia pregătește cifrele","Oaspeții sunt facturați în numele tău, cu TVA 10%","Domia transmite plățile ca mandatar, fără reținere","Deduci TVA-ul de 21% de pe comisionul nostru și de pe costuri"],B:["Domia e gazda și facturează oaspeților TVA de 10%","Îi închiriezi Domia și facturezi 21% TVA pe chirie (DGT V1435/2025)","Domia reține {w} din chirie pentru Hacienda","Se impozitează chiria, nu ce plătesc oaspeții"]}},
+ accE:"Pentru gestorul tău", accH:"Cifrele din spatele rezultatului", accP:"Ce îi trebuie unui contabil ca să verifice estimarea și să pregătească declarațiile. Copiază-le într-un tabel cu un clic.",
+ copyAcc:"Copiază cifrele pentru Excel",
+ taxH:"Impozitul pe venit", taxP:"Cum calculează Hacienda impozitul pentru profilul tău.",
+ tx:{income:"Venit impozabil (fără TVA)",exp:"Cheltuieli deductibile",repInt:"Reparații și dobânzi (plafonate la venit)",amort:"Amortizare: 3% din construcție, 10% din mobilier",net:"Venit net din închiriere",gross:"Venit brut, fără deduceri",imp:"Venit imputat, {d} zile goale",base:"Suma impozitată",rate:"Cotă",tax:"Impozit pe venit",marg:"cotă marginală {r}",carry:"Reparații și dobânzi peste venit: {x} reportate în următorii patru ani."},
+ taxNote:{res:"Declarația anuală Renta, aprilie–iunie. Chiria se adaugă la celelalte venituri, deci cota depinde de ele. Costurile fixe, dobânzile și amortizarea contează doar pentru zilele închiriate.",eu:"Modelo 210. Pentru veniturile din octombrie 2026 încolo, o singură declarație pe an, 1–20 aprilie anul următor. Costurile fixe, dobânzile și amortizarea contează doar pentru zilele închiriate.",nonEu:"Modelo 210, o dată pe an. Azi Hacienda impozitează 24% din venitul brut, fără cheltuieli. Curtea Supremă reanalizează regula; întreabă gestorul despre cereri de rectificare pentru ultimii patru ani.",nonEuNet:"Scenariu: Curtea Supremă permite deducerile, deci cota de 24% se aplică pe venitul net, ca pentru proprietarii din UE."},
+ vatH:"Declarația de TVA, Modelo 303", vatP:"Total pe an. Modelo 303 se depune trimestrial (20 apr., 20 iul., 20 oct., 30 ian.), iar Modelo 390 în fiecare ianuarie.",
+ v:{out:"TVA facturat oaspeților ({r})",outRent:"TVA facturat către Domia pe chirie (21%)",rc:"Comisioane platforme, taxare inversă 21%: colectat și dedus",inFee:"Deductibil: TVA pe comisionul Domia",inAnnual:"Deductibil: TVA pe taxa anuală Domia",inStay:"Deductibil: TVA pe curățenie și consumabile",inFix:"Deductibil: TVA pe utilități și reparații",inGest:"Deductibil: TVA pe onorariul gestorului",pay:"TVA de plată pe an",ref:"TVA de recuperat pe an",q:"Trimestru mediu",none:"Cu aceste date nu facturezi TVA și nu trebuie să te înregistrezi."},
+ vatNote:"Proprietarii din afara UE au nevoie de un reprezentant fiscal în Spania pentru TVA. Prima declarație cu noile reguli, pentru decembrie 2026, are termen 30 ianuarie 2027.",
+ whH:"Rețineri", wh:{rent:"Chiria pe care ți-o plătește Domia",w:"Reținut de Domia ({r}, Modelo {m})",due:"Impozitul tău pe venit pe an",bal:"De plată la declarație",ref:"De recuperat la declarație"},
+ whNone:"Modelul A: Domia transmite plățile ca mandatar și nu reține impozit (DGT V0367-18). Plătești tot impozitul prin propria declarație.",
+ whNote:"Reținerea e un avans din impozit, nu un cost în plus. Venitul imputat nu are reținere.",
+ agS:"Partea Domia (cifrele agenției)", ag:{comm:"Comisionul Domia, 20% din net",commOld:"Aceleași prețuri, înainte de 1 dec. 2026",change:"Schimbarea comisionului",vatPos:"TVA Domia în modelul B: 10% colectat minus 21% plătit pe chirie",credit:"de recuperat",payable:"de plată"},
+ trH:"Calculul pas cu pas", trP:"Fiecare pas cu cifrele tale, în ordine. Sume pe un an.",
+ tr:{g:"Plătesc oaspeții, cu TVA",vat:"TVA inclus în preț",b:"Venit fără TVA",fee:"Platforme și card",n:"Venit net, baza Domia",dom:"Domia 20%",rent:"Chiria pentru tine (modelul B)",vatp:"Rezultatul TVA",cash:"Bani înainte de impozitul pe venit",inc:"Venit impozabil",ded:"Deduceri",imp:"Venit imputat",base:"Suma impozitată",tax:"Impozit pe venit",keep:"Îți rămân"},
+ chH:"Un sejur, platformă cu platformă", chP:"Un sejur de {n} nopți la prețul tău. Cât îți plătește Domia pentru el, fără TVA, înainte de costuri și impozitul pe venit.",
+ chGuest:"plătește oaspetele", chFee:"comision",
+ allH:"Toate taxele și impozitele unei locuințe turistice", allP:"Ce ți se aplică e marcat. Rândurile informative nu sunt incluse în cifrele de mai sus.",
+ allTh:["Taxă sau impozit","Cotă sau sumă","Cine plătește, cum și când","Pentru tine"],
+ tag:{y:"Se aplică",n:"Nu se aplică",i:"Informativ"},
+ rows:{
+  vat10:["TVA pe sejururi de 30 de nopți sau mai puțin","10% din preț, inclus","Modelul A: depui Modelo 303 trimestrial și Modelo 390 în ianuarie. Modelul B: îl depune Domia."],
+  vatFee:["TVA pe comisionul Domia","21% din comision","Pe fiecare factură lunară Domia. Modelul A: îl deduci în Modelo 303."],
+  vatRent:["TVA pe chiria către Domia (modelul B)","21% din chirie","Îl facturezi Domia și îl plătești prin Modelo 303, după ce deduci TVA-ul de pe costuri."],
+  irpf:["Impozit pe venit, rezidenți în Spania (IRPF)","Între 18,2% și 53,75% în 2027, grila națională + valenciană","Declarația anuală Renta, aprilie–iunie. Modelul B: Domia reține 19% în avans (Modelo 115)."],
+  irnrEu:["Impozit de nerezident, UE sau SEE (IRNR)","19% din profit","Modelo 210, o declarație pe an, 1–20 aprilie. Modelul B: Domia reține 19% (Modelo 216)."],
+  irnrNon:["Impozit de nerezident, din afara UE (IRNR)","24% din venitul brut","Modelo 210 o dată pe an, 1–20 aprilie. Modelul B: Domia reține 24% (Modelo 216)."],
+  imp:["Venit imputat pentru zilele goale","Din 2027: 1,1% din valoarea cadastrală totală până la 100.000 €, apoi 1,5%, 2%, 3%","Rezidenții, în Renta. Nerezidenții, pe Modelo 210, între 1 aprilie și 31 decembrie anul următor."],
+  ibi:["IBI, impozitul pe proprietate din Benidorm","0,82% din valoarea cadastrală","Se plătește la SUMA o dată pe an."],
+  waste:["Taxa de gunoi, Benidorm","Între 189 € și 218 € pe an, după zonă","Se plătește la SUMA. Locuințele turistice plătesc tariful normal pentru locuințe."],
+  comm:["Întreținerea blocului","Stabilită de comunitate","Cu 3/5 din voturi, cota unui apartament turistic poate crește cu până la 20%. Un apartament turistic nou are nevoie de acordul comunității."],
+  rep:["Reprezentant fiscal în Spania","Onorariul consultantului","Necesar pentru TVA proprietarilor care locuiesc în afara UE."],
+  tourist:["Taxa turistică","Niciuna","Nu există taxă turistică în vigoare în Comunitat Valenciana."],
+  ibiS:["Suprataxă IBI pe locuințele turistice","+50%, +100% sau +150%","Permisă din 2027 doar în zone tensionate declarate, prin ordonanță municipală. Nu e activă în Benidorm."],
+  wealth:["Impozitul pe avere","Peste 2 mil. € (rezidenți în Valencia) sau 700.000 € (nerezidenți)","Anual, Modelo 714, doar peste aceste sume."],
+  sale:["La vânzare","Câștig de capital 19% (nerezidenți) sau 19–30% (rezidenți), plus plusvalía municipală","Cumpărătorul reține 3% din preț de la vânzătorii nerezidenți (Modelo 211)."],
+  newb:["TVA plătit la cumpărarea unei locuințe noi","Posibilă rambursare parțială","Ai cumpărat nou în ultimii 10 ani? O parte din acel TVA s-ar putea recupera. Întreabă gestorul."]
+ },
+ asH:"Ce presupune calculatorul",
+ as:["Prețurile sunt cele plătite de oaspeți, cu TVA inclus. Implicit, comisioanele platformelor se iau pe acest preț total; un scenariu testează prețul fără TVA.","Comisionul Domia de 20% se aplică pe venitul din nopți după TVA și platforme, niciodată pe TVA sau pe taxa de curățenie. Taxa noastră anuală de 250 € plus TVA e inclusă.","Regulile din 2027: grila IRPF națională + valenciană (Ley 5/2026, cote regionale între 8,7% și 29,25%) cu minimul personal de 5.550 €. Venitul imputat folosește valoarea cadastrală totală a proprietarului (1,1% până la 100.000 €, 1,5% până la 500.000 €, 2% până la 1 mil. €, 3% peste, RDL 29/2026), împărțită între locuințe după valoare.","Costurile fixe, dobânzile și amortizarea contează doar pentru zilele închiriate; zilele goale generează venit imputat. Dobânzile plus reparațiile nu pot depăși venitul locuinței; surplusul se reportează patru ani. Amortizare: 3% din prețul de cumpărare fără teren, 10% din mobilier.","Costurile se introduc cu TVA. Un proprietar înregistrat îl deduce; utilitățile sunt tratate la 21%, deși apa are 10%. Curățenia, consumabilele și gestorul contează integral; taxa anuală Domia contează ca cost fix.","Modelul B: chiria e egală cu ce ți-ar plăti Domia în modelul A, deci banii înainte de impozit sunt aceiași. O facturezi cu 21% TVA, iar Domia reține 19% (24% în afara UE).","Nu sunt incluse: folosirea locuinței de către tine și pro-rata de TVA pe care o cauzează, rambursarea TVA la locuințe noi, impozitul pe avere, rezervările plătite înainte de 1 decembrie și TVA-ul prin taxare inversă datorat tehnic de un proprietar neînregistrat pe comisioanele platformelor."],
+ srcH:"Surse",
+ disc:"Este o estimare care te ajută să planifici. Nu este consultanță fiscală sau juridică. Confirmă cifrele cu gestorul înainte de a decide. Modelul de TVA al Domia este încă în curs de finalizare.",
+ ftrP:"Locuințe de vacanță în Benidorm și pe Costa Blanca, administrate de o echipă locală.", ftrC:"Contact", ftrT:"Conformitate",
+ foot:"Calculator actualizat pe 2 decembrie 2026",
+ bar:"Îți rămân pe an", barCta:"Evaluare gratuită",
+ sum:"Estimare Domia Stays pentru proprietari"
+}};
+
+/* ---------- State ---------- */
+const KEY = "domia-owner-calc-v3";
+let S = fresh("bed2"), lang = "en";
+try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.preset) S = Object.assign(fresh(s.preset), s); } catch (e) {}
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fill = (s, o) => s.replace(/\{(\w+)\}/g, (m, k) => o[k] != null ? o[k] : m);
+let money, pct, plain;
+function setFmt(loc) {
+  const m0 = new Intl.NumberFormat(loc, {style:"currency",currency:"EUR",maximumFractionDigits:0});
+  const n0 = new Intl.NumberFormat(loc, {maximumFractionDigits:0});
+  money = loc === "ro-RO" ? (v => (Math.round(v) < 0 ? "−" : "") + n0.format(Math.abs(Math.round(v))) + " €") : (v => m0.format(Math.round(v) === 0 ? 0 : v).replace("-", "−"));
+  plain = v => String(Math.round(v));
+  pct = (v, d) => new Intl.NumberFormat(loc, {style:"percent",minimumFractionDigits:d == null ? 1 : d,maximumFractionDigits:d == null ? 1 : d}).format(v);
+}
+function params(st) {
+  const fees = {}; CH.forEach(c => fees[c] = (+st.fees[c] || 0) / 100);
+  const n = k => +st[k] || 0;
+  return {adr:n("adr"), occ:n("occ")/100, avgStay:n("stay"), mix:st.mix, fees:fees, cleanCharged:!!st.cleanCharged, cleanFee:n("cleanFee"),
+    cleanCost:n("cleanCost"), supplies:n("supplies"), utilities:n("utilities"), repairs:n("repairs"), community:n("community"),
+    insurance:n("insurance"), gestor:n("gestor"), cadastral:n("cadastral"), otherCad:n("otherCad"), waste:n("waste"), price:n("price"),
+    land:n("land")/100, furniture:n("furniture"), interest:n("interest"), profile:st.profile, otherIncome:n("otherIncome"),
+    model:st.model, vatRate:n("vat")/100, ibiSur:n("ibiSur"), otaOnGross:!!st.otaOnGross, nonEuNet:!!st.nonEuNet};
+}
+
+/* ---------- Static render (per language) ---------- */
+function numField(k, def) {
+  return '<label class="f" id="w-' + k + '">' + esc(def[0]) + '<span class="box"><input id="f-' + k + '" data-k="' + k + '" type="number" inputmode="decimal" min="0" step="any"><span class="u">' + esc(def[1]) + '</span></span></label>';
+}
+function selField(k, def, opts) {
+  return '<label class="f">' + esc(def[0]) + '<span class="box"><select id="f-' + k + '" data-k="' + k + '">' +
+    Object.keys(opts).map(o => '<option value="' + o + '">' + esc(opts[o]) + '</option>').join("") + '</select></span></label>';
+}
+function renderStatic() {
+  const t = L[lang]; setFmt(t.loc);
+  document.documentElement.lang = lang;
+  ["crumb1","crumb2","eyebrow","h1","lede","ctaAlt","propL","propHint","profL","modelL","adrL","occL","stayL","chanS","chanH","costS","costH","cleanChL",
+   "propS","scenS","scenH","otaL","otaH","tsL","tsH","copy","reset","keepK","keepSub","splitH","stepsH","stepsNote","cmpH","cmpP","modH","modP",
+   "accE","accH","accP","copyAcc","taxH","taxP","vatH","vatP","vatNote","whH","whNote","agS","trH","trP","chH","allH","allP","asH","srcH","disc","ftrP","ftrC","ftrT","foot"]
+    .forEach(id => { if ($(id) && t[id] != null) $(id).textContent = t[id]; });
+  $("cta").textContent = t.cta; $("barCta").textContent = t.barCta; $("barK").textContent = t.bar;
+  const wa = "https://wa.me/34666647245?text=" + encodeURIComponent(t.waMsg);
+  ["cta","barCta","waTop"].forEach(id => $(id).href = wa);
+  $("props").innerHTML = Object.keys(PRESETS).map(k => '<button type="button" data-p="' + k + '" aria-pressed="false">' + esc(t.props[k]) + '</button>').join("");
+  $("profiles").innerHTML = ["res","eu","nonEu"].map(k => '<label><input type="radio" name="profile" value="' + k + '"><span><b>' + esc(t.profiles[k][0]) + '</b><small>' + esc(t.profiles[k][1]) + '</small></span></label>').join("");
+  $("models").innerHTML = ["A","B"].map(k => '<label><input type="radio" name="model" value="' + k + '"><span><b>' + esc(t.models[k][0]) + '</b><small>' + esc(t.models[k][1]) + '</small></span></label>').join("");
+  $("mix").innerHTML = '<span class="h">' + esc(t.chanHead[0]) + '</span><span class="h">' + esc(t.chanHead[1]) + '</span><span class="h">' + esc(t.chanHead[2]) + '</span>' +
+    CH.map(c => '<label for="m-' + c + '">' + esc(t.chans[c]) + '</label><input id="m-' + c + '" data-mix="' + c + '" type="number" inputmode="decimal" min="0" max="100" step="any" aria-label="' + esc(t.chans[c] + " " + t.chanHead[1]) + '"><input id="fee-' + c + '" data-fee="' + c + '" type="number" inputmode="decimal" min="0" max="40" step="any" aria-label="' + esc(t.chans[c] + " " + t.chanHead[2]) + '">').join("");
+  $("costF").innerHTML = Object.keys(t.costF).map(k => numField(k, t.costF[k])).join("");
+  $("propF").innerHTML = Object.keys(t.propF).map(k => numField(k, t.propF[k])).join("");
+  $("scenF").innerHTML = selField("vat", t.scenF.vat, t.vatOpt) + selField("ibiSur", t.scenF.ibiSur, t.ibiOpt);
+  $("asL").innerHTML = t.as.map(x => '<li>' + esc(x) + '</li>').join("");
+  $("srcL").innerHTML = SOURCES.map(x => '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>').join("");
+  document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang ? "true" : "false"));
+  syncInputs();
+}
+function syncInputs() {
+  $("adr").value = S.adr; $("occ").value = S.occ; $("stay").value = S.stay;
+  ["cleanCharged","otaOnGross","nonEuNet"].forEach(k => $(k).checked = !!S[k]);
+  document.querySelectorAll("[data-k]").forEach(el => { el.value = S[el.dataset.k]; });
+  CH.forEach(c => { $("m-" + c).value = S.mix[c]; $("fee-" + c).value = S.fees[c]; });
+  document.querySelectorAll("input[name=profile]").forEach(r => r.checked = r.value === S.profile);
+  document.querySelectorAll("input[name=model]").forEach(r => r.checked = r.value === S.model);
+  document.querySelectorAll("#props button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === S.preset ? "true" : "false"));
+  $("w-cleanFee").hidden = !S.cleanCharged;
+  $("w-otherIncome").hidden = S.profile !== "res";
+}
+
+/* ---------- Live render ---------- */
+function rowsHtml(rows) {
+  return rows.map(r => '<tr' + (r[2] ? ' class="' + r[2] + '"' : '') + '><td>' + esc(r[0]) + '</td><td class="n">' + r[1] + '</td></tr>').join("");
+}
+function update() {
+  const t = L[lang], p = params(S), r = calcYear(p), stays = Math.max(r.stays, 0.0001), A = p.model !== "B";
+  const vrTxt = pct(p.vatRate, 0);
+  $("adrO").textContent = money(p.adr); $("occO").textContent = pct(p.occ, 0); $("stayO").textContent = S.stay + " " + t.nightsU;
+  $("adrH").textContent = t.adrH;
+  $("occH").textContent = fill(t.occH, {n:r.nights});
+  $("stayH").textContent = fill(t.stayH, {s:Math.round(r.stays)});
+  $("propFH").textContent = fill(t.propFH, {ibi:money(r.ibi)});
+  const mixSum = CH.reduce((a, c) => a + (+S.mix[c] || 0), 0);
+  $("chanSum").innerHTML = esc(fill(t.chanSum, {p:pct(r.blended)})) + (Math.abs(mixSum - 100) > 0.01 ? '<span class="warn">' + esc(fill(t.chanWarn, {s:Math.round(mixSum)})) + '</span>' : "");
+
+  // headline
+  const v = $("keepV"); v.textContent = money(r.ownerNet); v.classList.toggle("neg", r.ownerNet < 0);
+  $("barV").textContent = money(r.ownerNet);
+  $("kpis").innerHTML = [[money(r.ownerNet/12), t.kpi[0]], [p.price ? pct(r.ownerNet/p.price) : "–", t.kpi[1]], [String(r.nights), t.kpi[2]]]
+    .map(k => '<div class="kpi"><b>' + esc(k[0]) + '</b><span>' + esc(k[1]) + '</span></div>').join("");
+
+  // split of guest money
+  const segs = [["owner",Math.max(0,r.ownerNet),"var(--gold)"],["tax",r.tax,"var(--s-tax)"],["vat",r.vatOut + r.nonRec,"var(--s-vat)"],["ota",r.ota,"var(--s-ota)"],
+    ["domia",r.domiaFee + r.annualFee,"var(--s-domia)"],["costs",r.costsDisp,"var(--s-costs)"],["local",r.local,"var(--s-local)"]];
+  const G = r.guestTotal || 1;
+  $("split").innerHTML = segs.map(s => '<i style="flex:' + Math.max(0, s[1]).toFixed(2) + ' 1 0;background:' + (s[0] === "owner" ? "var(--gold-grad)" : s[2]) + '"></i>').join("");
+  $("split").setAttribute("aria-label", segs.map(s => t.seg[s[0]] + " " + pct(Math.max(0,s[1])/G, 0)).join(", "));
+  $("legend").innerHTML = segs.map(s => '<li><s style="background:' + s[2] + '"></s><span>' + esc(t.seg[s[0]]) + '</span><em>' + pct(Math.max(0,s[1])/G, 0) + ' · ' + money(s[1]) + '</em></li>').join("");
+
+  // step by step
+  const st = t.st, netRev = r.guestTotal - r.vatOut - r.ota, pay = netRev - r.domiaFee;
+  const before = pay - r.costsDisp - r.local - r.annualFee - r.nonRec;
+  const row = (lab, y, cls, neg) => '<tr' + (cls ? ' class="' + cls + '"' : '') + '><td>' + esc(lab) + '</td><td>' + (neg ? "−" : "") + money(Math.abs(y)) + '</td><td>' + (neg ? "−" : "") + money(Math.abs(y)/stays) + '</td></tr>';
+  let h = '<thead><tr>' + t.th.map(x => '<th scope="col">' + esc(x) + '</th>').join("") + '</tr></thead><tbody>';
+  h += row(st.guests, r.guestTotal, "tot");
+  if (p.vatRate > 0) h += row(fill(st.vat, {r:vrTxt}), r.vatOut, "minus", true);
+  h += row(fill(st.ota, {p:pct(r.blended)}), r.ota, "minus", true);
+  h += row(st.net, netRev, "tot");
+  h += row(A ? st.domiaA : st.domiaB, r.domiaFee, "minus", true);
+  if (A && r.registered) h += row(st.domiaVatA, r.domiaFeeVat, "sub");
+  h += row(A ? st.payA : st.payB, pay, "tot");
+  if (!A) h += row(st.rentVat, r.rentVat, "sub");
+  h += row(st.costs, r.costsDisp, "minus", true);
+  h += row(st.local, r.local, "minus", true);
+  h += row(st.annual, r.annualFee, "minus", true);
+  if (r.nonRec > 0.5) h += row(st.nonrec, r.nonRec, "minus", true);
+  h += row(st.before, before, "tot");
+  h += row(st.tax, r.tax, "minus", true);
+  if (!A) h += row(st.withheld, r.withheld, "sub");
+  h += row(st.keep, r.ownerNet, "keep");
+  $("steps").innerHTML = h + '</tbody>';
+
+  // before / after 1 December
+  const newRate = p.vatRate > 0 ? p.vatRate : 0.10;
+  const rOld = calcYear(Object.assign({}, p, {vatRate:0})), rNew = calcYear(Object.assign({}, p, {vatRate:newRate}));
+  const c = t.cmp;
+  $("cmpC").innerHTML = '<div class="cmp__col"><span>' + esc(c.old) + '</span><b>' + money(rOld.ownerNet) + '</b><span>' + esc(c.keep) + '</span></div>' +
+    '<div class="cmp__col now"><span>' + esc(fill(c.now, {r:pct(newRate, 0)})) + '</span><b>' + money(rNew.ownerNet) + '</b><span>' + esc(c.keep) + '</span></div>';
+  const dRow = (lab, a, b) => { const d = b - a; return '<tr><td>' + esc(lab) + '</td><td class="n">' + money(a) + '</td><td class="n">' + money(b) + '</td><td class="n ' + (d < -0.5 ? "neg" : d > 0.5 ? "pos" : "") + '">' + (d > 0.5 ? "+" : "") + money(d) + '</td></tr>'; };
+  $("cmpT").innerHTML = '<thead><tr><th scope="col"></th><th scope="col">' + esc(c.oldC) + '</th><th scope="col">' + esc(c.nowC) + '</th><th scope="col">' + esc(c.diff) + '</th></tr></thead><tbody>' +
+    dRow(c.k, rOld.ownerNet, rNew.ownerNet) + dRow(t.tx.tax, rOld.tax, rNew.tax) + dRow(c.d, rOld.domiaFee, rNew.domiaFee) + dRow(c.v, Math.max(0, rOld.vatToHacienda), rNew.vatToHacienda) +
+    '<tr><td>' + esc(c.a) + '</td><td class="small" style="text-align:right">' + esc(A ? c.aOld : c.aNow) + '</td><td class="small" colspan="2" style="text-align:right">' + esc(c.aNow) + '</td></tr></tbody>';
+
+  // models
+  const rA = calcYear(Object.assign({}, p, {model:"A"})), rB = calcYear(Object.assign({}, p, {model:"B"}));
+  const w = pct(p.profile === "nonEu" ? 0.24 : 0.19, 0), best = rB.ownerNet - rA.ownerNet > 1 ? "B" : (rA.ownerNet - rB.ownerNet > 1 ? "A" : "");
+  $("modC").innerHTML = [["A", rA], ["B", rB]].map(m => '<div class="mcard' + (p.model === m[0] ? ' on' : '') + '"><span class="mt">' + esc(t.mod[m[0]]) + '</span>' +
+    (best === m[0] ? '<span class="tag">' + esc(t.mod.best) + '</span>' : '') + '<span class="mv">' + money(m[1].ownerNet) + '</span><span class="small soft">' + esc(t.mod.keep) + ' · ' + esc(t.tx.tax) + ' ' + money(m[1].tax) + '</span><ul>' +
+    t.mod.li[m[0]].map(x => '<li>' + esc(fill(x, {w:w})) + '</li>').join("") + '</ul></div>').join("");
+
+  // accountant: income tax
+  const tx = t.tx, gross = r.grossBase;
+  let tr = [[tx.income, money(r.income)]];
+  if (gross) tr.push([tx.gross, money(r.income), "tot"]);
+  else {
+    tr.push([tx.exp, "−" + money(r.direct + r.fixedDed)]);
+    tr.push([tx.repInt, "−" + money(r.repIntDed)]);
+    tr.push([tx.amort, "−" + money(r.amort)]);
+    tr.push([tx.net, money(r.netRental), "tot"]);
+  }
+  tr.push([fill(tx.imp, {d:r.idleDays}), "+" + money(r.imputed)]);
+  tr.push([tx.base, money(r.taxable), "tot"]);
+  tr.push([tx.rate, p.profile === "res" ? esc(fill(tx.marg, {r:pct(r.rate)})) : pct(r.rate, 0)]);
+  tr.push([tx.tax, money(r.tax), "keep"]);
+  $("taxT").innerHTML = '<tbody>' + rowsHtml(tr) + '</tbody>';
+  $("taxNote").textContent = (p.profile === "nonEu" && p.nonEuNet ? t.taxNote.nonEuNet : t.taxNote[p.profile]) + (r.carry > 0.5 && !gross ? " " + fill(tx.carry, {x:money(r.carry)}) : "");
+
+  // accountant: VAT 303
+  const vv = t.v; let vr = [];
+  if (!r.registered) vr = [[vv.none, "–"]];
+  else {
+    if (A) vr.push([fill(vv.out, {r:vrTxt}), money(r.outVat)]); else vr.push([vv.outRent, money(r.outVat)]);
+    if (A) vr.push([vv.rc, money(r.rcVat), "sub"]);
+    if (A) vr.push([vv.inFee, "−" + money(r.inFee)]);
+    vr.push([vv.inAnnual, "−" + money(r.inAnnual)], [vv.inStay, "−" + money(r.inStay)], [vv.inFix, "−" + money(r.inFix)]);
+    if (r.inGest > 0.5) vr.push([vv.inGest, "−" + money(r.inGest)]);
+    vr.push([r.vatToHacienda >= 0 ? vv.pay : vv.ref, money(Math.abs(r.vatToHacienda)), "keep"]);
+    vr.push([vv.q, money(Math.abs(r.vatToHacienda) / 4), "sub"]);
+  }
+  $("vatT").innerHTML = '<tbody>' + rowsHtml(vr) + '</tbody>';
+
+  // accountant: withholding
+  const wh = t.wh;
+  if (A) { $("whT").innerHTML = ""; $("whNote").textContent = t.whNone; }
+  else {
+    const mod = p.profile === "res" ? "115" : "216";
+    $("whT").innerHTML = '<tbody>' + rowsHtml([[wh.rent, money(r.ownerRent)], [fill(wh.w, {r:pct(r.wRate, 0), m:mod}), "−" + money(r.withheld)], [wh.due, money(r.tax)],
+      [r.balance >= 0 ? wh.bal : wh.ref, money(Math.abs(r.balance)), "keep"]]) + '</tbody>';
+    $("whNote").textContent = t.whNote;
+  }
+  // agency side
+  const rOldSame = rOld, ag = t.ag;
+  let agr = [[ag.comm, money(r.domiaFee)], [ag.commOld, money(rOldSame.domiaFee)], [ag.change, (rOldSame.domiaFee ? pct(r.domiaFee / rOldSame.domiaFee - 1) : "–")]];
+  if (!A) agr.push([ag.vatPos + " (" + (r.domiaVatPos < 0 ? ag.credit : ag.payable) + ")", money(Math.abs(r.domiaVatPos))]);
+  $("agT").innerHTML = '<tbody>' + rowsHtml(agr) + '</tbody>';
+
+  // audit trail
+  const T = t.tr, pc = x => pct(x, 2), fb = r.feeOnGross ? "G" : "B";
+  const trail = [
+    [T.g, money(p.adr) + " × " + r.nights + (r.cleanGross ? " + " + money(p.cleanFee) + " × " + r.stays.toFixed(1) : ""), r.guestTotal],
+    [T.vat, "G × " + pct(p.vatRate, 0) + " ÷ (1 + " + pct(p.vatRate, 0) + ")", r.vatOut],
+    [T.b, "B = G − VAT", r.guestTotal - r.vatOut],
+    [T.fee, fb + " × " + pc(r.blended), r.ota],
+    [T.n, "N = B(nights) − fees(nights)", r.netRevenue],
+    [T.dom, "F = 20% × N" + (A && r.registered ? " (+21% VAT " + money(r.domiaFeeVat) + ")" : ""), r.domiaFee]
+  ];
+  if (!A) trail.push([T.rent, "N − F + cleaning(ex VAT) − fees(cleaning)", r.ownerRent]);
+  trail.push([T.vatp, r.registered ? money(r.outVat) + " − " + money(r.inputVat) : "–", r.vatToHacienda]);
+  trail.push([T.cash, (A ? "G − fees − F − costs − IBI − VAT" : "Rent − costs − IBI"), r.cash]);
+  trail.push([T.inc, A ? "B" : "Rent", r.income]);
+  trail.push([T.ded, gross ? "0 (24% × gross)" : "direct + (fixed + interest + repairs + depreciation) × " + r.nights + "/365", gross ? 0 : r.deductions]);
+  trail.push([T.imp, "scale(" + money(r.totalCad) + ") × share × " + r.idleDays + "/365", r.imputed]);
+  trail.push([T.base, gross ? "income + imputed" : "max(0, income − deductions) + imputed", r.taxable]);
+  trail.push([T.tax, p.profile === "res" ? "IRPF(other + base) − IRPF(other)" : pct(r.rate, 0) + " × base", r.tax]);
+  trail.push([T.keep, "cash − tax", r.ownerNet]);
+  $("trT").innerHTML = '<tbody>' + trail.map(x => '<tr><td>' + esc(x[0]) + '</td><td class="fx">' + esc(x[1]) + '</td><td class="n">' + money(x[2]) + '</td></tr>').join("") + '</tbody>';
+
+  // one stay per channel
+  const n = +S.stay, accomG = p.adr * n, grossStay = accomG + (p.cleanCharged ? p.cleanFee : 0), vr0 = p.vatRate, base0 = p.otaOnGross ? 1 : 1 / (1 + vr0);
+  const crow = CH.map(ch => { const f = p.fees[ch]; const exv = grossStay / (1 + vr0), feeT = grossStay * base0 * f; const nr = accomG / (1 + vr0) - accomG * base0 * f; return [ch, f, exv - feeT - 0.2 * nr]; });
+  const mx = Math.max.apply(null, crow.map(x => x[2]).concat([1]));
+  $("chP").textContent = fill(t.chP, {n:n});
+  $("chRows").innerHTML = crow.map(x => '<div class="chrow"><span class="nm">' + esc(t.chans[x[0]]) + '<small>' + esc(t.chFee) + ' ' + pct(x[1]) + '</small></span><div class="track"><i style="width:' + Math.max(2, x[2]/mx*100).toFixed(1) + '%"></i></div><b>' + money(x[2]) + '</b></div>').join("") +
+    '<p class="note">' + esc(t.chGuest) + ': ' + money(grossStay) + '</p>';
+
+  // every tax
+  const P = p.profile, M = p.model, y = "y", nn = "n", i = "i";
+  const app = {vat10:p.vatRate > 0 ? (M === "A" ? y : i) : nn, vatFee:M === "A" ? y : nn, vatRent:M === "B" ? y : nn, irpf:P === "res" ? y : nn, irnrEu:P === "eu" ? y : nn, irnrNon:P === "nonEu" ? y : nn,
+    imp:y, ibi:y, waste:y, comm:y, rep:P === "nonEu" ? y : nn, tourist:i, ibiS:p.ibiSur > 0 ? y : i, wealth:i, sale:i, newb:i};
+  $("allT").innerHTML = '<thead><tr>' + t.allTh.map(x => '<th scope="col">' + esc(x) + '</th>').join("") + '</tr></thead><tbody>' +
+    Object.keys(t.rows).map(k => '<tr' + (app[k] === nn ? ' class="off"' : '') + '><td><b>' + esc(t.rows[k][0]) + '</b></td><td>' + esc(t.rows[k][1]) + '</td><td>' + esc(t.rows[k][2]) + '</td><td><span class="st ' + app[k] + '">' + esc(t.tag[app[k]]) + '</span></td></tr>').join("") + '</tbody>';
+
+  window.__last = {r:r, p:p, rOld:rOld, rNew:rNew, trail:trail, tax:tr, vat:vr};
+  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {}
+}
+
+/* ---------- Copy ---------- */
+function copyText(text, btn, label) {
+  const t = L[lang];
+  const done = () => { btn.textContent = t.copied; setTimeout(() => { btn.textContent = label; }, 1600); };
+  const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} ta.remove(); };
+  try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
+}
+function strip(html) { const d = document.createElement("div"); d.innerHTML = html; return d.textContent; }
+
+/* ---------- Events ---------- */
+function setLang(l) { lang = L[l] ? l : "en"; renderStatic(); update(); if (location.hash.slice(1) !== lang) history.replaceState(null, "", "#" + lang); }
+$("langs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) setLang(b.dataset.l); });
+window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (L[h] && h !== lang) setLang(h); });
+$("form").addEventListener("submit", e => e.preventDefault());
+$("form").addEventListener("input", e => {
+  const el = e.target;
+  if (el.id === "adr" || el.id === "occ" || el.id === "stay") S[el.id] = +el.value;
+  else if (el.dataset.k) S[el.dataset.k] = el.tagName === "SELECT" ? el.value : (el.value === "" ? 0 : +el.value);
+  else if (el.dataset.mix) S.mix[el.dataset.mix] = +el.value || 0;
+  else if (el.dataset.fee) S.fees[el.dataset.fee] = +el.value || 0;
+  else if (el.type === "checkbox") { S[el.id] = el.checked; syncInputs(); }
+  else if (el.name === "profile" || el.name === "model") { S[el.name] = el.value; syncInputs(); }
+  update();
+});
+$("form").addEventListener("change", e => { if (e.target.tagName === "SELECT") { S[e.target.dataset.k] = e.target.value; update(); } });
+$("props").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  S = Object.assign(S, PRESETS[b.dataset.p], {preset:b.dataset.p}); syncInputs(); update();
+});
+$("reset").addEventListener("click", () => { S = fresh("bed2"); syncInputs(); update(); });
+$("copy").addEventListener("click", () => {
+  const t = L[lang], r = window.__last.r;
+  const lines = [t.sum + " · " + t.props[S.preset] + " · " + t.profiles[S.profile][0] + " · " + t.models[S.model][0],
+    t.adrL + ": " + money(S.adr) + " · " + t.occL + ": " + S.occ + "% · " + t.stayL + ": " + S.stay + " " + t.nightsU,
+    t.st.guests + ": " + money(r.guestTotal), t.seg.vat + ": " + money(r.vatOut), t.seg.ota + ": " + money(r.ota),
+    t.seg.domia + ": " + money(r.domiaFee + r.annualFee), t.seg.costs + ": " + money(r.costsDisp), t.seg.local + ": " + money(r.local),
+    t.st.tax + ": " + money(r.tax), t.keepK + ": " + money(r.ownerNet), "", t.disc];
+  copyText(lines.join("\n"), $("copy"), t.copy);
+});
+$("copyAcc").addEventListener("click", () => {
+  const t = L[lang], d = window.__last, p = d.p;
+  const out = [[t.sum], [t.props[S.preset], t.profiles[S.profile][0], t.models[S.model][0]], [],
+    [t.adrL, S.adr], [t.occL, S.occ + "%"], [t.stayL, S.stay], [t.scenF.vat[0], S.vat + "%"], [t.otaL, S.otaOnGross ? "1" : "0"], [t.tsL, S.nonEuNet ? "1" : "0"], [t.scenF.ibiSur[0], "+" + Math.round(p.ibiSur * 100) + "%"]];
+  Object.keys(t.costF).concat(Object.keys(t.propF)).forEach(k => { const def = t.costF[k] || t.propF[k]; out.push([def[0], S[k]]); });
+  CH.forEach(c => out.push([t.chans[c], S.mix[c] + "%", S.fees[c] + "%"]));
+  out.push([], [t.trH]); d.trail.forEach(x => out.push([x[0], x[1], plain(x[2])]));
+  out.push([], [t.taxH]); d.tax.forEach(x => out.push([x[0], strip(x[1])]));
+  out.push([], [t.vatH]); d.vat.forEach(x => out.push([x[0], strip(x[1])]));
+  out.push([], [t.cmpH], [t.cmp.oldC, plain(d.rOld.ownerNet)], [t.cmp.nowC, plain(d.rNew.ownerNet)], [], [t.disc]);
+  copyText(out.map(rw => rw.join("\t")).join("\n"), $("copyAcc"), t.copyAcc);
+});
+const io = new IntersectionObserver(es => es.forEach(en => $("bar").classList.toggle("off", en.isIntersecting)));
+io.observe(document.querySelector(".out"));
+
+const h0 = location.hash.slice(1);
+setLang(L[h0] ? h0 : "en");
+})();
+</script>
