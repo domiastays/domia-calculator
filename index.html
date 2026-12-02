@@ -226,8 +226,6 @@ details.ag .t{margin-bottom:12px}
 .trail td.n{padding-right:0;text-align:right;white-space:nowrap;font-variant-numeric:lining-nums tabular-nums;font-weight:500}
 @media (max-width:640px){.trail tr{display:grid;grid-template-columns:minmax(0,1fr) auto;padding:8px 0;border-bottom:1px solid var(--rule)}.trail td{border:0;padding:2px 0}.trail td:first-child{width:auto}.trail td.fx{grid-column:1/-1;order:3}}
 .assume{display:grid;gap:10px;padding-left:20px;list-style:decimal;max-width:62em}
-.src{display:grid;gap:6px;padding-left:20px;list-style:decimal;font-size:.9rem}
-.src a{text-decoration-color:var(--gold);text-underline-offset:.25em;overflow-wrap:anywhere}
 
 /* footer, as on the website */
 .ftr{padding-block:clamp(44px,6vw,72px) 28px;background:var(--navy-deep);color:rgba(244,239,230,.78);font-size:.95rem}
@@ -391,9 +389,8 @@ body{padding-bottom:76px}
 </section>
 
 <section class="sec">
-  <div class="wrap two">
-    <div><div class="sechead"><h2 class="h2" id="asH"></h2></div><ol class="assume" id="asL"></ol></div>
-    <div><div class="sechead"><h2 class="h2" id="srcH"></h2></div><ol class="src" id="srcL"></ol><p class="note" id="disc" style="margin-top:20px"></p></div>
+  <div class="wrap">
+    <div class="sechead"><h2 class="h2" id="asH"></h2></div><ol class="assume" id="asL"></ol><p class="note" id="disc" style="margin-top:24px"></p>
   </div>
 </section>
 </main>
@@ -544,29 +541,6 @@ const BASE = {preset:"bed2",profile:"eu",model:"A",vat:"10",waste:193,land:30,ot
   mix:{airbnb:30,booking:55,direct:10,vrbo:5},fees:{airbnb:15.5,booking:16.5,direct:3,vrbo:12}};
 function fresh(preset) { return Object.assign(JSON.parse(JSON.stringify(BASE)), PRESETS[preset || "bed2"], {preset: preset || "bed2"}); }
 
-const SOURCES = [
-  ["BOE: Real Decreto-ley 29/2026 (VAT at 10% on stays of 30 nights or less)","https://www.boe.es/buscar/act.php?id=BOE-A-2026-20823"],
-  ["AEAT: tourist apartments and VAT","https://sede.agenciatributaria.gob.es/Sede/iva/iva-operaciones-inmobiliarias/alquilo-apartamento-turistico-tengo-que-iva.html"],
-  ["Andersen: convalidation of RDL 29/2026 and the IBI surcharge","https://es.andersen.com/wp-content/uploads/2026/11/Alerta-Fiscal-Andersen-Convalidacion-RDL-29-2026-Medidas-tributarias-1.pdf"],
-  ["Net2Rent: what the decree means for rental agencies","https://net2rent.com/decreto-vivienda-agencias-alquiler-vacacional/"],
-  ["SuperContable: imputed income scale from 2027","https://www.supercontable.com/boletin/H/articulos/Imputacion_de_rentas_inmobiliarias_para_2027.html"],
-  ["Garrigues: Valencian Ley 5/2026, IRPF 2026–2027","https://www.garrigues.com/es_ES/noticia/comunidad-valenciana-repasamos-principales-novedades-tributos-autonomicos-2026-2027"],
-  ["BBVA: Valencian IRPF scales 2026 and 2027","https://www.bbva.es/content/dam/public-web/bbvaes/documents/personas/banca-privada/planificacion-patrimonial/nota-ley-medidas-fiscales-valencia-sep26.pdf"],
-  ["AEAT: rental income, net yield and the interest-plus-repairs cap","https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2024/c04-rendimientos-capital-inmobiliario/rendimiento-neto.html"],
-  ["AEAT: depreciation","https://sede.agenciatributaria.gob.es/Sede/ayuda/manuales-videos-folletos/manuales-practicos/irpf-2025/c04-rendimientos-capital-inmobiliario/gastos-deducibles/cantidades-destinadas-amortizacion.html"],
-  ["AEAT: non-residents and tourist apartments","https://sede.agenciatributaria.gob.es/Sede/vivienda-otros-inmuebles/tributacion-arrendador-viviendas-otros-inmuebles/tributacion-alquiler-apartamentos-turisticos/impuesto-sobre-renta-no-residentes.html"],
-  ["Cuatrecasas: Supreme Court appeal on non-EU expense deduction","https://www.cuatrecasas.com/es/spain/fiscalidad/art/irnr-casacion-deduccion-gastos-alquiler"],
-  ["AEAT: new Modelo 210 deadlines (Orden HAC/623/2026)","https://sede.agenciatributaria.gob.es/Sede/eu_es/todas-gestiones/impuestos-tasas/impuesto-sobre-renta-no-residentes/modelo-210-irnr______a-no-residentes-permanente_/nota-modificaciones-plazos-presentacion-modelo-210.html"],
-  ["DGT V1435/2025: lease to a company that sub-lets (21% VAT)","https://www.fiscal-impuestos.com/sites/fiscal-impuestos.com/files/V1435-2025.pdf"],
-  ["DGT V0367-18: payment intermediary, no withholding","https://www.fiscal-impuestos.com/sites/fiscal-impuestos.com/files/NFC068154.pdf"],
-  ["DGT V0106/2022: reverse charge on platform commissions","https://www.fiscal-impuestos.com/node/30204"],
-  ["Benidorm fiscal ordinance 17: waste fee","https://contenidos.benidorm.org/sites/default/files/descargas/2025-01/of%2017%20texto%20refundido%20bop%20311224.pdf"],
-  ["guiafiscal.es: IBI in Benidorm (0.82%)","https://guiafiscal.es/patrimonio/ibi/benidorm/"],
-  ["Airbnb: host-only service fee","https://www.airbnb.com/help/article/384"],
-  ["Expedia: Vrbo compensation changes","https://www.expedia.com/newsroom/?p=66888"],
-  ["AirDNA: Benidorm market data","https://www.airdna.co/vacation-rental-data/app/es/alicante/benidorm/overview"]
-];
-
 /* ---------- Text ---------- */
 const L = {
 en:{loc:"en-GB",
@@ -651,7 +625,6 @@ en:{loc:"en-GB",
  },
  asH:"What the calculator assumes",
  as:["Prices are what guests pay, with VAT inside. By default booking fees are taken on that full price; a scenario switch tests the price without VAT.","Domia's 20% applies to nightly revenue after VAT and booking fees, never to VAT or the cleaning fee. Our €250 annual fee plus VAT is included.","2027 rules: IRPF state + Valencian scale (Ley 5/2026, regional rates 8.7% to 29.25%) with the €5,550 personal allowance. Imputed income uses the owner's total cadastral value (1.1% to €100,000, 1.5% to €500,000, 2% to €1M, 3% above, RDL 29/2026), shared across properties by value.","Fixed costs, interest and depreciation count only for the days rented; empty days create imputed income instead. Interest plus repairs cannot exceed the property's income, and the excess carries forward four years. Depreciation: 3% of the purchase price without land, 10% of furniture.","Costs are entered with VAT. A registered owner deducts it; utilities are treated as 21% although water is 10%. Cleaning, supplies and gestor fees count in full; Domia's annual fee counts as a fixed cost.","Model B: the rent equals what Domia would pay you under Model A, so cash before tax is the same. You invoice it with 21% VAT and Domia withholds 19% (24% outside the EU).","Not included: your own use of the property and the VAT pro-rata it causes, refunds of new-build VAT, wealth tax, transitional bookings paid before 1 December, and the reverse-charge VAT an unregistered owner technically owed on platform commissions."],
- srcH:"Sources",
  disc:"This is an estimate to help you plan. It is not tax or legal advice. Confirm your figures with your gestor before you decide. Domia's VAT model is still being finalised.",
  ftrP:"Holiday homes in Benidorm and along the Costa Blanca, managed by a local team.", ftrC:"Contact", ftrT:"Compliance",
  foot:"Calculator updated 2 December 2026",
@@ -741,7 +714,6 @@ es:{loc:"es-ES",
  },
  asH:"Lo que supone la calculadora",
  as:["Los precios son lo que paga el huésped, con el IVA incluido. Por defecto las comisiones de plataforma se aplican sobre ese precio total; un escenario prueba el precio sin IVA.","El 20% de Domia se aplica a los ingresos por noche después del IVA y de las plataformas, nunca sobre el IVA ni la tarifa de limpieza. Se incluye nuestra cuota anual de 250 € más IVA.","Reglas de 2027: escala de IRPF estatal + valenciana (Ley 5/2026, tipos autonómicos del 8,7% al 29,25%) con el mínimo personal de 5.550 €. La imputación usa el valor catastral total del propietario (1,1% hasta 100.000 €, 1,5% hasta 500.000 €, 2% hasta 1 M€, 3% por encima, RDL 29/2026), repartida entre viviendas según su valor.","Los gastos fijos, los intereses y la amortización cuentan solo por los días alquilados; los días vacíos generan imputación de rentas. Intereses más reparaciones no pueden superar los ingresos de la vivienda; el exceso se compensa en cuatro años. Amortización: 3% del precio de compra sin suelo, 10% del mobiliario.","Los gastos se introducen con IVA. Un propietario dado de alta lo deduce; los suministros se tratan al 21% aunque el agua va al 10%. Limpieza, suministros por estancia y gestor cuentan enteros; la cuota anual de Domia cuenta como gasto fijo.","Modelo B: la renta es igual a lo que Domia te pagaría en el modelo A, así que la caja antes de impuestos es la misma. La facturas con un 21% de IVA y Domia retiene un 19% (24% fuera de la UE).","No incluye: tu propio uso de la vivienda y la prorrata de IVA que provoca, la devolución del IVA de obra nueva, Patrimonio, las reservas cobradas antes del 1 de diciembre, ni el IVA por inversión del sujeto pasivo que técnicamente debía un propietario no dado de alta sobre las comisiones de plataforma."],
- srcH:"Fuentes",
  disc:"Es una estimación para ayudarte a planificar. No es asesoramiento fiscal ni jurídico. Confirma tus cifras con tu gestor antes de decidir. El modelo de IVA de Domia aún se está cerrando.",
  ftrP:"Viviendas vacacionales en Benidorm y la Costa Blanca, gestionadas por un equipo local.", ftrC:"Contacto", ftrT:"Cumplimiento",
  foot:"Calculadora actualizada el 2 de diciembre de 2026",
@@ -831,7 +803,6 @@ ro:{loc:"ro-RO",
  },
  asH:"Ce presupune calculatorul",
  as:["Prețurile sunt cele plătite de oaspeți, cu TVA inclus. Implicit, comisioanele platformelor se iau pe acest preț total; un scenariu testează prețul fără TVA.","Comisionul Domia de 20% se aplică pe venitul din nopți după TVA și platforme, niciodată pe TVA sau pe taxa de curățenie. Taxa noastră anuală de 250 € plus TVA e inclusă.","Regulile din 2027: grila IRPF națională + valenciană (Ley 5/2026, cote regionale între 8,7% și 29,25%) cu minimul personal de 5.550 €. Venitul imputat folosește valoarea cadastrală totală a proprietarului (1,1% până la 100.000 €, 1,5% până la 500.000 €, 2% până la 1 mil. €, 3% peste, RDL 29/2026), împărțită între locuințe după valoare.","Costurile fixe, dobânzile și amortizarea contează doar pentru zilele închiriate; zilele goale generează venit imputat. Dobânzile plus reparațiile nu pot depăși venitul locuinței; surplusul se reportează patru ani. Amortizare: 3% din prețul de cumpărare fără teren, 10% din mobilier.","Costurile se introduc cu TVA. Un proprietar înregistrat îl deduce; utilitățile sunt tratate la 21%, deși apa are 10%. Curățenia, consumabilele și gestorul contează integral; taxa anuală Domia contează ca cost fix.","Modelul B: chiria e egală cu ce ți-ar plăti Domia în modelul A, deci banii înainte de impozit sunt aceiași. O facturezi cu 21% TVA, iar Domia reține 19% (24% în afara UE).","Nu sunt incluse: folosirea locuinței de către tine și pro-rata de TVA pe care o cauzează, rambursarea TVA la locuințe noi, impozitul pe avere, rezervările plătite înainte de 1 decembrie și TVA-ul prin taxare inversă datorat tehnic de un proprietar neînregistrat pe comisioanele platformelor."],
- srcH:"Surse",
  disc:"Este o estimare care te ajută să planifici. Nu este consultanță fiscală sau juridică. Confirmă cifrele cu gestorul înainte de a decide. Modelul de TVA al Domia este încă în curs de finalizare.",
  ftrP:"Locuințe de vacanță în Benidorm și pe Costa Blanca, administrate de o echipă locală.", ftrC:"Contact", ftrT:"Conformitate",
  foot:"Calculator actualizat pe 2 decembrie 2026",
@@ -878,7 +849,7 @@ function renderStatic() {
   document.documentElement.lang = lang;
   ["crumb1","crumb2","eyebrow","h1","lede","ctaAlt","propL","propHint","profL","modelL","adrL","occL","stayL","chanS","chanH","costS","costH","cleanChL",
    "propS","scenS","scenH","otaL","otaH","tsL","tsH","copy","reset","keepK","keepSub","splitH","stepsH","stepsNote","cmpH","cmpP","modH","modP",
-   "accE","accH","accP","copyAcc","taxH","taxP","vatH","vatP","vatNote","whH","whNote","agS","trH","trP","chH","allH","allP","asH","srcH","disc","ftrP","ftrC","ftrT","foot"]
+   "accE","accH","accP","copyAcc","taxH","taxP","vatH","vatP","vatNote","whH","whNote","agS","trH","trP","chH","allH","allP","asH","disc","ftrP","ftrC","ftrT","foot"]
     .forEach(id => { if ($(id) && t[id] != null) $(id).textContent = t[id]; });
   $("cta").textContent = t.cta; $("barCta").textContent = t.barCta; $("barK").textContent = t.bar;
   const wa = "https://wa.me/34666647245?text=" + encodeURIComponent(t.waMsg);
@@ -895,7 +866,6 @@ function renderStatic() {
   $("propF").innerHTML = Object.keys(t.propF).map(k => numField(k, t.propF[k])).join("");
   $("scenF").innerHTML = selField("vat", t.scenF.vat, t.vatOpt) + selField("ibiSur", t.scenF.ibiSur, t.ibiOpt);
   $("asL").innerHTML = t.as.map(x => '<li>' + esc(x) + '</li>').join("");
-  $("srcL").innerHTML = SOURCES.map(x => '<li><a href="' + esc(x[1]) + '" target="_blank" rel="noopener">' + esc(x[0]) + '</a></li>').join("");
   document.querySelectorAll("#langs button").forEach(b => b.setAttribute("aria-pressed", b.dataset.l === lang ? "true" : "false"));
   syncInputs();
 }
