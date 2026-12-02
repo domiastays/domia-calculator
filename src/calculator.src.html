@@ -143,6 +143,7 @@ details.more > .in{display:grid;gap:14px;padding:4px 0 14px}
 .legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center}
 .legend s{width:10px;height:10px;border-radius:50%;text-decoration:none}
 .legend em{font-style:normal;color:var(--on-navy);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
+.legend small{font-size:inherit;opacity:.7}
 .flowt{width:100%;border-collapse:collapse;font-size:.92rem}
 .flowt th{padding:0 0 8px;font-size:.76rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--on-navy-soft);text-align:right}
 .flowt th:first-child{text-align:left}
@@ -521,12 +522,12 @@ if (typeof window !== "undefined") window.DomiaCalc = { calcYear: calcYear, irpf
 
 (function () {
 const PRESETS = {
-  studio:   {adr:95, occ:65,stay:5,cleanCost:40, cleanFee:45, supplies:10,utilities:80, community:600, insurance:220,repairs:500, cadastral:55000, price:170000,furniture:8000},
-  bed1:     {adr:115,occ:65,stay:5,cleanCost:45, cleanFee:50, supplies:12,utilities:95, community:720, insurance:240,repairs:600, cadastral:70000, price:210000,furniture:10000},
-  bed2:     {adr:140,occ:65,stay:5,cleanCost:55, cleanFee:60, supplies:15,utilities:120,community:900, insurance:280,repairs:800, cadastral:90000, price:280000,furniture:12000},
-  bed3:     {adr:185,occ:65,stay:6,cleanCost:70, cleanFee:75, supplies:18,utilities:150,community:1200,insurance:320,repairs:1000,cadastral:120000,price:380000,furniture:15000},
-  villa:    {adr:240,occ:60,stay:7,cleanCost:120,cleanFee:130,supplies:25,utilities:220,community:600, insurance:450,repairs:1800,cadastral:170000,price:550000,furniture:20000},
-  villaPool:{adr:320,occ:60,stay:7,cleanCost:150,cleanFee:160,supplies:30,utilities:300,community:600, insurance:500,repairs:2500,cadastral:220000,price:700000,furniture:25000}
+  studio:   {adr:95, occ:65,stay:5,cleanCost:40, cleanFee:150, supplies:10,utilities:80, community:600, insurance:220,repairs:500, cadastral:55000, price:170000,furniture:8000},
+  bed1:     {adr:115,occ:65,stay:5,cleanCost:45, cleanFee:150, supplies:12,utilities:95, community:720, insurance:240,repairs:600, cadastral:70000, price:210000,furniture:10000},
+  bed2:     {adr:140,occ:65,stay:5,cleanCost:55, cleanFee:150, supplies:15,utilities:120,community:900, insurance:280,repairs:800, cadastral:90000, price:280000,furniture:12000},
+  bed3:     {adr:185,occ:65,stay:6,cleanCost:70, cleanFee:150, supplies:18,utilities:150,community:1200,insurance:320,repairs:1000,cadastral:120000,price:380000,furniture:15000},
+  villa:    {adr:240,occ:60,stay:7,cleanCost:120,cleanFee:150,supplies:25,utilities:220,community:600, insurance:450,repairs:1800,cadastral:170000,price:550000,furniture:20000},
+  villaPool:{adr:320,occ:60,stay:7,cleanCost:150,cleanFee:150,supplies:30,utilities:300,community:600, insurance:500,repairs:2500,cadastral:220000,price:700000,furniture:25000}
 };
 const CH = ["airbnb","booking","direct","vrbo"];
 const BASE = {preset:"bed2",profile:"eu",model:"A",vat:"10",waste:193,land:30,otherIncome:30000,otherCad:0,interest:0,gestor:0,ibiSur:"0",
@@ -571,9 +572,9 @@ en:{loc:"en-GB",
  keepK:"You keep each year", keepSub:"after VAT, booking fees, Domia, running costs, IBI and income tax",
  kpi:["a month","net yield on purchase price","nights booked"],
  splitH:"Where each €100 guests pay goes",
- seg:{owner:"You keep",tax:"Income tax",vat:"VAT",ota:"Booking fees",domia:"Domia",costs:"Running costs",local:"IBI and waste fee"},
+ seg:{owner:"You keep",tax:"Income tax",vat:"VAT",ota:"Booking fees",domia:"Domia (20% of net + annual fee)",costs:"Running costs",local:"IBI and waste fee"},
  stepsH:"Step by step", th:["","Year","Per stay"],
- st:{guests:"Guests pay",vat:"VAT {r} inside the price",ota:"Booking and card fees ({p})",net:"Net revenue",domiaA:"Domia 20% commission",domiaB:"Domia's 20% margin",domiaVatA:"+21% VAT on it, which you deduct",payA:"Domia pays you",payB:"Rent Domia pays you",rentVat:"+21% VAT you charge Domia, passed to Hacienda",costs:"Running costs, without VAT",local:"IBI and waste fee",annual:"Domia annual fee",nonrec:"VAT you cannot recover",before:"Profit before income tax",tax:"Income tax",keep:"You keep",withheld:"Of which Domia withholds"},
+ st:{guests:"Guests pay",vat:"VAT {r} inside the price",ota:"Booking and card fees ({p})",net:"Net revenue",domiaA:"Domia 20% commission, on {b}",domiaB:"Domia's 20% margin, on {b}",netClean:"Of which cleaning fee, no commission",domiaVatA:"+21% VAT on it, which you deduct",payA:"Domia pays you",payB:"Rent Domia pays you",rentVat:"+21% VAT you charge Domia, passed to Hacienda",costs:"Running costs, without VAT",local:"IBI and waste fee",annual:"Domia annual fee",nonrec:"VAT you cannot recover",before:"Profit before income tax",tax:"Income tax",keep:"You keep",withheld:"Of which Domia withholds"},
  stepsNote:"Domia's 20% applies to nightly revenue after VAT and booking fees, never to VAT or the cleaning fee.",
  cmpH:"Before and after 1 December 2026", cmpP:"Same property, same prices. Because a registered owner deducts the VAT on our fee and on running costs, the new VAT changes your profit less than it seems.",
  cmp:{old:"Before, no VAT",now:"Now, {r} VAT",keep:"you keep a year",row:"",oldC:"Before",nowC:"Now",diff:"Change",k:"You keep",d:"Domia's commission",v:"VAT to Hacienda",a:"Your paperwork",aOld:"None",aNow:"VAT registration, Modelo 303 each quarter"},
@@ -660,9 +661,9 @@ es:{loc:"es-ES",
  keepK:"Te queda cada año", keepSub:"después de IVA, plataformas, Domia, gastos, IBI e impuesto sobre la renta",
  kpi:["al mes","rentabilidad neta sobre el precio de compra","noches reservadas"],
  splitH:"A dónde van cada 100 € que paga el huésped",
- seg:{owner:"Te queda",tax:"Impuesto sobre la renta",vat:"IVA",ota:"Plataformas",domia:"Domia",costs:"Gastos",local:"IBI y basuras"},
+ seg:{owner:"Te queda",tax:"Impuesto sobre la renta",vat:"IVA",ota:"Plataformas",domia:"Domia (20% del neto + cuota anual)",costs:"Gastos",local:"IBI y basuras"},
  stepsH:"Paso a paso", th:["","Año","Por estancia"],
- st:{guests:"Pagan los huéspedes",vat:"IVA del {r} incluido en el precio",ota:"Plataformas y tarjetas ({p})",net:"Ingreso neto",domiaA:"Comisión de Domia 20%",domiaB:"Margen de Domia 20%",domiaVatA:"+21% de IVA sobre ella, que deduces",payA:"Domia te paga",payB:"Renta que te paga Domia",rentVat:"+21% de IVA que repercutes a Domia e ingresas a Hacienda",costs:"Gastos, sin IVA",local:"IBI y tasa de basuras",annual:"Cuota anual de Domia",nonrec:"IVA que no recuperas",before:"Beneficio antes de impuestos",tax:"Impuesto sobre la renta",keep:"Te queda",withheld:"De ello, Domia retiene"},
+ st:{guests:"Pagan los huéspedes",vat:"IVA del {r} incluido en el precio",ota:"Plataformas y tarjetas ({p})",net:"Ingreso neto",domiaA:"Comisión de Domia 20%, sobre {b}",domiaB:"Margen de Domia 20%, sobre {b}",netClean:"De ello, tarifa de limpieza, sin comisión",domiaVatA:"+21% de IVA sobre ella, que deduces",payA:"Domia te paga",payB:"Renta que te paga Domia",rentVat:"+21% de IVA que repercutes a Domia e ingresas a Hacienda",costs:"Gastos, sin IVA",local:"IBI y tasa de basuras",annual:"Cuota anual de Domia",nonrec:"IVA que no recuperas",before:"Beneficio antes de impuestos",tax:"Impuesto sobre la renta",keep:"Te queda",withheld:"De ello, Domia retiene"},
  stepsNote:"El 20% de Domia se aplica a los ingresos por noche después del IVA y de las plataformas, nunca sobre el IVA ni sobre la tarifa de limpieza.",
  cmpH:"Antes y después del 1 de diciembre de 2026", cmpP:"La misma vivienda y los mismos precios. Como un propietario dado de alta deduce el IVA de nuestra comisión y de sus gastos, el nuevo IVA cambia tu beneficio menos de lo que parece.",
  cmp:{old:"Antes, sin IVA",now:"Ahora, IVA del {r}",keep:"te queda al año",oldC:"Antes",nowC:"Ahora",diff:"Cambio",k:"Te queda",d:"Comisión de Domia",v:"IVA a Hacienda",a:"Tus trámites",aOld:"Ninguno",aNow:"Alta en el IVA y modelo 303 cada trimestre"},
@@ -749,9 +750,9 @@ ro:{loc:"ro-RO",
  keepK:"Îți rămân în fiecare an", keepSub:"după TVA, platforme, Domia, costuri, IBI și impozitul pe venit",
  kpi:["pe lună","randament net la prețul de cumpărare","nopți rezervate"],
  splitH:"Unde merg fiecare 100 € plătiți de oaspeți",
- seg:{owner:"Îți rămân",tax:"Impozit pe venit",vat:"TVA",ota:"Platforme",domia:"Domia",costs:"Costuri",local:"IBI și gunoi"},
+ seg:{owner:"Îți rămân",tax:"Impozit pe venit",vat:"TVA",ota:"Platforme",domia:"Domia (20% din net + taxa anuală)",costs:"Costuri",local:"IBI și gunoi"},
  stepsH:"Pas cu pas", th:["","An","Per sejur"],
- st:{guests:"Plătesc oaspeții",vat:"TVA {r} inclus în preț",ota:"Platforme și card ({p})",net:"Venit net",domiaA:"Comisionul Domia 20%",domiaB:"Marja Domia 20%",domiaVatA:"+21% TVA pe el, pe care îl deduci",payA:"Domia îți plătește",payB:"Chiria pe care ți-o plătește Domia",rentVat:"+21% TVA facturat către Domia, virat la Hacienda",costs:"Costuri, fără TVA",local:"IBI și taxa de gunoi",annual:"Taxa anuală Domia",nonrec:"TVA pe care nu îl recuperezi",before:"Profit înainte de impozit",tax:"Impozit pe venit",keep:"Îți rămân",withheld:"Din care Domia reține"},
+ st:{guests:"Plătesc oaspeții",vat:"TVA {r} inclus în preț",ota:"Platforme și card ({p})",net:"Venit net",domiaA:"Comisionul Domia 20%, din {b}",domiaB:"Marja Domia 20%, din {b}",netClean:"Din care taxa de curățenie, fără comision",domiaVatA:"+21% TVA pe el, pe care îl deduci",payA:"Domia îți plătește",payB:"Chiria pe care ți-o plătește Domia",rentVat:"+21% TVA facturat către Domia, virat la Hacienda",costs:"Costuri, fără TVA",local:"IBI și taxa de gunoi",annual:"Taxa anuală Domia",nonrec:"TVA pe care nu îl recuperezi",before:"Profit înainte de impozit",tax:"Impozit pe venit",keep:"Îți rămân",withheld:"Din care Domia reține"},
  stepsNote:"Comisionul Domia de 20% se aplică pe venitul din nopți după TVA și platforme, niciodată pe TVA sau pe taxa de curățenie.",
  cmpH:"Înainte și după 1 decembrie 2026", cmpP:"Aceeași proprietate, aceleași prețuri. Pentru că un proprietar înregistrat deduce TVA-ul de pe comisionul nostru și de pe costuri, noul TVA îți schimbă profitul mai puțin decât pare.",
  cmp:{old:"Înainte, fără TVA",now:"Acum, TVA {r}",keep:"îți rămân pe an",oldC:"Înainte",nowC:"Acum",diff:"Diferență",k:"Îți rămân",d:"Comisionul Domia",v:"TVA către Hacienda",a:"Formalitățile tale",aOld:"Niciuna",aNow:"Înregistrare în TVA și Modelo 303 trimestrial"},
@@ -805,7 +806,7 @@ ro:{loc:"ro-RO",
 }};
 
 /* ---------- State ---------- */
-const KEY = "domia-owner-calc-v3";
+const KEY = "domia-owner-calc-v4";
 let S = fresh("bed2"), lang = "en";
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.preset) S = Object.assign(fresh(s.preset), s); } catch (e) {}
 const $ = id => document.getElementById(id);
@@ -900,8 +901,8 @@ function update() {
     ["domia",r.domiaFee + r.annualFee,"var(--s-domia)"],["costs",r.costsDisp,"var(--s-costs)"],["local",r.local,"var(--s-local)"]];
   const G = r.guestTotal || 1;
   $("split").innerHTML = segs.map(s => '<i style="flex:' + Math.max(0, s[1]).toFixed(2) + ' 1 0;background:' + (s[0] === "owner" ? "var(--gold-grad)" : s[2]) + '"></i>').join("");
-  $("split").setAttribute("aria-label", segs.map(s => t.seg[s[0]] + " " + pct(Math.max(0,s[1])/G, 0)).join(", "));
-  $("legend").innerHTML = segs.map(s => '<li><s style="background:' + s[2] + '"></s><span>' + esc(t.seg[s[0]]) + '</span><em>' + pct(Math.max(0,s[1])/G, 0) + ' · ' + money(s[1]) + '</em></li>').join("");
+  $("split").setAttribute("aria-label", segs.map(s => t.seg[s[0]] + " " + money(Math.max(0,s[1])/G*100)).join(", "));
+  $("legend").innerHTML = segs.map(s => '<li><s style="background:' + s[2] + '"></s><span>' + esc(t.seg[s[0]]) + '</span><em>' + money(Math.max(0,s[1])/G*100) + ' <small>· ' + money(s[1]) + '</small></em></li>').join("");
 
   // step by step
   const st = t.st, netRev = r.guestTotal - r.vatOut - r.ota, pay = netRev - r.domiaFee;
@@ -912,7 +913,9 @@ function update() {
   if (p.vatRate > 0) h += row(fill(st.vat, {r:vrTxt}), r.vatOut, "minus", true);
   h += row(fill(st.ota, {p:pct(r.blended)}), r.ota, "minus", true);
   h += row(st.net, netRev, "tot");
-  h += row(A ? st.domiaA : st.domiaB, r.domiaFee, "minus", true);
+  const cleanNet = netRev - r.netRevenue;
+  if (cleanNet > 0.5) h += row(st.netClean, cleanNet, "sub");
+  h += row(fill(A ? st.domiaA : st.domiaB, {b:money(r.netRevenue)}), r.domiaFee, "minus", true);
   if (A && r.registered) h += row(st.domiaVatA, r.domiaFeeVat, "sub");
   h += row(A ? st.payA : st.payB, pay, "tot");
   if (!A) h += row(st.rentVat, r.rentVat, "sub");
