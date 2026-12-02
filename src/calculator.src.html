@@ -143,7 +143,6 @@ details.more > .in{display:grid;gap:14px;padding:4px 0 14px}
 .legend li{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:8px;align-items:center}
 .legend s{width:10px;height:10px;border-radius:50%;text-decoration:none}
 .legend em{font-style:normal;color:var(--on-navy);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap}
-.legend small{font-size:inherit;opacity:.7}
 .flowt{width:100%;border-collapse:collapse;font-size:.92rem}
 .flowt th{padding:0 0 8px;font-size:.76rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--on-navy-soft);text-align:right}
 .flowt th:first-child{text-align:left}
@@ -315,7 +314,7 @@ body{padding-bottom:76px}
           </div></details>
           <details class="more" id="dCost"><summary id="costS"></summary><div class="in">
             <div class="fields" id="costF"></div>
-            <label class="check"><input type="checkbox" id="cleanCharged"><span id="cleanChL"></span></label>
+            <p class="hint" id="cleanH"></p>
             <p class="hint" id="costH"></p>
           </div></details>
           <details class="more" id="dProp"><summary id="propS"></summary><div class="in">
@@ -522,12 +521,12 @@ if (typeof window !== "undefined") window.DomiaCalc = { calcYear: calcYear, irpf
 
 (function () {
 const PRESETS = {
-  studio:   {adr:95, occ:65,stay:5,cleanCost:40, cleanFee:150, supplies:10,utilities:80, community:600, insurance:220,repairs:500, cadastral:55000, price:170000,furniture:8000},
-  bed1:     {adr:115,occ:65,stay:5,cleanCost:45, cleanFee:150, supplies:12,utilities:95, community:720, insurance:240,repairs:600, cadastral:70000, price:210000,furniture:10000},
-  bed2:     {adr:140,occ:65,stay:5,cleanCost:55, cleanFee:150, supplies:15,utilities:120,community:900, insurance:280,repairs:800, cadastral:90000, price:280000,furniture:12000},
+  studio:   {adr:95, occ:65,stay:5,cleanCost:40, cleanFee:90, supplies:10,utilities:80, community:600, insurance:220,repairs:500, cadastral:55000, price:170000,furniture:8000},
+  bed1:     {adr:115,occ:65,stay:5,cleanCost:45, cleanFee:100, supplies:12,utilities:95, community:720, insurance:240,repairs:600, cadastral:70000, price:210000,furniture:10000},
+  bed2:     {adr:140,occ:65,stay:5,cleanCost:55, cleanFee:120, supplies:15,utilities:120,community:900, insurance:280,repairs:800, cadastral:90000, price:280000,furniture:12000},
   bed3:     {adr:185,occ:65,stay:6,cleanCost:70, cleanFee:150, supplies:18,utilities:150,community:1200,insurance:320,repairs:1000,cadastral:120000,price:380000,furniture:15000},
-  villa:    {adr:240,occ:60,stay:7,cleanCost:120,cleanFee:150,supplies:25,utilities:220,community:600, insurance:450,repairs:1800,cadastral:170000,price:550000,furniture:20000},
-  villaPool:{adr:320,occ:60,stay:7,cleanCost:150,cleanFee:150,supplies:30,utilities:300,community:600, insurance:500,repairs:2500,cadastral:220000,price:700000,furniture:25000}
+  villa:    {adr:240,occ:60,stay:7,cleanCost:120,cleanFee:180,supplies:25,utilities:220,community:600, insurance:450,repairs:1800,cadastral:170000,price:550000,furniture:20000},
+  villaPool:{adr:320,occ:60,stay:7,cleanCost:150,cleanFee:220,supplies:30,utilities:300,community:600, insurance:500,repairs:2500,cadastral:220000,price:700000,furniture:25000}
 };
 const CH = ["airbnb","booking","direct","vrbo"];
 const BASE = {preset:"bed2",profile:"eu",model:"A",vat:"10",waste:193,land:30,otherIncome:30000,otherCad:0,interest:0,gestor:0,ibiSur:"0",
@@ -557,8 +556,8 @@ en:{loc:"en-GB",
  chanSum:"Blended fee: {p}.", chanWarn:" Shares add up to {s}%; they are scaled to 100%.",
  chanH:"2026 fees: Airbnb 15.5% host-only fee for PMS-connected hosts; Booking.com about 15% plus payments; Vrbo 12% from 29 Oct 2026; direct about 3% for cards and Lodgify.",
  costS:"Running costs", costH:"Enter amounts as you pay them, VAT included. A VAT-registered owner deducts that VAT.",
- costF:{cleanCost:["Cleaning per stay","€"],cleanFee:["Cleaning fee guests pay","€"],supplies:["Linen and supplies per stay","€"],utilities:["Utilities per month","€"],community:["Community fees per year","€"],insurance:["Insurance per year","€"],repairs:["Repairs per year","€"],gestor:["Gestor fees per year","€"]},
- cleanChL:"Guests pay a cleaning fee (no Domia commission on it)",
+ costF:{cleanFee:["Cleaning fee guests pay, per stay (goes to Domia)","€"],supplies:["Linen and supplies per stay","€"],utilities:["Utilities per month","€"],community:["Community fees per year","€"],insurance:["Insurance per year","€"],repairs:["Repairs per year","€"],gestor:["Gestor fees per year","€"]},
+ cleanH:"Domia collects the cleaning fee and pays the cleaners from it, so it is not part of your income or your costs. Usually €90 to €150 a stay, more for villas and penthouses.",
  propS:"Property and tax details",
  propF:{cadastral:["Cadastral value","€"],otherCad:["Cadastral value of your other second homes","€"],price:["Purchase price","€"],land:["Land share of price","%"],furniture:["Furniture value","€"],interest:["Mortgage interest per year","€"],waste:["Waste fee per year","€"],otherIncome:["Your other taxable income in Spain","€"]},
  propFH:"IBI at Benidorm's 0.82% of cadastral value: {ibi} a year. Cadastral value is on your IBI bill. Other second homes change the imputed-income rate from 2027.",
@@ -571,11 +570,11 @@ en:{loc:"en-GB",
  copy:"Copy summary", copied:"Copied", reset:"Reset",
  keepK:"You keep each year", keepSub:"after VAT, booking fees, Domia, running costs, IBI and income tax",
  kpi:["a month","net yield on purchase price","nights booked"],
- splitH:"Where each €100 guests pay goes",
- seg:{owner:"You keep",tax:"Income tax",vat:"VAT",ota:"Booking fees",domia:"Domia (20% of net + annual fee)",costs:"Running costs",local:"IBI and waste fee"},
+ splitH:"Guests pay {g} a year. This is where it goes:",
+ seg:{owner:"You keep",tax:"Income tax",vat:"VAT",ota:"Booking fees",domia:"Domia: 20% commission + yearly fee",costs:"Running costs",local:"IBI and waste fee"},
  stepsH:"Step by step", th:["","Year","Per stay"],
  st:{guests:"Guests pay",vat:"VAT {r} inside the price",ota:"Booking and card fees ({p})",net:"Net revenue",domiaA:"Domia 20% commission, on {b}",domiaB:"Domia's 20% margin, on {b}",netClean:"Of which cleaning fee, no commission",domiaVatA:"+21% VAT on it, which you deduct",payA:"Domia pays you",payB:"Rent Domia pays you",rentVat:"+21% VAT you charge Domia, passed to Hacienda",costs:"Running costs, without VAT",local:"IBI and waste fee",annual:"Domia annual fee",nonrec:"VAT you cannot recover",before:"Profit before income tax",tax:"Income tax",keep:"You keep",withheld:"Of which Domia withholds"},
- stepsNote:"Domia's 20% applies to nightly revenue after VAT and booking fees, never to VAT or the cleaning fee.",
+ stepsNote:"Domia's 20% is taken on what the nights earn after VAT and booking fees. The cleaning fee guests pay goes to Domia to pay the cleaners, so it is not in these figures.",
  cmpH:"Before and after 1 December 2026", cmpP:"Same property, same prices. Because a registered owner deducts the VAT on our fee and on running costs, the new VAT changes your profit less than it seems.",
  cmp:{old:"Before, no VAT",now:"Now, {r} VAT",keep:"you keep a year",row:"",oldC:"Before",nowC:"Now",diff:"Change",k:"You keep",d:"Domia's commission",v:"VAT to Hacienda",a:"Your paperwork",aOld:"None",aNow:"VAT registration, Modelo 303 each quarter"},
  modH:"Model A or Model B", modP:"Same property and prices under both contract models. Cash before tax is the same; what changes is who registers, who charges VAT and how income tax is taken.",
@@ -595,7 +594,7 @@ en:{loc:"en-GB",
  trH:"Audit trail", trP:"Every step with your numbers, in order. Amounts are for one year.",
  tr:{g:"Guests pay, VAT included",vat:"VAT inside the price",b:"Revenue without VAT",fee:"Booking and card fees",n:"Net revenue, Domia's base",dom:"Domia 20%",rent:"Rent to you (Model B)",vatp:"VAT result",cash:"Cash before income tax",inc:"Income for tax",ded:"Deductions",imp:"Imputed income",base:"Amount taxed",tax:"Income tax",keep:"You keep"},
  chH:"One stay, booking site by booking site", chP:"A {n}-night stay at your price. What Domia pays you for it, without VAT, before running costs and income tax.",
- chGuest:"guest pays", chFee:"fee",
+ chGuest:"guest pays for the nights, without the cleaning fee", chFee:"fee",
  allH:"Every tax and fee on a tourist rental", allP:"What applies to you is marked. Rows marked for information are not in the figures above.",
  allTh:["Tax or fee","Rate or amount","Who pays, how and when","For you"],
  tag:{y:"Applies",n:"Not for you",i:"For information"},
@@ -618,7 +617,7 @@ en:{loc:"en-GB",
   newb:["VAT paid on a new-build purchase","Possible partial refund","Bought new in the last 10 years? Part of that VAT may now be recoverable. Ask your gestor."]
  },
  asH:"What the calculator assumes",
- as:["Prices are what guests pay, with VAT inside. By default booking fees are taken on that full price; a scenario switch tests the price without VAT.","Domia's 20% applies to nightly revenue after VAT and booking fees, never to VAT or the cleaning fee. Our €250 annual fee plus VAT is included.","2027 rules: IRPF state + Valencian scale (Ley 5/2026, regional rates 8.7% to 29.25%) with the €5,550 personal allowance. Imputed income uses the owner's total cadastral value (1.1% to €100,000, 1.5% to €500,000, 2% to €1M, 3% above, RDL 29/2026), shared across properties by value.","Fixed costs, interest and depreciation count only for the days rented; empty days create imputed income instead. Interest plus repairs cannot exceed the property's income, and the excess carries forward four years. Depreciation: 3% of the purchase price without land, 10% of furniture.","Costs are entered with VAT. A registered owner deducts it; utilities are treated as 21% although water is 10%. Cleaning, supplies and gestor fees count in full; Domia's annual fee counts as a fixed cost.","Model B: the rent equals what Domia would pay you under Model A, so cash before tax is the same. You invoice it with 21% VAT and Domia withholds 19% (24% outside the EU).","Not included: your own use of the property and the VAT pro-rata it causes, refunds of new-build VAT, wealth tax, transitional bookings paid before 1 December, and the reverse-charge VAT an unregistered owner technically owed on platform commissions."],
+ as:["Prices are what guests pay, with VAT inside. By default booking fees are taken on that full price; a scenario switch tests the price without VAT.","Domia's 20% applies to nightly revenue after VAT and booking fees, never to VAT. Our €250 annual fee plus VAT is included. The cleaning fee guests pay goes to Domia, which pays the cleaners, so it is left out of your figures.","2027 rules: IRPF state + Valencian scale (Ley 5/2026, regional rates 8.7% to 29.25%) with the €5,550 personal allowance. Imputed income uses the owner's total cadastral value (1.1% to €100,000, 1.5% to €500,000, 2% to €1M, 3% above, RDL 29/2026), shared across properties by value.","Fixed costs, interest and depreciation count only for the days rented; empty days create imputed income instead. Interest plus repairs cannot exceed the property's income, and the excess carries forward four years. Depreciation: 3% of the purchase price without land, 10% of furniture.","Costs are entered with VAT. A registered owner deducts it; utilities are treated as 21% although water is 10%. Supplies and gestor fees count in full; Domia's annual fee counts as a fixed cost.","Model B: the rent equals what Domia would pay you under Model A, so cash before tax is the same. You invoice it with 21% VAT and Domia withholds 19% (24% outside the EU).","Not included: your own use of the property and the VAT pro-rata it causes, refunds of new-build VAT, wealth tax, transitional bookings paid before 1 December, and the reverse-charge VAT an unregistered owner technically owed on platform commissions."],
  disc:"This is an estimate to help you plan. It is not tax or legal advice. Confirm your figures with your gestor before you decide. Domia's VAT model is still being finalised.",
  ftrP:"Holiday homes in Benidorm and along the Costa Blanca, managed by a local team.", ftrC:"Contact", ftrT:"Compliance",
  foot:"Calculator updated 2 December 2026",
@@ -646,8 +645,8 @@ es:{loc:"es-ES",
  chanSum:"Comisión media: {p}.", chanWarn:" Las cuotas suman {s}%; se ajustan al 100%.",
  chanH:"Comisiones 2026: Airbnb 15,5% solo al anfitrión si conecta con un PMS; Booking.com en torno al 15% más pagos; Vrbo 12% desde el 29 oct 2026; directo, en torno al 3% de tarjeta y Lodgify.",
  costS:"Gastos de explotación", costH:"Introduce los importes tal como los pagas, IVA incluido. Un propietario dado de alta en el IVA lo deduce.",
- costF:{cleanCost:["Limpieza por estancia","€"],cleanFee:["Tarifa de limpieza al huésped","€"],supplies:["Ropa de cama y suministros por estancia","€"],utilities:["Suministros al mes","€"],community:["Comunidad al año","€"],insurance:["Seguro al año","€"],repairs:["Reparaciones al año","€"],gestor:["Honorarios del gestor al año","€"]},
- cleanChL:"El huésped paga una tarifa de limpieza (sin comisión de Domia)",
+ costF:{cleanFee:["Tarifa de limpieza que paga el huésped, por estancia (para Domia)","€"],supplies:["Ropa de cama y suministros por estancia","€"],utilities:["Suministros al mes","€"],community:["Comunidad al año","€"],insurance:["Seguro al año","€"],repairs:["Reparaciones al año","€"],gestor:["Honorarios del gestor al año","€"]},
+ cleanH:"Domia cobra la tarifa de limpieza y con ella paga a las limpiadoras, así que no forma parte de tus ingresos ni de tus gastos. Suele ser de 90 a 150 € por estancia, más en villas y áticos.",
  propS:"Datos de la vivienda y fiscales",
  propF:{cadastral:["Valor catastral","€"],otherCad:["Valor catastral de tus otras segundas viviendas","€"],price:["Precio de compra","€"],land:["Parte del suelo en el precio","%"],furniture:["Valor del mobiliario","€"],interest:["Intereses de hipoteca al año","€"],waste:["Tasa de basuras al año","€"],otherIncome:["Tu otra base imponible en España","€"]},
  propFH:"IBI al 0,82% del valor catastral en Benidorm: {ibi} al año. El valor catastral figura en tu recibo del IBI. Otras segundas viviendas cambian el tipo de imputación desde 2027.",
@@ -660,11 +659,11 @@ es:{loc:"es-ES",
  copy:"Copiar resumen", copied:"Copiado", reset:"Restablecer",
  keepK:"Te queda cada año", keepSub:"después de IVA, plataformas, Domia, gastos, IBI e impuesto sobre la renta",
  kpi:["al mes","rentabilidad neta sobre el precio de compra","noches reservadas"],
- splitH:"A dónde van cada 100 € que paga el huésped",
- seg:{owner:"Te queda",tax:"Impuesto sobre la renta",vat:"IVA",ota:"Plataformas",domia:"Domia (20% del neto + cuota anual)",costs:"Gastos",local:"IBI y basuras"},
+ splitH:"Los huéspedes pagan {g} al año. Así se reparte:",
+ seg:{owner:"Te queda",tax:"Impuesto sobre la renta",vat:"IVA",ota:"Plataformas",domia:"Domia: comisión 20% + cuota anual",costs:"Gastos",local:"IBI y basuras"},
  stepsH:"Paso a paso", th:["","Año","Por estancia"],
  st:{guests:"Pagan los huéspedes",vat:"IVA del {r} incluido en el precio",ota:"Plataformas y tarjetas ({p})",net:"Ingreso neto",domiaA:"Comisión de Domia 20%, sobre {b}",domiaB:"Margen de Domia 20%, sobre {b}",netClean:"De ello, tarifa de limpieza, sin comisión",domiaVatA:"+21% de IVA sobre ella, que deduces",payA:"Domia te paga",payB:"Renta que te paga Domia",rentVat:"+21% de IVA que repercutes a Domia e ingresas a Hacienda",costs:"Gastos, sin IVA",local:"IBI y tasa de basuras",annual:"Cuota anual de Domia",nonrec:"IVA que no recuperas",before:"Beneficio antes de impuestos",tax:"Impuesto sobre la renta",keep:"Te queda",withheld:"De ello, Domia retiene"},
- stepsNote:"El 20% de Domia se aplica a los ingresos por noche después del IVA y de las plataformas, nunca sobre el IVA ni sobre la tarifa de limpieza.",
+ stepsNote:"El 20% de Domia se calcula sobre lo que generan las noches después del IVA y de las plataformas. La tarifa de limpieza que paga el huésped va a Domia para pagar a las limpiadoras, por eso no aparece en estas cifras.",
  cmpH:"Antes y después del 1 de diciembre de 2026", cmpP:"La misma vivienda y los mismos precios. Como un propietario dado de alta deduce el IVA de nuestra comisión y de sus gastos, el nuevo IVA cambia tu beneficio menos de lo que parece.",
  cmp:{old:"Antes, sin IVA",now:"Ahora, IVA del {r}",keep:"te queda al año",oldC:"Antes",nowC:"Ahora",diff:"Cambio",k:"Te queda",d:"Comisión de Domia",v:"IVA a Hacienda",a:"Tus trámites",aOld:"Ninguno",aNow:"Alta en el IVA y modelo 303 cada trimestre"},
  modH:"Modelo A o modelo B", modP:"La misma vivienda y los mismos precios con los dos modelos de contrato. La caja antes de impuestos es igual; cambia quién se da de alta, quién repercute el IVA y cómo se cobra el impuesto sobre la renta.",
@@ -684,7 +683,7 @@ es:{loc:"es-ES",
  trH:"Cálculo paso a paso", trP:"Cada paso con tus cifras, en orden. Importes de un año.",
  tr:{g:"Pagan los huéspedes, IVA incluido",vat:"IVA incluido en el precio",b:"Ingresos sin IVA",fee:"Plataformas y tarjetas",n:"Ingreso neto, base de Domia",dom:"Domia 20%",rent:"Renta para ti (modelo B)",vatp:"Resultado del IVA",cash:"Caja antes del impuesto sobre la renta",inc:"Ingresos a efectos fiscales",ded:"Deducciones",imp:"Imputación de rentas",base:"Base gravada",tax:"Impuesto sobre la renta",keep:"Te queda"},
  chH:"Una estancia, plataforma por plataforma", chP:"Una estancia de {n} noches a tu precio. Lo que Domia te paga por ella, sin IVA, antes de gastos e impuesto sobre la renta.",
- chGuest:"paga el huésped", chFee:"comisión",
+ chGuest:"paga el huésped por las noches, sin la tarifa de limpieza", chFee:"comisión",
  allH:"Todos los impuestos y tasas de una vivienda turística", allP:"Se marca lo que te aplica. Las filas informativas no están en las cifras de arriba.",
  allTh:["Impuesto o tasa","Tipo o importe","Quién paga, cómo y cuándo","Para ti"],
  tag:{y:"Te aplica",n:"No te aplica",i:"Informativo"},
@@ -707,7 +706,7 @@ es:{loc:"es-ES",
   newb:["IVA pagado al comprar obra nueva","Posible devolución parcial","¿Compraste obra nueva en los últimos 10 años? Parte de ese IVA podría recuperarse. Consulta a tu gestor."]
  },
  asH:"Lo que supone la calculadora",
- as:["Los precios son lo que paga el huésped, con el IVA incluido. Por defecto las comisiones de plataforma se aplican sobre ese precio total; un escenario prueba el precio sin IVA.","El 20% de Domia se aplica a los ingresos por noche después del IVA y de las plataformas, nunca sobre el IVA ni la tarifa de limpieza. Se incluye nuestra cuota anual de 250 € más IVA.","Reglas de 2027: escala de IRPF estatal + valenciana (Ley 5/2026, tipos autonómicos del 8,7% al 29,25%) con el mínimo personal de 5.550 €. La imputación usa el valor catastral total del propietario (1,1% hasta 100.000 €, 1,5% hasta 500.000 €, 2% hasta 1 M€, 3% por encima, RDL 29/2026), repartida entre viviendas según su valor.","Los gastos fijos, los intereses y la amortización cuentan solo por los días alquilados; los días vacíos generan imputación de rentas. Intereses más reparaciones no pueden superar los ingresos de la vivienda; el exceso se compensa en cuatro años. Amortización: 3% del precio de compra sin suelo, 10% del mobiliario.","Los gastos se introducen con IVA. Un propietario dado de alta lo deduce; los suministros se tratan al 21% aunque el agua va al 10%. Limpieza, suministros por estancia y gestor cuentan enteros; la cuota anual de Domia cuenta como gasto fijo.","Modelo B: la renta es igual a lo que Domia te pagaría en el modelo A, así que la caja antes de impuestos es la misma. La facturas con un 21% de IVA y Domia retiene un 19% (24% fuera de la UE).","No incluye: tu propio uso de la vivienda y la prorrata de IVA que provoca, la devolución del IVA de obra nueva, Patrimonio, las reservas cobradas antes del 1 de diciembre, ni el IVA por inversión del sujeto pasivo que técnicamente debía un propietario no dado de alta sobre las comisiones de plataforma."],
+ as:["Los precios son lo que paga el huésped, con el IVA incluido. Por defecto las comisiones de plataforma se aplican sobre ese precio total; un escenario prueba el precio sin IVA.","El 20% de Domia se aplica a los ingresos por noche después del IVA y de las plataformas, nunca sobre el IVA. Se incluye nuestra cuota anual de 250 € más IVA. La tarifa de limpieza que paga el huésped va a Domia, que paga a las limpiadoras, así que queda fuera de tus cifras.","Reglas de 2027: escala de IRPF estatal + valenciana (Ley 5/2026, tipos autonómicos del 8,7% al 29,25%) con el mínimo personal de 5.550 €. La imputación usa el valor catastral total del propietario (1,1% hasta 100.000 €, 1,5% hasta 500.000 €, 2% hasta 1 M€, 3% por encima, RDL 29/2026), repartida entre viviendas según su valor.","Los gastos fijos, los intereses y la amortización cuentan solo por los días alquilados; los días vacíos generan imputación de rentas. Intereses más reparaciones no pueden superar los ingresos de la vivienda; el exceso se compensa en cuatro años. Amortización: 3% del precio de compra sin suelo, 10% del mobiliario.","Los gastos se introducen con IVA. Un propietario dado de alta lo deduce; los suministros se tratan al 21% aunque el agua va al 10%. Los suministros por estancia y el gestor cuentan enteros; la cuota anual de Domia cuenta como gasto fijo.","Modelo B: la renta es igual a lo que Domia te pagaría en el modelo A, así que la caja antes de impuestos es la misma. La facturas con un 21% de IVA y Domia retiene un 19% (24% fuera de la UE).","No incluye: tu propio uso de la vivienda y la prorrata de IVA que provoca, la devolución del IVA de obra nueva, Patrimonio, las reservas cobradas antes del 1 de diciembre, ni el IVA por inversión del sujeto pasivo que técnicamente debía un propietario no dado de alta sobre las comisiones de plataforma."],
  disc:"Es una estimación para ayudarte a planificar. No es asesoramiento fiscal ni jurídico. Confirma tus cifras con tu gestor antes de decidir. El modelo de IVA de Domia aún se está cerrando.",
  ftrP:"Viviendas vacacionales en Benidorm y la Costa Blanca, gestionadas por un equipo local.", ftrC:"Contacto", ftrT:"Cumplimiento",
  foot:"Calculadora actualizada el 2 de diciembre de 2026",
@@ -735,8 +734,8 @@ ro:{loc:"ro-RO",
  chanSum:"Comision mediu: {p}.", chanWarn:" Ponderile însumează {s}%; sunt ajustate la 100%.",
  chanH:"Comisioane 2026: Airbnb 15,5% doar pentru gazdă, la conectarea prin PMS; Booking.com circa 15% plus plăți; Vrbo 12% din 29 oct. 2026; direct circa 3% card și Lodgify.",
  costS:"Costuri de funcționare", costH:"Introdu sumele așa cum le plătești, cu TVA. Un proprietar înregistrat în TVA deduce acel TVA.",
- costF:{cleanCost:["Curățenie per sejur","€"],cleanFee:["Taxa de curățenie plătită de oaspete","€"],supplies:["Lenjerie și consumabile per sejur","€"],utilities:["Utilități pe lună","€"],community:["Întreținere bloc pe an","€"],insurance:["Asigurare pe an","€"],repairs:["Reparații pe an","€"],gestor:["Onorariu gestor pe an","€"]},
- cleanChL:"Oaspeții plătesc o taxă de curățenie (fără comision Domia)",
+ costF:{cleanFee:["Taxa de curățenie plătită de oaspete, per sejur (merge la Domia)","€"],supplies:["Lenjerie și consumabile per sejur","€"],utilities:["Utilități pe lună","€"],community:["Întreținere bloc pe an","€"],insurance:["Asigurare pe an","€"],repairs:["Reparații pe an","€"],gestor:["Onorariu gestor pe an","€"]},
+ cleanH:"Domia încasează taxa de curățenie și plătește din ea echipa de curățenie, deci nu intră în veniturile și nici în costurile tale. De obicei 90–150 € pe sejur, mai mult la vile și penthouse-uri.",
  propS:"Date despre proprietate și fiscale",
  propF:{cadastral:["Valoare cadastrală","€"],otherCad:["Valoarea cadastrală a celorlalte locuințe secundare","€"],price:["Preț de cumpărare","€"],land:["Partea terenului din preț","%"],furniture:["Valoarea mobilierului","€"],interest:["Dobânda la credit pe an","€"],waste:["Taxa de gunoi pe an","€"],otherIncome:["Alte venituri impozabile în Spania","€"]},
  propFH:"IBI la 0,82% din valoarea cadastrală în Benidorm: {ibi} pe an. Valoarea cadastrală apare pe chitanța IBI. Alte locuințe secundare schimbă cota venitului imputat din 2027.",
@@ -749,11 +748,11 @@ ro:{loc:"ro-RO",
  copy:"Copiază rezumatul", copied:"Copiat", reset:"Resetează",
  keepK:"Îți rămân în fiecare an", keepSub:"după TVA, platforme, Domia, costuri, IBI și impozitul pe venit",
  kpi:["pe lună","randament net la prețul de cumpărare","nopți rezervate"],
- splitH:"Unde merg fiecare 100 € plătiți de oaspeți",
- seg:{owner:"Îți rămân",tax:"Impozit pe venit",vat:"TVA",ota:"Platforme",domia:"Domia (20% din net + taxa anuală)",costs:"Costuri",local:"IBI și gunoi"},
+ splitH:"Oaspeții plătesc {g} pe an. Uite unde merg banii:",
+ seg:{owner:"Îți rămân",tax:"Impozit pe venit",vat:"TVA",ota:"Platforme",domia:"Domia: comision 20% + taxa anuală",costs:"Costuri",local:"IBI și gunoi"},
  stepsH:"Pas cu pas", th:["","An","Per sejur"],
  st:{guests:"Plătesc oaspeții",vat:"TVA {r} inclus în preț",ota:"Platforme și card ({p})",net:"Venit net",domiaA:"Comisionul Domia 20%, din {b}",domiaB:"Marja Domia 20%, din {b}",netClean:"Din care taxa de curățenie, fără comision",domiaVatA:"+21% TVA pe el, pe care îl deduci",payA:"Domia îți plătește",payB:"Chiria pe care ți-o plătește Domia",rentVat:"+21% TVA facturat către Domia, virat la Hacienda",costs:"Costuri, fără TVA",local:"IBI și taxa de gunoi",annual:"Taxa anuală Domia",nonrec:"TVA pe care nu îl recuperezi",before:"Profit înainte de impozit",tax:"Impozit pe venit",keep:"Îți rămân",withheld:"Din care Domia reține"},
- stepsNote:"Comisionul Domia de 20% se aplică pe venitul din nopți după TVA și platforme, niciodată pe TVA sau pe taxa de curățenie.",
+ stepsNote:"Comisionul Domia de 20% se calculează pe ce aduc nopțile după TVA și platforme. Taxa de curățenie plătită de oaspeți merge la Domia pentru plata curățeniei, deci nu apare în aceste cifre.",
  cmpH:"Înainte și după 1 decembrie 2026", cmpP:"Aceeași proprietate, aceleași prețuri. Pentru că un proprietar înregistrat deduce TVA-ul de pe comisionul nostru și de pe costuri, noul TVA îți schimbă profitul mai puțin decât pare.",
  cmp:{old:"Înainte, fără TVA",now:"Acum, TVA {r}",keep:"îți rămân pe an",oldC:"Înainte",nowC:"Acum",diff:"Diferență",k:"Îți rămân",d:"Comisionul Domia",v:"TVA către Hacienda",a:"Formalitățile tale",aOld:"Niciuna",aNow:"Înregistrare în TVA și Modelo 303 trimestrial"},
  modH:"Modelul A sau modelul B", modP:"Aceeași proprietate și aceleași prețuri, în ambele modele de contract. Banii înainte de impozit sunt aceiași; diferă cine se înregistrează, cine facturează TVA și cum se ia impozitul pe venit.",
@@ -773,7 +772,7 @@ ro:{loc:"ro-RO",
  trH:"Calculul pas cu pas", trP:"Fiecare pas cu cifrele tale, în ordine. Sume pe un an.",
  tr:{g:"Plătesc oaspeții, cu TVA",vat:"TVA inclus în preț",b:"Venit fără TVA",fee:"Platforme și card",n:"Venit net, baza Domia",dom:"Domia 20%",rent:"Chiria pentru tine (modelul B)",vatp:"Rezultatul TVA",cash:"Bani înainte de impozitul pe venit",inc:"Venit impozabil",ded:"Deduceri",imp:"Venit imputat",base:"Suma impozitată",tax:"Impozit pe venit",keep:"Îți rămân"},
  chH:"Un sejur, platformă cu platformă", chP:"Un sejur de {n} nopți la prețul tău. Cât îți plătește Domia pentru el, fără TVA, înainte de costuri și impozitul pe venit.",
- chGuest:"plătește oaspetele", chFee:"comision",
+ chGuest:"plătește oaspetele pentru nopți, fără taxa de curățenie", chFee:"comision",
  allH:"Toate taxele și impozitele unei locuințe turistice", allP:"Ce ți se aplică e marcat. Rândurile informative nu sunt incluse în cifrele de mai sus.",
  allTh:["Taxă sau impozit","Cotă sau sumă","Cine plătește, cum și când","Pentru tine"],
  tag:{y:"Se aplică",n:"Nu se aplică",i:"Informativ"},
@@ -796,7 +795,7 @@ ro:{loc:"ro-RO",
   newb:["TVA plătit la cumpărarea unei locuințe noi","Posibilă rambursare parțială","Ai cumpărat nou în ultimii 10 ani? O parte din acel TVA s-ar putea recupera. Întreabă gestorul."]
  },
  asH:"Ce presupune calculatorul",
- as:["Prețurile sunt cele plătite de oaspeți, cu TVA inclus. Implicit, comisioanele platformelor se iau pe acest preț total; un scenariu testează prețul fără TVA.","Comisionul Domia de 20% se aplică pe venitul din nopți după TVA și platforme, niciodată pe TVA sau pe taxa de curățenie. Taxa noastră anuală de 250 € plus TVA e inclusă.","Regulile din 2027: grila IRPF națională + valenciană (Ley 5/2026, cote regionale între 8,7% și 29,25%) cu minimul personal de 5.550 €. Venitul imputat folosește valoarea cadastrală totală a proprietarului (1,1% până la 100.000 €, 1,5% până la 500.000 €, 2% până la 1 mil. €, 3% peste, RDL 29/2026), împărțită între locuințe după valoare.","Costurile fixe, dobânzile și amortizarea contează doar pentru zilele închiriate; zilele goale generează venit imputat. Dobânzile plus reparațiile nu pot depăși venitul locuinței; surplusul se reportează patru ani. Amortizare: 3% din prețul de cumpărare fără teren, 10% din mobilier.","Costurile se introduc cu TVA. Un proprietar înregistrat îl deduce; utilitățile sunt tratate la 21%, deși apa are 10%. Curățenia, consumabilele și gestorul contează integral; taxa anuală Domia contează ca cost fix.","Modelul B: chiria e egală cu ce ți-ar plăti Domia în modelul A, deci banii înainte de impozit sunt aceiași. O facturezi cu 21% TVA, iar Domia reține 19% (24% în afara UE).","Nu sunt incluse: folosirea locuinței de către tine și pro-rata de TVA pe care o cauzează, rambursarea TVA la locuințe noi, impozitul pe avere, rezervările plătite înainte de 1 decembrie și TVA-ul prin taxare inversă datorat tehnic de un proprietar neînregistrat pe comisioanele platformelor."],
+ as:["Prețurile sunt cele plătite de oaspeți, cu TVA inclus. Implicit, comisioanele platformelor se iau pe acest preț total; un scenariu testează prețul fără TVA.","Comisionul Domia de 20% se aplică pe venitul din nopți după TVA și platforme, niciodată pe TVA. Taxa noastră anuală de 250 € plus TVA e inclusă. Taxa de curățenie plătită de oaspeți merge la Domia, care plătește curățenia, deci nu intră în cifrele tale.","Regulile din 2027: grila IRPF națională + valenciană (Ley 5/2026, cote regionale între 8,7% și 29,25%) cu minimul personal de 5.550 €. Venitul imputat folosește valoarea cadastrală totală a proprietarului (1,1% până la 100.000 €, 1,5% până la 500.000 €, 2% până la 1 mil. €, 3% peste, RDL 29/2026), împărțită între locuințe după valoare.","Costurile fixe, dobânzile și amortizarea contează doar pentru zilele închiriate; zilele goale generează venit imputat. Dobânzile plus reparațiile nu pot depăși venitul locuinței; surplusul se reportează patru ani. Amortizare: 3% din prețul de cumpărare fără teren, 10% din mobilier.","Costurile se introduc cu TVA. Un proprietar înregistrat îl deduce; utilitățile sunt tratate la 21%, deși apa are 10%. Consumabilele și gestorul contează integral; taxa anuală Domia contează ca cost fix.","Modelul B: chiria e egală cu ce ți-ar plăti Domia în modelul A, deci banii înainte de impozit sunt aceiași. O facturezi cu 21% TVA, iar Domia reține 19% (24% în afara UE).","Nu sunt incluse: folosirea locuinței de către tine și pro-rata de TVA pe care o cauzează, rambursarea TVA la locuințe noi, impozitul pe avere, rezervările plătite înainte de 1 decembrie și TVA-ul prin taxare inversă datorat tehnic de un proprietar neînregistrat pe comisioanele platformelor."],
  disc:"Este o estimare care te ajută să planifici. Nu este consultanță fiscală sau juridică. Confirmă cifrele cu gestorul înainte de a decide. Modelul de TVA al Domia este încă în curs de finalizare.",
  ftrP:"Locuințe de vacanță în Benidorm și pe Costa Blanca, administrate de o echipă locală.", ftrC:"Contact", ftrT:"Conformitate",
  foot:"Calculator actualizat pe 2 decembrie 2026",
@@ -806,7 +805,7 @@ ro:{loc:"ro-RO",
 }};
 
 /* ---------- State ---------- */
-const KEY = "domia-owner-calc-v4";
+const KEY = "domia-owner-calc-v5";
 let S = fresh("bed2"), lang = "en";
 try { const s = JSON.parse(localStorage.getItem(KEY) || "null"); if (s && s.preset) S = Object.assign(fresh(s.preset), s); } catch (e) {}
 const $ = id => document.getElementById(id);
@@ -823,8 +822,8 @@ function setFmt(loc) {
 function params(st) {
   const fees = {}; CH.forEach(c => fees[c] = (+st.fees[c] || 0) / 100);
   const n = k => +st[k] || 0;
-  return {adr:n("adr"), occ:n("occ")/100, avgStay:n("stay"), mix:st.mix, fees:fees, cleanCharged:!!st.cleanCharged, cleanFee:n("cleanFee"),
-    cleanCost:n("cleanCost"), supplies:n("supplies"), utilities:n("utilities"), repairs:n("repairs"), community:n("community"),
+  return {adr:n("adr"), occ:n("occ")/100, avgStay:n("stay"), mix:st.mix, fees:fees, cleanCharged:false, cleanFee:n("cleanFee"),
+    cleanCost:0, supplies:n("supplies"), utilities:n("utilities"), repairs:n("repairs"), community:n("community"),
     insurance:n("insurance"), gestor:n("gestor"), cadastral:n("cadastral"), otherCad:n("otherCad"), waste:n("waste"), price:n("price"),
     land:n("land")/100, furniture:n("furniture"), interest:n("interest"), profile:st.profile, otherIncome:n("otherIncome"),
     model:st.model, vatRate:n("vat")/100, ibiSur:n("ibiSur"), otaOnGross:!!st.otaOnGross, nonEuNet:!!st.nonEuNet};
@@ -841,7 +840,7 @@ function selField(k, def, opts) {
 function renderStatic() {
   const t = L[lang]; setFmt(t.loc);
   document.documentElement.lang = lang;
-  ["crumb1","crumb2","eyebrow","h1","lede","ctaAlt","propL","propHint","profL","modelL","adrL","occL","stayL","chanS","chanH","costS","costH","cleanChL",
+  ["crumb1","crumb2","eyebrow","h1","lede","ctaAlt","propL","propHint","profL","modelL","adrL","occL","stayL","chanS","chanH","costS","costH","cleanH",
    "propS","scenS","scenH","otaL","otaH","tsL","tsH","copy","reset","keepK","keepSub","splitH","stepsH","stepsNote","cmpH","cmpP","modH","modP",
    "accE","accH","accP","copyAcc","taxH","taxP","vatH","vatP","vatNote","whH","whNote","agS","trH","trP","chH","allH","allP","asH","disc","ftrP","ftrC","ftrT","foot"]
     .forEach(id => { if ($(id) && t[id] != null) $(id).textContent = t[id]; });
@@ -865,13 +864,12 @@ function renderStatic() {
 }
 function syncInputs() {
   $("adr").value = S.adr; $("occ").value = S.occ; $("stay").value = S.stay;
-  ["cleanCharged","otaOnGross","nonEuNet"].forEach(k => $(k).checked = !!S[k]);
+  ["otaOnGross","nonEuNet"].forEach(k => $(k).checked = !!S[k]);
   document.querySelectorAll("[data-k]").forEach(el => { el.value = S[el.dataset.k]; });
   CH.forEach(c => { $("m-" + c).value = S.mix[c]; $("fee-" + c).value = S.fees[c]; });
   document.querySelectorAll("input[name=profile]").forEach(r => r.checked = r.value === S.profile);
   document.querySelectorAll("input[name=model]").forEach(r => r.checked = r.value === S.model);
   document.querySelectorAll("#props button").forEach(b => b.setAttribute("aria-pressed", b.dataset.p === S.preset ? "true" : "false"));
-  $("w-cleanFee").hidden = !S.cleanCharged;
   $("w-otherIncome").hidden = S.profile !== "res";
 }
 
@@ -901,8 +899,9 @@ function update() {
     ["domia",r.domiaFee + r.annualFee,"var(--s-domia)"],["costs",r.costsDisp,"var(--s-costs)"],["local",r.local,"var(--s-local)"]];
   const G = r.guestTotal || 1;
   $("split").innerHTML = segs.map(s => '<i style="flex:' + Math.max(0, s[1]).toFixed(2) + ' 1 0;background:' + (s[0] === "owner" ? "var(--gold-grad)" : s[2]) + '"></i>').join("");
-  $("split").setAttribute("aria-label", segs.map(s => t.seg[s[0]] + " " + money(Math.max(0,s[1])/G*100)).join(", "));
-  $("legend").innerHTML = segs.map(s => '<li><s style="background:' + s[2] + '"></s><span>' + esc(t.seg[s[0]]) + '</span><em>' + money(Math.max(0,s[1])/G*100) + ' <small>· ' + money(s[1]) + '</small></em></li>').join("");
+  $("split").setAttribute("aria-label", segs.map(s => t.seg[s[0]] + " " + money(Math.max(0,s[1]))).join(", "));
+  $("splitH").textContent = fill(t.splitH, {g:money(r.guestTotal)});
+  $("legend").innerHTML = segs.map(s => '<li><s style="background:' + s[2] + '"></s><span>' + esc(t.seg[s[0]]) + '</span><em>' + money(Math.max(0,s[1])) + '</em></li>').join("");
 
   // step by step
   const st = t.st, netRev = r.guestTotal - r.vatOut - r.ota, pay = netRev - r.domiaFee;
@@ -1015,7 +1014,7 @@ function update() {
   $("trT").innerHTML = '<tbody>' + trail.map(x => '<tr><td>' + esc(x[0]) + '</td><td class="fx">' + esc(x[1]) + '</td><td class="n">' + money(x[2]) + '</td></tr>').join("") + '</tbody>';
 
   // one stay per channel
-  const n = +S.stay, accomG = p.adr * n, grossStay = accomG + (p.cleanCharged ? p.cleanFee : 0), vr0 = p.vatRate, base0 = p.otaOnGross ? 1 : 1 / (1 + vr0);
+  const n = +S.stay, accomG = p.adr * n, grossStay = accomG, vr0 = p.vatRate, base0 = p.otaOnGross ? 1 : 1 / (1 + vr0);
   const crow = CH.map(ch => { const f = p.fees[ch]; const exv = grossStay / (1 + vr0), feeT = grossStay * base0 * f; const nr = accomG / (1 + vr0) - accomG * base0 * f; return [ch, f, exv - feeT - 0.2 * nr]; });
   const mx = Math.max.apply(null, crow.map(x => x[2]).concat([1]));
   $("chP").textContent = fill(t.chP, {n:n});
