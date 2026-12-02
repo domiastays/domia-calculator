@@ -249,6 +249,19 @@ details.ag .t{margin-bottom:12px}
 .bar__k b{display:block;font-family:var(--serif);font-size:1.6rem;font-weight:500;color:var(--cream);font-variant-numeric:lining-nums tabular-nums}
 body{padding-bottom:76px}
 @media (min-width:1040px){.bar{display:none}body{padding-bottom:0}}
+/* contact panel: works even where WhatsApp links are blocked (in-app browsers) */
+.contact{width:min(440px,calc(100% - 32px));max-height:calc(100% - 32px);padding:0;border:1px solid var(--rule-navy);border-radius:20px;background:var(--navy);color:var(--on-navy);box-shadow:0 24px 60px -20px rgba(8,20,34,.8)}
+.contact::backdrop{background:rgba(10,28,47,.62)}
+.contact__in{display:grid;gap:14px;padding:22px}
+.contact__top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.contact h2{font-family:var(--serif);font-weight:500;font-size:1.8rem;line-height:1.1;color:var(--cream)}
+.contact p{font-size:.92rem;color:var(--on-navy-soft)}
+.contact__x{display:grid;place-items:center;width:44px;height:44px;margin:-8px -10px 0 0;border:0;border-radius:50%;background:transparent;color:var(--gold-light)}
+.contact__x .ic{width:24px;height:24px}
+.contact__row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 12px;padding:12px 14px;border:1px solid var(--rule-navy);border-radius:12px}
+.contact__row > span{display:grid;font-size:.8rem;color:var(--on-navy-soft)}
+.contact__row b{font-size:1.05rem;font-weight:500;color:var(--cream);user-select:all;overflow-wrap:anywhere}
+.btn--block{width:100%}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 
@@ -261,7 +274,7 @@ body{padding-bottom:76px}
       <div class="lang" role="group" id="langs" aria-label="Language">
         <button type="button" data-l="en" aria-pressed="true">EN</button><button type="button" data-l="es" aria-pressed="false">ES</button><button type="button" data-l="ro" aria-pressed="false">RO</button>
       </div>
-      <a class="btn btn--ghost btn--sm hdr__wa" id="waTop" href="https://wa.me/34666647245" target="_blank" rel="noopener"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.7 4.8-1.26A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 5.72 13.83 8.1 8.1 0 0 1-9.9 1.23l-.34-.2-2.85.75.76-2.78-.22-.36A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 3.63c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.2.87 2.35.99 2.51.12.16 1.7 2.6 4.16 3.64 2.05.86 2.47.69 2.92.65.45-.04 1.45-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.45-.72-1.67-.8-.22-.08-.38-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.64-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47Z"/></svg>WhatsApp</a>
+      <a class="btn btn--ghost btn--sm hdr__wa" id="waTop" href="https://wa.me/34666647245" data-contact><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.7 4.8-1.26A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 5.72 13.83 8.1 8.1 0 0 1-9.9 1.23l-.34-.2-2.85.75.76-2.78-.22-.36A8.1 8.1 0 0 1 12.04 3.8Zm-3.2 3.63c-.16 0-.42.06-.64.3-.22.24-.85.83-.85 2.02 0 1.2.87 2.35.99 2.51.12.16 1.7 2.6 4.16 3.64 2.05.86 2.47.69 2.92.65.45-.04 1.45-.59 1.65-1.16.2-.57.2-1.06.14-1.16-.06-.1-.22-.16-.46-.28-.24-.12-1.45-.72-1.67-.8-.22-.08-.38-.12-.55.12-.16.24-.63.8-.77.96-.14.16-.28.18-.52.06-.24-.12-1.03-.38-1.96-1.21-.72-.64-1.21-1.44-1.35-1.68-.14-.24-.02-.37.1-.49.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.54-1.34-.76-1.83-.2-.48-.4-.42-.55-.42h-.47Z"/></svg>WhatsApp</a>
     </div>
   </div>
 </header>
@@ -328,7 +341,7 @@ body{padding-bottom:76px}
       </form>
     </div>
 
-    <p class="calc__btns"><a class="btn btn--gold" id="cta" href="https://wa.me/34666647245" target="_blank" rel="noopener"></a><span class="small" style="align-self:center;color:var(--on-navy-soft)" id="ctaAlt"></span></p>
+    <p class="calc__btns"><a class="btn btn--gold" id="cta" href="https://wa.me/34666647245" data-contact></a><span class="small" style="align-self:center;color:var(--on-navy-soft)" id="ctaAlt"></span></p>
   </div>
 </section>
 
@@ -395,7 +408,18 @@ body{padding-bottom:76px}
     <div class="ftr__bar"><span>© 2026 Domia Stays Group S.L.</span><span id="foot"></span><span class="ftr__tag">Feel at home, anywhere</span></div>
   </div>
 </footer>
-<div class="bar off" id="bar"><span class="bar__k"><span id="barK"></span><b id="barV" class="num"></b></span><a class="btn btn--gold btn--sm" id="barCta" href="https://wa.me/34666647245" target="_blank" rel="noopener"></a></div>
+<div class="bar off" id="bar"><span class="bar__k"><span id="barK"></span><b id="barV" class="num"></b></span><a class="btn btn--gold btn--sm" id="barCta" href="https://wa.me/34666647245" data-contact></a></div>
+
+<dialog class="contact" id="contact" aria-labelledby="contactH">
+  <div class="contact__in">
+    <div class="contact__top"><h2 id="contactH"></h2><button type="button" class="contact__x" id="contactX"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+    <p id="contactP"></p>
+    <a class="btn btn--gold btn--block" id="contactWa" href="https://wa.me/34666647245"><svg class="ic" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2a9.9 9.9 0 0 0-8.5 15l-1.3 4.7 4.8-1.26A9.9 9.9 0 1 0 12.04 2Zm0 1.8a8.1 8.1 0 0 1 5.72 13.83 8.1 8.1 0 0 1-9.9 1.23l-.34-.2-2.85.75.76-2.78-.22-.36A8.1 8.1 0 0 1 12.04 3.8Z"/></svg><span id="openWa"></span></a>
+    <div class="contact__row"><span><span id="numL"></span><b>+34 666 64 72 45</b></span><button type="button" class="btn btn--ghost btn--sm" id="copyNum"></button></div>
+    <div class="contact__row"><span><span id="mailL"></span><b>info@domiastays.com</b></span><a class="btn btn--ghost btn--sm" id="contactMail" href="mailto:info@domiastays.com"></a></div>
+    <p class="small" id="contactNote"></p>
+  </div>
+</dialog>
 
 <script>
 /* ===== ENGINE (pure; no DOM) ===== */
@@ -632,6 +656,7 @@ en:{loc:"en-GB",
  ftrP:"Holiday homes in Benidorm and along the Costa Blanca, managed by a local team.", ftrC:"Contact", ftrT:"Compliance",
  foot:"Calculator updated 2 December 2026",
  bar:"You keep a year", barCta:"Free evaluation",
+ contactH:"Get a free evaluation", contactP:"Message us on WhatsApp or by email and we will prepare an evaluation of your property.", openWa:"Open WhatsApp chat", numL:"WhatsApp and phone", mailL:"Email", copyNum:"Copy number", mailBtn:"Email us", mailSubj:"Free evaluation of my property", contactNote:"If WhatsApp does not open, copy the number and message us from the WhatsApp app.", close:"Close",
  sum:"Domia Stays owner estimate"
 },
 es:{loc:"es-ES",
@@ -721,6 +746,7 @@ es:{loc:"es-ES",
  ftrP:"Viviendas vacacionales en Benidorm y la Costa Blanca, gestionadas por un equipo local.", ftrC:"Contacto", ftrT:"Cumplimiento",
  foot:"Calculadora actualizada el 2 de diciembre de 2026",
  bar:"Te queda al año", barCta:"Valoración gratis",
+ contactH:"Pide una valoración gratuita", contactP:"Escríbenos por WhatsApp o por correo y prepararemos una valoración de tu vivienda.", openWa:"Abrir chat de WhatsApp", numL:"WhatsApp y teléfono", mailL:"Correo", copyNum:"Copiar número", mailBtn:"Escribir correo", mailSubj:"Valoración gratuita de mi vivienda", contactNote:"Si WhatsApp no se abre, copia el número y escríbenos desde la aplicación de WhatsApp.", close:"Cerrar",
  sum:"Estimación para propietarios de Domia Stays"
 },
 ro:{loc:"ro-RO",
@@ -810,6 +836,7 @@ ro:{loc:"ro-RO",
  ftrP:"Locuințe de vacanță în Benidorm și pe Costa Blanca, administrate de o echipă locală.", ftrC:"Contact", ftrT:"Conformitate",
  foot:"Calculator actualizat pe 2 decembrie 2026",
  bar:"Îți rămân pe an", barCta:"Evaluare gratuită",
+ contactH:"Cere o evaluare gratuită", contactP:"Scrie-ne pe WhatsApp sau pe e-mail și pregătim o evaluare a proprietății tale.", openWa:"Deschide chatul WhatsApp", numL:"WhatsApp și telefon", mailL:"E-mail", copyNum:"Copiază numărul", mailBtn:"Trimite e-mail", mailSubj:"Evaluare gratuită a proprietății mele", contactNote:"Dacă WhatsApp nu se deschide, copiază numărul și scrie-ne din aplicația WhatsApp.", close:"Închide",
  sum:"Estimare Domia Stays pentru proprietari"
 }};
 
@@ -855,7 +882,10 @@ function renderStatic() {
     .forEach(id => { if ($(id) && t[id] != null) $(id).textContent = t[id]; });
   $("cta").textContent = t.cta; $("barCta").textContent = t.barCta; $("barK").textContent = t.bar;
   const wa = "https://wa.me/34666647245?text=" + encodeURIComponent(t.waMsg);
-  ["cta","barCta","waTop"].forEach(id => $(id).href = wa);
+  ["cta","barCta","waTop","contactWa"].forEach(id => $(id).href = wa);
+  ["contactH","contactP","openWa","numL","mailL","copyNum","contactNote"].forEach(id => $(id).textContent = t[id]);
+  $("contactMail").textContent = t.mailBtn; $("contactMail").href = "mailto:info@domiastays.com?subject=" + encodeURIComponent(t.mailSubj);
+  $("contactX").setAttribute("aria-label", t.close);
   $("props").innerHTML = Object.keys(PRESETS).map(k => '<button type="button" data-p="' + k + '" aria-pressed="false">' + esc(t.props[k]) + '</button>').join("");
   $("profiles").innerHTML = ["res","eu","nonEu"].map(k => '<label><input type="radio" name="profile" value="' + k + '"><span><b>' + esc(t.profiles[k][0]) + '</b><small>' + esc(t.profiles[k][1]) + '</small></span></label>').join("");
   $("models").innerHTML = ["A","B"].map(k => '<label><input type="radio" name="model" value="' + k + '"><span><b>' + esc(t.models[k][0]) + '</b><small>' + esc(t.models[k][1]) + '</small></span></label>').join("");
@@ -1041,7 +1071,7 @@ function update() {
 function copyText(text, btn, label) {
   const t = L[lang];
   const done = () => { btn.textContent = t.copied; setTimeout(() => { btn.textContent = label; }, 1600); };
-  const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} ta.remove(); };
+  const fallback = () => { const ta = document.createElement("textarea"); ta.value = text; (document.querySelector("dialog[open]") || document.body).appendChild(ta); ta.select(); try { document.execCommand("copy"); done(); } catch (e) {} ta.remove(); };
   try { navigator.clipboard.writeText(text).then(done, fallback); } catch (e) { fallback(); }
 }
 function strip(html) { const d = document.createElement("div"); d.innerHTML = html; return d.textContent; }
@@ -1088,6 +1118,15 @@ $("copyAcc").addEventListener("click", () => {
   out.push([], [t.cmpH], [t.cmp.oldC, plain(d.rOld.ownerNet)], [t.cmp.nowC, plain(d.rNew.ownerNet)], [], [t.disc]);
   copyText(out.map(rw => rw.join("\t")).join("\n"), $("copyAcc"), t.copyAcc);
 });
+const dlg = $("contact");
+document.addEventListener("click", e => {
+  const a = e.target.closest("[data-contact]");
+  if (!a || typeof dlg.showModal !== "function") return;   // very old browsers just follow the WhatsApp link
+  e.preventDefault(); dlg.showModal();
+});
+$("contactX").addEventListener("click", () => dlg.close());
+dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+$("copyNum").addEventListener("click", () => copyText("+34666647245", $("copyNum"), L[lang].copyNum));
 const io = new IntersectionObserver(es => es.forEach(en => $("bar").classList.toggle("off", en.isIntersecting)));
 io.observe(document.querySelector(".out"));
 
