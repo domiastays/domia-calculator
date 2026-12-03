@@ -2,7 +2,7 @@
 
 Outputs:
   index.html              full HTML document for GitHub Pages / the website
-  dist/artifact.html      page body only, for publishing as a Claude artifact
+  dist/artifact.html      page body only, for publishing as a Claude artifact (accountant section on)
 Logos are embedded as data URIs from src/brand/ (official files from domia-website).
 """
 import base64
@@ -21,7 +21,9 @@ body = (SRC / "calculator.src.html").read_text(encoding="utf-8")
 body = body.replace("__MONO__", data_uri("monogram-gold.svg")).replace("__LOGO__", data_uri("logo-gold.svg"))
 
 (ROOT / "dist").mkdir(exist_ok=True)
-(ROOT / "dist" / "artifact.html").write_text(body, encoding="utf-8")
+# The private preview always shows the accountant section.
+preview = body.replace("<header", "<script>window.DOMIA_REVIEW = true;</script>\n<header", 1)
+(ROOT / "dist" / "artifact.html").write_text(preview, encoding="utf-8")
 
 page = (
     '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
